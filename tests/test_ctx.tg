@@ -1,0 +1,103 @@
+# Context behaviour that needs tasks: waking parked tasks, subtree release, id recycling, values.
+from testkit import check, check_eq, check_str, finish
+from tigr_task import Runtime, Cases, PENDING, OK, WOULD_BLOCK, ERR_NONE, ERR_CANCELED, ERR_DEADLINE, NO_DEADLINE
+
+def mk() -> Runtime:
+    rt: Runtime = Runtime(100, 5)
+    i: int = 0
+    while i < 4:
+        rt.spawn_joinable(0, i)
+        i += 1
+    return rt
+
+def test_cancel_wakes() -> None:
+    rt: Runtime = mk()
+    c: int = rt.ctx_with_cancel(0)
+    child: int = rt.ctx_with_timeout(c, 50)
+    check_eq(rt.recv(0, rt.ctx_done(c), True), PENDING, "task parks on Done")
+    check_eq(rt.recv(1, rt.ctx_done(child), True), PENDING, "task parks on the child's Done")
+    rt.ctx_cancel(c)
+    check_eq(rt.recv(0, rt.ctx_done(c), True), OK, "parent waiter woken")
+    check_eq(rt.ok(), 0, "closed")
+    check_eq(rt.recv(1, rt.ctx_done(child), True), OK, "child waiter woken")
+    check_eq(rt.ctx_err(child), ERR_CANCELED, "child inherits Canceled")
+    check_eq(rt.next_deadline(), -1, "the child's deadline timer was dropped")
+
+def test_deadline() -> None:
+    rt: Runtime = mk()
+    c: int = rt.ctx_with_timeout(0, 30)
+    check_eq(rt.ctx_deadline(c), 130, "deadline is absolute")
+    check(rt.next_deadline() > 100 and rt.next_deadline() <= 130, "timer armed (the wheel may report the cascade point before the deadline)")
+    check_eq(rt.recv(0, rt.ctx_done(c), True), PENDING, "parks")
+    rt.advance(129)
+    check_eq(rt.ctx_err(c), ERR_NONE, "not yet")
+    rt.advance(130)
+    check_eq(rt.ctx_err(c), ERR_DEADLINE, "deadline exceeded")
+    check_eq(rt.recv(0, rt.ctx_done(c), True), OK, "woken")
+    # a later deadline under an earlier parent does not extend it
+    p: int = rt.ctx_with_timeout(0, 10)
+    k: int = rt.ctx_with_timeout(p, 1000)
+    check_eq(rt.ctx_deadline(k), rt.ctx_deadline(p), "earlier parent deadline wins")
+    # custom causes
+    cc: int = rt.ctx_with_cancel_cause(0)
+    rt.ctx_cancel_cause(cc, 42, "why")
+    check_eq(rt.ctx_err(cc), ERR_CANCELED, "err is Canceled")
+    check_eq(rt.ctx_cause(cc), 42, "cause code")
+    check_str(rt.ctx_cause_text(cc), "why", "cause text")
+    rt.ctx_cancel_cause(cc, 43, "later")
+    check_eq(rt.ctx_cause(cc), 42, "first cancel wins")
+    # cause given by the deadline
+    dc: int = rt.ctx_with_timeout_cause(0, 5, 9, "slow")
+    rt.advance(rt.now() + 5)
+    check_eq(rt.ctx_err(dc), ERR_DEADLINE, "deadline err")
+    check_eq(rt.ctx_cause(dc), 9, "deadline cause")
+    check_str(rt.ctx_cause_text(dc), "slow", "deadline cause text")
+
+def test_release() -> None:
+    rt: Runtime = mk()
+    base_timers: int = rt.wheel.count()
+    a: int = rt.ctx_with_timeout(0, 100)
+    b: int = rt.ctx_with_cancel(a)
+    v: int = rt.ctx_with_value(b, 1, 55, "fifty-five")
+    d: int = rt.ctx_with_timeout(v, 20)
+    check_eq(rt.ctx_value(d, 1), 55, "value through the chain")
+    check_str(rt.ctx_value_text(d, 1), "fifty-five", "text value")
+    check(not rt.ctx_has_value(d, 2), "missing key")
+    check_eq(rt.ctx_err(d), ERR_NONE, "alive")
+    rt.ctx_release(a)
+    check_eq(rt.wheel.count(), base_timers, "subtree release dropped every timer")
+    a2: int = rt.ctx_with_cancel(0)
+    check(a2 == a or a2 == b or a2 == v or a2 == d, "ids recycled")
+    check_eq(rt.ctx_err(a2), ERR_NONE, "recycled context is fresh")
+    # WithoutCancel keeps values, drops cancellation and deadline
+    p: int = rt.ctx_with_timeout(rt.ctx_with_value(0, 3, 9, ""), 10)
+    w: int = rt.ctx_without_cancel(p)
+    rt.advance(rt.now() + 11)
+    check_eq(rt.ctx_err(p), ERR_DEADLINE, "parent expired")
+    check_eq(rt.ctx_err(w), ERR_NONE, "WithoutCancel is not cancelled")
+    check_eq(rt.ctx_done(w), -1, "and has no Done channel")
+    check_eq(rt.ctx_value(w, 3), 9, "but keeps values")
+    check_eq(rt.ctx_deadline(w), NO_DEADLINE, "and has no deadline")
+
+def test_already_done_parent() -> None:
+    rt: Runtime = mk()
+    p: int = rt.ctx_with_cancel(0)
+    rt.ctx_cancel_cause(p, 5, "x")
+    c: int = rt.ctx_with_cancel(p)
+    check_eq(rt.ctx_err(c), ERR_CANCELED, "child of a cancelled parent is cancelled")
+    check_eq(rt.ctx_cause(c), 5, "with the parent's cause")
+    check_eq(rt.recv(0, rt.ctx_done(c), True), OK, "Done is closed")
+    t: int = rt.ctx_with_timeout(0, 0)
+    check_eq(rt.ctx_err(t), ERR_DEADLINE, "zero timeout is done at once")
+    t2: int = rt.ctx_with_timeout(0, -5)
+    check_eq(rt.ctx_err(t2), ERR_DEADLINE, "negative timeout too")
+
+def main() -> int:
+    test_cancel_wakes()
+    test_deadline()
+    test_release()
+    test_already_done_parent()
+    finish("test_ctx")
+    return 0
+
+main()

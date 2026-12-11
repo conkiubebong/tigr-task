@@ -1,0 +1,176 @@
+# Channel and select semantics, one operation at a time (tasks are rows that the test drives by hand).
+from testkit import check, check_eq, check_str, finish
+from tigr_task import Runtime, Cases, PENDING, WOULD_BLOCK, OK
+
+def mk() -> Runtime:
+    rt: Runtime = Runtime(0, 11)
+    i: int = 0
+    while i < 6:
+        rt.spawn_joinable(0, i)
+        i += 1
+    return rt
+
+def test_rendezvous() -> None:
+    rt: Runtime = mk()
+    ch: int = rt.chan_new(0)
+    check_eq(rt.recv(0, ch, True), PENDING, "recv parks on an unbuffered channel")
+    check_eq(rt.chans.receivers_waiting(ch), 1, "one receiver waiting")
+    check_eq(rt.recv(0, ch, True), PENDING, "polled again while waiting: still pending, not registered twice")
+    check_eq(rt.chans.receivers_waiting(ch), 1, "still one receiver")
+    check_eq(rt.send(1, ch, 42, "hi", True), OK, "send hands over to the waiting receiver")
+    check_eq(rt.ok(), 1, "send ok")
+    check_eq(rt.recv(0, ch, True), OK, "receiver retries and gets the value")
+    check_eq(rt.val(), 42, "value")
+    check_str(rt.text(), "hi", "text lane")
+    check_eq(rt.ok(), 1, "recv ok")
+    # sender first
+    check_eq(rt.send(2, ch, 7, "x", True), PENDING, "send parks without a receiver")
+    check_eq(rt.send(2, ch, 7, "x", False), PENDING, "retry while parked")
+    check_eq(rt.chans.senders_waiting(ch), 1, "one sender waiting")
+    check_eq(rt.recv(3, ch, True), OK, "recv takes the parked sender's value")
+    check_eq(rt.val(), 7, "value from parked sender")
+    check_eq(rt.send(2, ch, 7, "x", True), OK, "sender completes on retry")
+    check_eq(rt.ok(), 1, "sent")
+    check_eq(rt.chans.senders_waiting(ch), 0, "no sender left")
+
+def test_buffered() -> None:
+    rt: Runtime = mk()
+    ch: int = rt.chan_new(2)
+    check_eq(rt.send(0, ch, 1, "a", True), OK, "buffered send 1")
+    check_eq(rt.send(0, ch, 2, "b", True), OK, "buffered send 2")
+    check_eq(rt.chan_len(ch), 2, "len 2")
+    check_eq(rt.send(0, ch, 3, "c", False), WOULD_BLOCK, "full: non-blocking send")
+    check_eq(rt.send(1, ch, 3, "c", True), PENDING, "full: blocking send parks")
+    check_eq(rt.recv(2, ch, True), OK, "recv 1")
+    check_eq(rt.val(), 1, "fifo 1")
+    check_str(rt.text(), "a", "fifo text 1")
+    check_eq(rt.chan_len(ch), 2, "parked sender's value moved into the buffer")
+    check_eq(rt.send(1, ch, 3, "c", True), OK, "parked sender completed")
+    check_eq(rt.recv(2, ch, True), OK, "recv 2")
+    check_eq(rt.val(), 2, "fifo 2")
+    check_eq(rt.recv(2, ch, True), OK, "recv 3")
+    check_eq(rt.val(), 3, "fifo 3")
+    check_str(rt.text(), "c", "fifo text 3")
+    check_eq(rt.recv(2, ch, False), WOULD_BLOCK, "empty: non-blocking recv")
+
+def test_close() -> None:
+    rt: Runtime = mk()
+    ch: int = rt.chan_new(1)
+    rt.send(0, ch, 9, "z", True)
+    check(rt.close(ch), "close")
+    check(not rt.close(ch), "second close fails (Go panics)")
+    check_eq(rt.recv(1, ch, True), OK, "drain after close")
+    check_eq(rt.val(), 9, "buffered value survives close")
+    check_eq(rt.ok(), 1, "ok while draining")
+    check_eq(rt.recv(1, ch, True), OK, "closed and empty")
+    check_eq(rt.ok(), 0, "ok = 0")
+    check_eq(rt.val(), 0, "zero value")
+    check_eq(rt.send(2, ch, 1, "", True), OK, "send on closed completes")
+    check_eq(rt.ok(), 0, "with ok = 0 (Go panics)")
+    # close wakes parked receivers and parked senders
+    c2: int = rt.chan_new(0)
+    check_eq(rt.recv(0, c2, True), PENDING, "r0 parks")
+    check_eq(rt.recv(1, c2, True), PENDING, "r1 parks")
+    rt.close(c2)
+    check(rt.runnable() >= 2, "both woken")
+    check_eq(rt.recv(0, c2, True), OK, "r0 result")
+    check_eq(rt.ok(), 0, "r0 closed")
+    check_eq(rt.recv(1, c2, True), OK, "r1 result")
+    check_eq(rt.ok(), 0, "r1 closed")
+    c3: int = rt.chan_new(0)
+    check_eq(rt.send(2, c3, 5, "", True), PENDING, "sender parks")
+    rt.close(c3)
+    check_eq(rt.send(2, c3, 5, "", True), OK, "parked sender woken by close")
+    check_eq(rt.ok(), 0, "sender sees closed")
+
+def test_select() -> None:
+    rt: Runtime = mk()
+    a: int = rt.chan_new(1)
+    b: int = rt.chan_new(1)
+    c: int = rt.chan_new(1)
+    rt.send(5, a, 1, "", True)
+    rt.send(5, b, 2, "", True)
+    rt.send(5, c, 3, "", True)
+    counts: list[int] = [0, 0, 0]
+    n: int = 0
+    while n < 3000:
+        cs: Cases = Cases()
+        cs.recv(a)
+        cs.recv(b)
+        cs.recv(c)
+        r: int = rt.select(0, cs, True)
+        counts[r] += 1
+        # put the value back so all three stay ready
+        rt.send(5, cs.ch[r], rt.val(), "", True)
+        n += 1
+    check(counts[0] > 800 and counts[0] < 1200, "uniform case 0: " + str(counts[0]))
+    check(counts[1] > 800 and counts[1] < 1200, "uniform case 1: " + str(counts[1]))
+    check(counts[2] > 800 and counts[2] < 1200, "uniform case 2: " + str(counts[2]))
+    # default
+    d: int = rt.chan_new(0)
+    cs2: Cases = Cases()
+    cs2.recv(d)
+    check_eq(rt.select(1, cs2, False), WOULD_BLOCK, "default case")
+    # nil channel is never ready; only-nil select parks forever
+    cs3: Cases = Cases()
+    cs3.recv(-1)
+    cs3.recv(a)
+    check_eq(rt.select(1, cs3, True), 1, "nil channel skipped")
+    cs4: Cases = Cases()
+    cs4.recv(-1)
+    check_eq(rt.select(1, cs4, True), PENDING, "select on a nil channel blocks")
+    check_eq(rt.select(1, cs4, True), PENDING, "and keeps blocking")
+    check(len(rt.chans.treg[1]) == 0, "no waiters registered for nil")
+
+def test_select_parked() -> None:
+    rt: Runtime = mk()
+    a: int = rt.chan_new(0)
+    b: int = rt.chan_new(0)
+    cs: Cases = Cases()
+    cs.recv(a)
+    cs.recv(b)
+    check_eq(rt.select(0, cs, True), PENDING, "parks on two channels")
+    check_eq(rt.chans.receivers_waiting(a), 1, "waiting on a")
+    check_eq(rt.chans.receivers_waiting(b), 1, "waiting on b")
+    check_eq(rt.send(1, b, 77, "", True), OK, "sender hands to the select")
+    check_eq(rt.chans.receivers_waiting(a), 0, "waiter on a removed at once")
+    check_eq(rt.chans.receivers_waiting(b), 0, "waiter on b consumed")
+    check_eq(rt.send(2, a, 5, "", False), WOULD_BLOCK, "a has no receiver any more")
+    check_eq(rt.select(0, cs, True), 1, "select reports case 1")
+    check_eq(rt.val(), 77, "value")
+    # a select with a send case matches a parked receiver
+    cs2: Cases = Cases()
+    cs2.send(a, 5, "five")
+    cs2.recv(b)
+    check_eq(rt.recv(3, a, True), PENDING, "receiver waits on a")
+    check_eq(rt.select(0, cs2, True), 0, "send case completes against the waiting receiver")
+    check_eq(rt.recv(3, a, True), OK, "receiver got it")
+    check_str(rt.text(), "five", "text via select send")
+    # abort removes parked waiters
+    check_eq(rt.recv(4, a, True), PENDING, "task 4 parks")
+    rt.abort(4)
+    check_eq(rt.chans.receivers_waiting(a), 0, "abort removed the waiter")
+    check(rt.is_done(4), "aborted task is done")
+    check_eq(rt.exit_code(4), -1, "ABORTED code")
+
+def test_ids() -> None:
+    rt: Runtime = mk()
+    a: int = rt.chan_new(1)
+    rt.send(0, a, 1, "", True)
+    rt.chan_free(a)
+    b: int = rt.chan_new(0)
+    check_eq(a, b, "id recycled")
+    check_eq(rt.chan_len(b), 0, "recycled channel is empty")
+    check_eq(rt.recv(0, b, False), WOULD_BLOCK, "and open")
+
+def main() -> int:
+    test_rendezvous()
+    test_buffered()
+    test_close()
+    test_select()
+    test_select_parked()
+    test_ids()
+    finish("test_chan")
+    return 0
+
+main()

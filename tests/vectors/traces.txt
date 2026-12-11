@@ -1,0 +1,136 @@
+== pipeline
+10	consumer got 0
+10	producer sent 0
+20	consumer got 1
+20	producer sent 1
+30	consumer got 2
+30	producer sent 2
+40	consumer got 3
+40	producer sent 3
+50	consumer got 4
+50	consumer saw close
+50	producer closed
+50	producer sent 4
+== pingpong
+3	A sent 0
+3	B got 0
+8	A got 0
+8	B replied 0
+11	A sent 1
+11	B got 1
+16	A got 10
+16	B replied 10
+19	A sent 2
+19	B got 2
+24	A got 20
+24	B replied 20
+27	A sent 3
+27	B got 3
+32	A got 30
+32	B replied 30
+35	A sent 4
+35	B got 4
+40	A got 40
+40	B done
+40	B replied 40
+40	all done
+== workerpool
+0	job 0 start
+0	job 1 start
+0	job 2 start
+0	queued job 0
+0	queued job 1
+0	queued job 2
+0	queued job 3
+0	queued job 4
+0	queued job 5
+0	queued job 6
+1	job 3 start
+1	queued job 7
+1	result 0
+2	job 4 start
+2	queued job 8
+2	result 2
+5	job 5 start
+5	queued job 9
+5	result 4
+8	job 6 start
+8	queued job 10
+8	result 1
+11	job 7 start
+11	queued job 11
+11	result 3
+12	job 8 start
+12	result 6
+15	job 9 start
+15	result 5
+17	job 10 start
+17	result 8
+22	job 11 start
+22	result 7
+23	result 10
+27	result 9
+35	result 11
+38	collected 12
+== select_timeout
+25	timeout
+30	recv 0
+50	recv 1
+75	timeout
+91	recv 2
+95	ctx done: context deadline exceeded
+151	sender stops: context deadline exceeded
+== requests
+0	req 0 start
+5	req 1 start
+10	req 0 done
+10	req 2 start
+15	req 3 start
+20	req 4 start
+25	req 5 start
+40	req 4 done
+41	req 2 done
+45	req 1 aborted: context deadline exceeded cause=context deadline exceeded
+55	req 3 aborted: context deadline exceeded cause=context deadline exceeded
+58	req 5 aborted: context canceled cause=context canceled
+58	shutdown
+== errgroup
+0	task 0 start
+0	task 1 start
+10	task 1 ok
+10	task 2 start
+30	task 0 ok
+30	task 2 fails
+30	task 3 canceled: boom
+30	task 3 start
+30	task 4 canceled: boom
+30	task 4 start
+30	task 5 canceled: boom
+30	task 5 start
+30	wait: boom ctxerr=context canceled
+== ticker_slow
+10	tick 1 scheduled 10
+20	tick 2 scheduled 20
+30	tick 3 scheduled 30
+55	slow handler done
+55	tick 4 scheduled 40
+60	tick 5 scheduled 60
+70	tick 6 scheduled 70
+80	tick 7 scheduled 80
+90	tick 8 scheduled 90
+100	tick 9 scheduled 100
+105	stop: context deadline exceeded after 9 ticks
+== semaphore
+0	job 0 acquired
+1	job 1 acquired
+11	job 1 released
+11	job 2 acquired
+25	job 0 released
+25	job 3 acquired
+35	job 3 released
+35	job 4 acquired
+41	job 2 released
+41	job 5 acquired
+55	job 4 released
+56	all released
+56	job 5 released

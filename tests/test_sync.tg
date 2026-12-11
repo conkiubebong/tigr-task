@@ -1,0 +1,165 @@
+# WaitGroup, Notify, mutex and semaphore (channels), groups, abort, sleep, join.
+from testkit import check, check_eq, check_str, finish
+from tigr_task import Runtime, Cases, PENDING, OK, WOULD_BLOCK, POLL_DONE, POLL_PENDING, POLL_YIELD, run_ready, run_virtual
+
+def mk() -> Runtime:
+    rt: Runtime = Runtime(0, 5)
+    i: int = 0
+    while i < 6:
+        rt.spawn_joinable(0, i)
+        i += 1
+    return rt
+
+def test_wg() -> None:
+    rt: Runtime = mk()
+    wg: int = rt.wg_new()
+    check_eq(rt.wg_wait(0, wg), OK, "zero counter does not block")
+    rt.wg_add(wg, 2)
+    check_eq(rt.wg_wait(0, wg), PENDING, "parks")
+    check_eq(rt.wg_wait(1, wg), PENDING, "parks too")
+    rt.wg_done(wg)
+    check_eq(rt.wg_wait(0, wg), PENDING, "still waiting at 1")
+    rt.wg_done(wg)
+    check_eq(rt.wg_wait(0, wg), OK, "released at 0")
+    check_eq(rt.wg_wait(1, wg), OK, "all waiters released")
+    check(not rt.wg_done(wg), "negative counter refused (Go panics)")
+    check_eq(rt.syncs.wg_count(wg), 0, "unchanged")
+    rt.wg_add(wg, 1)
+    check_eq(rt.wg_wait(2, wg), PENDING, "reusable")
+    rt.abort(2)
+    rt.wg_done(wg)
+    check_eq(len(rt.syncs.wg_waiters[wg]), 0, "aborted waiter gone")
+
+def test_notify() -> None:
+    rt: Runtime = mk()
+    n: int = rt.notify_new()
+    rt.notify_one(n)
+    check_eq(rt.notified(0, n), OK, "stored permit")
+    check_eq(rt.notified(0, n), PENDING, "permit consumed: waits")
+    check_eq(rt.notified(1, n), PENDING, "second waiter")
+    rt.notify_one(n)
+    check_eq(rt.notified(0, n), OK, "longest waiter first")
+    check_eq(rt.notified(1, n), PENDING, "other still waits")
+    rt.notify_waiters(n)
+    check_eq(rt.notified(1, n), OK, "notify_waiters wakes all")
+    rt.notify_waiters(n)
+    check_eq(rt.notified(2, n), PENDING, "notify_waiters stores no permit")
+
+def test_mutex_sem() -> None:
+    rt: Runtime = mk()
+    m: int = rt.mutex_new()
+    check_eq(rt.acquire(0, m), OK, "lock")
+    check_eq(rt.acquire(1, m), PENDING, "contended")
+    check_eq(rt.acquire(2, m), PENDING, "contended 2")
+    check(not rt.try_acquire(3, m), "try_lock fails")
+    rt.release(0, m)
+    check_eq(rt.acquire(1, m), OK, "FIFO: first waiter gets it")
+    check_eq(rt.acquire(2, m), PENDING, "second still waits")
+    rt.release(1, m)
+    check_eq(rt.acquire(2, m), OK, "then the second")
+    s: int = rt.semaphore_new(3)
+    check(rt.try_acquire(0, s) and rt.try_acquire(0, s) and rt.try_acquire(0, s), "three permits")
+    check(not rt.try_acquire(0, s), "no fourth")
+    rt.release(0, s)
+    check(rt.try_acquire(0, s), "released one")
+
+# a task that sleeps then exits, and a joiner
+class App:
+    order: list[int]
+    def __init__(self) -> None:
+        self.order = []
+    def poll(self, rt: Runtime, tid: int) -> int:
+        k: int = rt.kind(tid)
+        if k == 1:
+            if rt.sleep(tid, rt.arg(tid)) == PENDING:
+                return POLL_PENDING
+            self.order.append(rt.arg(tid))
+            return rt.done(tid, rt.arg(tid) + 100)
+        if k == 2:
+            # join task arg
+            target: int = rt.arg(tid)
+            if rt.join(tid, target) == PENDING:
+                return POLL_PENDING
+            self.order.append(1000 + rt.exit_code(target))
+            return rt.done(tid, 0)
+        if k == 3:
+            # yield three times, then finish
+            n: int = rt.reg(tid, 0)
+            if n < 3:
+                rt.set_reg(tid, 0, n + 1)
+                self.order.append(2000 + tid)
+                return POLL_YIELD
+            return rt.done(tid, 0)
+        if k == 5:
+            if rt.state(tid) == 0:
+                self.order.append(rt.arg(tid))
+                rt.set_state(tid, 1)
+            if rt.sleep(tid, 10) == PENDING:
+                return POLL_PENDING
+            if rt.arg(tid) == 3:
+                return rt.done(tid, 9)
+            return rt.done(tid, 0)
+        return rt.done(tid, 0)
+
+def test_tasks() -> None:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    a: int = rt.spawn_joinable(1, 30)
+    b: int = rt.spawn_joinable(1, 10)
+    j: int = rt.spawn(2, a)
+    run_virtual(app, rt, 1 << 40)
+    check_eq(app.order[0], 10, "shorter sleep first")
+    check_eq(app.order[1], 30, "then the longer")
+    check_eq(app.order[2], 1130, "joiner saw the exit code")
+    check_eq(rt.now(), 30, "virtual time")
+    check_eq(rt.exit_code(b), 110, "exit code")
+    rt.reap(a)
+    rt.reap(b)
+    # yield interleaves fairly
+    rt2: Runtime = Runtime(0, 1)
+    app2: App = App()
+    x: int = rt2.spawn(3, 0)
+    y: int = rt2.spawn(3, 0)
+    run_ready(app2, rt2, 100)
+    check_eq(len(app2.order), 6, "six yields")
+    check(app2.order[0] == 2000 + x and app2.order[1] == 2000 + y and app2.order[2] == 2000 + x, "round robin")
+    check_eq(rt2.alive(), 0, "all finished")
+    # abort a sleeping task: its timer is released
+    rt3: Runtime = Runtime(0, 1)
+    app3: App = App()
+    s: int = rt3.spawn_joinable(1, 500)
+    run_ready(app3, rt3, 10)
+    check(rt3.next_deadline() > 0 and rt3.next_deadline() <= 500, "sleeping")
+    rt3.abort(s)
+    check_eq(rt3.next_deadline(), -1, "abort dropped the sleep timer")
+    check_eq(rt3.alive(), 0, "none alive")
+
+def test_group() -> None:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    me: int = rt.spawn_joinable(0, 0)
+    g: int = rt.group_new(0, 2)
+    i: int = 0
+    while i < 5:
+        rt.group_go(g, 5, i)
+        i += 1
+    check_eq(rt.group_try_go(g, 5, 99), -1, "TryGo refuses at the limit")
+    check_eq(rt.group_wait(me, g), PENDING, "wait parks")
+    run_virtual(app, rt, 1 << 40)
+    check_eq(len(app.order), 5, "queued tasks started as slots freed")
+    check_eq(rt.now(), 30, "2 at a time: 10 + 10 + 10")
+    check_eq(rt.group_wait(me, g), OK, "wait returns")
+    check_eq(rt.group_err(g), 9, "first error")
+    check_eq(rt.ctx_err(rt.group_ctx(g)), 1, "context cancelled by the failure")
+    check_eq(rt.ctx_cause(rt.group_ctx(g)), 9, "cause is the error")
+
+def main() -> int:
+    test_wg()
+    test_notify()
+    test_mutex_sem()
+    test_tasks()
+    test_group()
+    finish("test_sync")
+    return 0
+
+main()

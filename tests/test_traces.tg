@@ -1,0 +1,585 @@
+# Event traces of eight Go goroutine programs (tests/golden/gen_traces_test.go, run by the real Go
+# runtime under a fake clock) against the same programs written as tigr_task state machines:
+# every event must happen at the same millisecond. Events of one instant are compared sorted.
+#   daomai build tests/test_traces.tg --path . -o t.exe  &&  t.exe     (from the repository root)
+import fs
+from testkit import check, check_eq, check_str, finish
+from tigr_task import Runtime, Cases, run_virtual, POLL_PENDING, POLL_YIELD, PENDING, OK, ERR_NONE, ERR_CANCELED, ERR_DEADLINE
+
+def errtext(code: int) -> str:
+    if code == 1:
+        return "context canceled"
+    if code == 2:
+        return "context deadline exceeded"
+    if code == 7:
+        return "boom"
+    return "nil"
+
+class App:
+    scen: int
+    at: list[int]
+    txt: list[str]
+    a: int
+    b: int
+    c: int
+    d: int
+    g: int
+    n: int
+
+    def __init__(self, scen: int) -> None:
+        self.scen = scen
+        self.at = []
+        self.txt = []
+        self.a = -1
+        self.b = -1
+        self.c = -1
+        self.d = -1
+        self.g = -1
+        self.n = 0
+
+    def log(self, rt: Runtime, text: str) -> None:
+        self.at.append(rt.now())
+        self.txt.append(text)
+
+    def poll(self, rt: Runtime, tid: int) -> int:
+        k: int = rt.kind(tid)
+        if k == 10:
+            return self.pipe_producer(rt, tid)
+        if k == 11:
+            return self.pipe_consumer(rt, tid)
+        if k == 20:
+            return self.pp_a(rt, tid)
+        if k == 21:
+            return self.pp_b(rt, tid)
+        if k == 22:
+            return self.pp_main(rt, tid)
+        if k == 30:
+            return self.wp_worker(rt, tid)
+        if k == 31:
+            return self.wp_producer(rt, tid)
+        if k == 32:
+            return self.wp_collector(rt, tid)
+        if k == 40:
+            return self.sel_sender(rt, tid)
+        if k == 41:
+            return self.sel_main(rt, tid)
+        if k == 50:
+            return self.req_handler(rt, tid)
+        if k == 51:
+            return self.req_main(rt, tid)
+        if k == 60:
+            return self.eg_task(rt, tid)
+        if k == 61:
+            return self.eg_main(rt, tid)
+        if k == 70:
+            return self.tk_main(rt, tid)
+        if k == 80:
+            return self.sem_job(rt, tid)
+        if k == 81:
+            return self.sem_main(rt, tid)
+        return rt.done(tid, 0)
+
+    # ---- 1. pipeline: a = ch (unbuffered)
+    def pipe_producer(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            i: int = rt.reg(tid, 0)
+            if st == 0:
+                if i >= 5:
+                    rt.set_state(tid, 3)
+                else:
+                    rt.set_state(tid, 1)
+            elif st == 1:
+                if rt.sleep(tid, 10) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 2)
+            elif st == 2:
+                if rt.send(tid, self.a, i, "", True) == PENDING:
+                    return POLL_PENDING
+                self.log(rt, "producer sent " + str(i))
+                rt.set_reg(tid, 0, i + 1)
+                rt.set_state(tid, 0)
+            else:
+                rt.close(self.a)
+                self.log(rt, "producer closed")
+                return rt.done(tid, 0)
+
+    def pipe_consumer(self, rt: Runtime, tid: int) -> int:
+        while True:
+            if rt.recv(tid, self.a, True) == PENDING:
+                return POLL_PENDING
+            if rt.ok() == 0:
+                self.log(rt, "consumer saw close")
+                return rt.done(tid, 0)
+            self.log(rt, "consumer got " + str(rt.val()))
+
+    # ---- 2. ping-pong: a = ping, b = pong, c = wg
+    def pp_a(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            i: int = rt.reg(tid, 0)
+            if st == 0:
+                if i >= 5:
+                    rt.close(self.a)
+                    rt.wg_done(self.c)
+                    return rt.done(tid, 0)
+                rt.set_state(tid, 1)
+            elif st == 1:
+                if rt.sleep(tid, 3) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 2)
+            elif st == 2:
+                if rt.send(tid, self.a, i, "", True) == PENDING:
+                    return POLL_PENDING
+                self.log(rt, "A sent " + str(i))
+                rt.set_state(tid, 3)
+            else:
+                if rt.recv(tid, self.b, True) == PENDING:
+                    return POLL_PENDING
+                self.log(rt, "A got " + str(rt.val()))
+                rt.set_reg(tid, 0, i + 1)
+                rt.set_state(tid, 0)
+
+    def pp_b(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                if rt.recv(tid, self.a, True) == PENDING:
+                    return POLL_PENDING
+                if rt.ok() == 0:
+                    self.log(rt, "B done")
+                    rt.wg_done(self.c)
+                    return rt.done(tid, 0)
+                v: int = rt.val()
+                rt.set_reg(tid, 0, v)
+                self.log(rt, "B got " + str(v))
+                rt.set_state(tid, 1)
+            elif st == 1:
+                if rt.sleep(tid, 5) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 2)
+            else:
+                v2: int = rt.reg(tid, 0)
+                if rt.send(tid, self.b, v2 * 10, "", True) == PENDING:
+                    return POLL_PENDING
+                self.log(rt, "B replied " + str(v2 * 10))
+                rt.set_state(tid, 0)
+
+    def pp_main(self, rt: Runtime, tid: int) -> int:
+        if rt.wg_wait(tid, self.c) == PENDING:
+            return POLL_PENDING
+        self.log(rt, "all done")
+        return rt.done(tid, 0)
+
+    # ---- 3. worker pool: a = jobs (cap 4), b = results, c = wg of workers
+    def wp_worker(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                if rt.recv(tid, self.a, True) == PENDING:
+                    return POLL_PENDING
+                if rt.ok() == 0:
+                    rt.wg_done(self.c)
+                    return rt.done(tid, 0)
+                j: int = rt.val()
+                rt.set_reg(tid, 0, j)
+                self.log(rt, "job " + str(j) + " start")
+                rt.set_state(tid, 1)
+            elif st == 1:
+                j1: int = rt.reg(tid, 0)
+                if rt.sleep(tid, (j1 * 7) % 13 + 1) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 2)
+            else:
+                if rt.send(tid, self.b, rt.reg(tid, 0), "", True) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 0)
+
+    def wp_producer(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            j: int = rt.reg(tid, 0)
+            if st == 0:
+                if j >= 12:
+                    rt.close(self.a)
+                    rt.set_state(tid, 1)
+                elif rt.send(tid, self.a, j, "", True) == PENDING:
+                    return POLL_PENDING
+                else:
+                    self.log(rt, "queued job " + str(j))
+                    rt.set_reg(tid, 0, j + 1)
+            else:
+                if rt.wg_wait(tid, self.c) == PENDING:
+                    return POLL_PENDING
+                rt.close(self.b)
+                return rt.done(tid, 0)
+
+    def wp_collector(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                if rt.recv(tid, self.b, True) == PENDING:
+                    return POLL_PENDING
+                if rt.ok() == 0:
+                    self.log(rt, "collected " + str(rt.reg(tid, 0)))
+                    return rt.done(tid, 0)
+                self.log(rt, "result " + str(rt.val()))
+                n: int = rt.reg(tid, 0) + 1
+                rt.set_reg(tid, 0, n)
+                if n % 4 == 0:
+                    rt.set_state(tid, 1)
+            else:
+                if rt.sleep(tid, 3) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 0)
+
+    # ---- 4. select with timeout: a = data, b = ctx
+    def sel_sender(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            i: int = rt.reg(tid, 0)
+            if st == 0:
+                if i >= 5:
+                    return rt.done(tid, 0)
+                rt.set_state(tid, 1)
+            elif st == 1:
+                d: int = 30
+                if i == 1:
+                    d = 20
+                elif i == 2:
+                    d = 41
+                elif i == 3:
+                    d = 60
+                elif i == 4:
+                    d = 10
+                if rt.sleep(tid, d) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 2)
+            else:
+                cs: Cases = Cases()
+                cs.send(self.a, i, "")
+                cs.recv(rt.ctx_done(self.b))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                if r == 1:
+                    self.log(rt, "sender stops: " + errtext(rt.ctx_err(self.b)))
+                    return rt.done(tid, 0)
+                rt.set_reg(tid, 0, i + 1)
+                rt.set_state(tid, 0)
+
+    def sel_main(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                rt.set_reg(tid, 0, rt.timer_new(25))
+                rt.set_state(tid, 1)
+            elif st == 1:
+                cs: Cases = Cases()
+                cs.recv(self.a)
+                cs.recv(rt.reg(tid, 0))
+                cs.recv(rt.ctx_done(self.b))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                rt.timer_free(rt.reg(tid, 0))
+                if r == 0:
+                    self.log(rt, "recv " + str(rt.val()))
+                    rt.set_state(tid, 0)
+                elif r == 1:
+                    self.log(rt, "timeout")
+                    rt.set_state(tid, 0)
+                else:
+                    self.log(rt, "ctx done: " + errtext(rt.ctx_err(self.b)))
+                    rt.set_state(tid, 2)
+            else:
+                if rt.sleep(tid, 200) == PENDING:
+                    return POLL_PENDING
+                return rt.done(tid, 0)
+
+    # ---- 5. per-request deadlines: a = root ctx
+    def req_handler(self, rt: Runtime, tid: int) -> int:
+        i: int = rt.arg(tid)
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                if rt.sleep(tid, i * 5) == PENDING:
+                    return POLL_PENDING
+                rt.set_reg(tid, 0, rt.ctx_with_timeout(self.a, 40))
+                rt.set_reg(tid, 1, rt.timer_new(self.work(i)))
+                self.log(rt, "req " + str(i) + " start")
+                rt.set_state(tid, 1)
+            else:
+                ctx: int = rt.reg(tid, 0)
+                cs: Cases = Cases()
+                cs.recv(rt.reg(tid, 1))
+                cs.recv(rt.ctx_done(ctx))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                if r == 0:
+                    self.log(rt, "req " + str(i) + " done")
+                else:
+                    self.log(rt, "req " + str(i) + " aborted: " + errtext(rt.ctx_err(ctx)) + " cause=" + errtext(rt.ctx_cause(ctx)))
+                rt.timer_free(rt.reg(tid, 1))
+                rt.ctx_release(ctx)
+                return rt.done(tid, 0)
+
+    def work(self, i: int) -> int:
+        if i == 0:
+            return 10
+        if i == 1:
+            return 50
+        if i == 2:
+            return 31
+        if i == 3:
+            return 47
+        if i == 4:
+            return 20
+        return 35
+
+    def req_main(self, rt: Runtime, tid: int) -> int:
+        if rt.sleep(tid, 58) == PENDING:
+            return POLL_PENDING
+        self.log(rt, "shutdown")
+        rt.ctx_cancel(self.a)
+        return rt.done(tid, 0)
+
+    # ---- 6. errgroup with limit 2: g = group
+    def eg_task(self, rt: Runtime, tid: int) -> int:
+        i: int = rt.arg(tid)
+        gctx: int = rt.group_ctx(self.g)
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                self.log(rt, "task " + str(i) + " start")
+                rt.set_reg(tid, 0, rt.timer_new(self.dur(i)))
+                rt.set_state(tid, 1)
+            else:
+                cs: Cases = Cases()
+                cs.recv(rt.reg(tid, 0))
+                cs.recv(rt.ctx_done(gctx))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                rt.timer_free(rt.reg(tid, 0))
+                if r == 0:
+                    if i == 2:
+                        self.log(rt, "task 2 fails")
+                        return rt.done(tid, 7)
+                    self.log(rt, "task " + str(i) + " ok")
+                    return rt.done(tid, 0)
+                self.log(rt, "task " + str(i) + " canceled: " + errtext(rt.ctx_cause(gctx)))
+                return rt.done(tid, 1)
+
+    def dur(self, i: int) -> int:
+        if i == 0:
+            return 30
+        if i == 1:
+            return 10
+        if i == 2:
+            return 20
+        if i == 3:
+            return 15
+        if i == 4:
+            return 12
+        return 25
+
+    def eg_main(self, rt: Runtime, tid: int) -> int:
+        if rt.state(tid) == 0:
+            self.g = rt.group_new(0, 2)
+            i: int = 0
+            while i < 6:
+                rt.group_go(self.g, 60, i)
+                i += 1
+            rt.set_state(tid, 1)
+        if rt.group_wait(tid, self.g) == PENDING:
+            return POLL_PENDING
+        self.log(rt, "wait: " + errtext(rt.group_err(self.g)) + " ctxerr=" + errtext(rt.ctx_err(rt.group_ctx(self.g))))
+        return rt.done(tid, 0)
+
+    # ---- 7. ticker with a slow consumer: a = ticker, b = ctx
+    def tk_main(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                cs: Cases = Cases()
+                cs.recv(self.a)
+                cs.recv(rt.ctx_done(self.b))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                if r == 0:
+                    n: int = rt.reg(tid, 0) + 1
+                    rt.set_reg(tid, 0, n)
+                    self.log(rt, "tick " + str(n) + " scheduled " + str(rt.val()))
+                    if n == 3:
+                        rt.set_state(tid, 1)
+                else:
+                    self.log(rt, "stop: " + errtext(rt.ctx_err(self.b)) + " after " + str(rt.reg(tid, 0)) + " ticks")
+                    return rt.done(tid, 0)
+            else:
+                if rt.sleep(tid, 25) == PENDING:
+                    return POLL_PENDING
+                self.log(rt, "slow handler done")
+                rt.set_state(tid, 0)
+
+    # ---- 8. semaphore of 2: a = sem, c = wg
+    def sem_job(self, rt: Runtime, tid: int) -> int:
+        i: int = rt.arg(tid)
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                if rt.sleep(tid, i) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 1)
+            elif st == 1:
+                if rt.acquire(tid, self.a) == PENDING:
+                    return POLL_PENDING
+                self.log(rt, "job " + str(i) + " acquired")
+                rt.set_state(tid, 2)
+            elif st == 2:
+                d: int = 25
+                if i == 1:
+                    d = 10
+                elif i == 2:
+                    d = 30
+                elif i == 3:
+                    d = 10
+                elif i == 4:
+                    d = 20
+                elif i == 5:
+                    d = 15
+                if rt.sleep(tid, d) == PENDING:
+                    return POLL_PENDING
+                rt.release(tid, self.a)
+                self.log(rt, "job " + str(i) + " released")
+                rt.wg_done(self.c)
+                return rt.done(tid, 0)
+            else:
+                return rt.done(tid, 0)
+
+    def sem_main(self, rt: Runtime, tid: int) -> int:
+        if rt.wg_wait(tid, self.c) == PENDING:
+            return POLL_PENDING
+        self.log(rt, "all released")
+        return rt.done(tid, 0)
+
+    def sorted_lines(self) -> list[str]:
+        n: int = len(self.at)
+        idx: list[int] = []
+        i: int = 0
+        while i < n:
+            idx.append(i)
+            i += 1
+        # insertion sort by (instant, text)
+        i = 1
+        while i < n:
+            x: int = idx[i]
+            j: int = i - 1
+            while j >= 0 and self.later(idx[j], x):
+                idx[j + 1] = idx[j]
+                j -= 1
+            idx[j + 1] = x
+            i += 1
+        out: list[str] = []
+        i = 0
+        while i < n:
+            out.append(str(self.at[idx[i]]) + "\t" + self.txt[idx[i]])
+            i += 1
+        return out
+
+    def later(self, p: int, q: int) -> bool:
+        if self.at[p] != self.at[q]:
+            return self.at[p] > self.at[q]
+        return self.txt[p] > self.txt[q]
+
+def run_scenario(name: str) -> list[str]:
+    rt: Runtime = Runtime(0, 3)
+    app: App = App(0)
+    if name == "pipeline":
+        app.a = rt.chan_new(0)
+        rt.spawn(10, 0)
+        rt.spawn(11, 0)
+    elif name == "pingpong":
+        app.a = rt.chan_new(0)
+        app.b = rt.chan_new(0)
+        app.c = rt.wg_new()
+        rt.wg_add(app.c, 2)
+        rt.spawn(20, 0)
+        rt.spawn(21, 0)
+        rt.spawn(22, 0)
+    elif name == "workerpool":
+        app.a = rt.chan_new(4)
+        app.b = rt.chan_new(0)
+        app.c = rt.wg_new()
+        rt.wg_add(app.c, 3)
+        rt.spawn(30, 0)
+        rt.spawn(30, 0)
+        rt.spawn(30, 0)
+        rt.spawn(31, 0)
+        rt.spawn(32, 0)
+    elif name == "select_timeout":
+        app.a = rt.chan_new(0)
+        app.b = rt.ctx_with_timeout(0, 95)
+        rt.spawn(40, 0)
+        rt.spawn(41, 0)
+    elif name == "requests":
+        app.a = rt.ctx_with_cancel(0)
+        i: int = 0
+        while i < 6:
+            rt.spawn(50, i)
+            i += 1
+        rt.spawn(51, 0)
+    elif name == "errgroup":
+        rt.spawn(61, 0)
+    elif name == "ticker_slow":
+        app.b = rt.ctx_with_timeout(0, 105)
+        app.a = rt.ticker_new(10)
+        rt.spawn(70, 0)
+    elif name == "semaphore":
+        app.a = rt.semaphore_new(2)
+        app.c = rt.wg_new()
+        rt.wg_add(app.c, 6)
+        j: int = 0
+        while j < 6:
+            rt.spawn(80, j)
+            j += 1
+        rt.spawn(81, 0)
+    run_virtual(app, rt, 1 << 40)
+    check_eq(rt.alive(), 0, name + ": every task finished")
+    return app.sorted_lines()
+
+def main() -> int:
+    text: str = fs.read_text("tests/vectors/traces.txt")
+    lines: list[str] = text.split("\n")
+    name: str = ""
+    want: list[str] = []
+    for line in lines:
+        if line.startswith("== ") or line == "":
+            if name != "":
+                got: list[str] = run_scenario(name)
+                same: bool = len(got) == len(want)
+                k: int = 0
+                while same and k < len(got):
+                    if got[k] != want[k]:
+                        same = False
+                        print(name + ": line " + str(k) + ": got '" + got[k] + "' want '" + want[k] + "'")
+                    k += 1
+                if not same:
+                    print(name + ": got " + str(len(got)) + " events, want " + str(len(want)))
+                    k = 0
+                    while k < len(got):
+                        print("  got " + got[k])
+                        k += 1
+                check(same, "trace " + name)
+                name = ""
+                want = []
+            if line.startswith("== "):
+                name = line[3:]
+        else:
+            want.append(line)
+    finish("test_traces")
+    return 0
+
+main()
