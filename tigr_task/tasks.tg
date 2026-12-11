@@ -1,0 +1,159 @@
+# tigr_task/tasks.tg - the task table and the run queue.
+#
+# A task is NOT a closure and NOT a coroutine (DaoMai 0.2.4 has no generators, no escaping
+# closures and no function values on Linux). It is a row: a `kind` the program dispatches on,
+# an `arg`, a `state` number for the program's own state machine and four int registers.
+# The program's step function is `poll(rt, tid) -> int`; it reads and writes its state through
+# the runtime and returns POLL_DONE, POLL_PENDING or POLL_YIELD.
+
+POLL_DONE: int = 0
+POLL_PENDING: int = 1
+POLL_YIELD: int = 2
+
+ST_FREE: int = 0
+ST_RUNNABLE: int = 1
+ST_RUNNING: int = 2
+ST_PARKED: int = 3
+ST_DONE: int = 4
+
+class Tasks:
+    status: list[int]
+    kind: list[int]
+    arg: list[int]
+    state: list[int]
+    regs: list[int]
+    notified: list[bool]
+    exit_code: list[int]
+    done_ch: list[int]
+    group: list[int]
+    detached: list[bool]
+    aborted: list[bool]
+    queued: list[bool]
+    free_ids: list[int]
+    runq: list[int]
+    qhead: int
+    live: int
+    polls: int
+
+    def __init__(self) -> None:
+        self.status = []
+        self.kind = []
+        self.arg = []
+        self.state = []
+        self.regs = []
+        self.notified = []
+        self.exit_code = []
+        self.done_ch = []
+        self.group = []
+        self.detached = []
+        self.aborted = []
+        self.queued = []
+        self.free_ids = []
+        self.runq = []
+        self.qhead = 0
+        self.live = 0
+        self.polls = 0
+
+    def spawn(self, kind: int, arg: int, detached: bool, group: int) -> int:
+        """Create a runnable task."""
+        tid: int = 0
+        if len(self.free_ids) > 0:
+            tid = self.free_ids.pop()
+            self.status[tid] = ST_RUNNABLE
+            self.kind[tid] = kind
+            self.arg[tid] = arg
+            self.state[tid] = 0
+            self.regs[tid * 4] = 0
+            self.regs[tid * 4 + 1] = 0
+            self.regs[tid * 4 + 2] = 0
+            self.regs[tid * 4 + 3] = 0
+            self.notified[tid] = False
+            self.exit_code[tid] = 0
+            self.done_ch[tid] = -1
+            self.group[tid] = group
+            self.detached[tid] = detached
+            self.aborted[tid] = False
+        else:
+            self.status.append(ST_RUNNABLE)
+            self.kind.append(kind)
+            self.arg.append(arg)
+            self.state.append(0)
+            self.regs.append(0)
+            self.regs.append(0)
+            self.regs.append(0)
+            self.regs.append(0)
+            self.notified.append(False)
+            self.exit_code.append(0)
+            self.done_ch.append(-1)
+            self.group.append(group)
+            self.detached.append(detached)
+            self.aborted.append(False)
+            self.queued.append(False)
+            tid = len(self.status) - 1
+        self._push(tid)
+        self.live += 1
+        return tid
+
+    def valid(self, tid: int) -> bool:
+        return tid >= 0 and tid < len(self.status) and self.status[tid] != ST_FREE
+
+    def is_done(self, tid: int) -> bool:
+        return self.valid(tid) and self.status[tid] == ST_DONE
+
+    def wake(self, tid: int) -> None:
+        """Make a parked task runnable (a no-op for runnable and finished tasks). A task that is
+        being polled right now is remembered so that returning POLL_PENDING re-queues it."""
+        if tid < 0 or tid >= len(self.status):
+            return
+        s: int = self.status[tid]
+        if s == ST_PARKED:
+            self.status[tid] = ST_RUNNABLE
+            self._push(tid)
+        elif s == ST_RUNNING:
+            self.notified[tid] = True
+
+    def _push(self, tid: int) -> None:
+        if not self.queued[tid]:
+            self.queued[tid] = True
+            self.runq.append(tid)
+
+    def runnable(self) -> int:
+        return len(self.runq) - self.qhead
+
+    def pop(self) -> int:
+        """Next runnable task (FIFO), marked running; -1 when none."""
+        while self.qhead < len(self.runq):
+            tid: int = self.runq[self.qhead]
+            self.qhead += 1
+            self.queued[tid] = False
+            if self.qhead >= 64 and self.qhead * 2 >= len(self.runq):
+                self.runq = self.runq[self.qhead:]
+                self.qhead = 0
+            if self.status[tid] == ST_RUNNABLE:
+                self.status[tid] = ST_RUNNING
+                self.notified[tid] = False
+                self.polls += 1
+                return tid
+        return -1
+
+    def requeue(self, tid: int) -> None:
+        self.status[tid] = ST_RUNNABLE
+        self._push(tid)
+
+    def park(self, tid: int) -> None:
+        if self.notified[tid]:
+            self.notified[tid] = False
+            self.requeue(tid)
+        else:
+            self.status[tid] = ST_PARKED
+
+    def mark_done(self, tid: int, code: int) -> None:
+        self.status[tid] = ST_DONE
+        self.exit_code[tid] = code
+        self.live -= 1
+
+    def reap(self, tid: int) -> None:
+        """Free a finished task's row for reuse."""
+        if self.valid(tid) and self.status[tid] == ST_DONE:
+            self.status[tid] = ST_FREE
+            self.free_ids.append(tid)

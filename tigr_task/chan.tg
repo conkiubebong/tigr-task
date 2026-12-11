@@ -1,0 +1,460 @@
+# tigr_task/chan.tg - Go channels for a cooperative scheduler: unbuffered (rendezvous) and
+# buffered channels, close, and select over send and receive cases.
+#
+# Semantics follow the Go runtime (runtime/chan.go, runtime/select.go):
+#   * send on a closed channel is an error (Go panics; here the case completes with ok = 0),
+#   * receive on a closed channel drains the buffer first, then yields (0, "", ok = 0),
+#   * close wakes every parked receiver (ok = 0) and every parked sender (ok = 0),
+#   * select picks UNIFORMLY AMONG THE READY cases (seeded, deterministic generator),
+#   * a nil channel (id -1) is never ready,
+#   * an unbuffered send completes exactly when a receiver takes the value.
+#
+# A message is an int and a string (two lanes): enough for handles, codes and text; bulk byte
+# data stays in the owner's arena and travels as an index (zero copy).
+#
+# Parked operations are intrusive doubly linked waiter queues (O(1) enqueue and removal) so a
+# task selecting on a shared "done" channel does not leave garbage behind.
+
+from tigr_task.ops import Ops, OP_NONE, OP_WAIT, OP_DONE
+
+SEL_PENDING: int = -2       # select/recv/send parked the task: return "pending" from the step
+SEL_DEFAULT: int = -1       # no case ready and the call was non-blocking
+
+CASE_RECV: int = 0
+CASE_SEND: int = 1
+
+T_OK: int = 0
+T_CLOSED: int = 1
+T_BLOCK: int = 2
+
+class Cases:
+    """A list of select cases built for one call: c.recv(ch), c.send(ch, v, text)."""
+    kind: list[int]
+    ch: list[int]
+    val: list[int]
+    text: list[str]
+
+    def __init__(self) -> None:
+        self.kind = []
+        self.ch = []
+        self.val = []
+        self.text = []
+
+    def recv(self, ch: int) -> int:
+        """Add a receive case; returns its index."""
+        self.kind.append(CASE_RECV)
+        self.ch.append(ch)
+        self.val.append(0)
+        self.text.append("")
+        return len(self.kind) - 1
+
+    def send(self, ch: int, val: int, text: str) -> int:
+        """Add a send case; returns its index."""
+        self.kind.append(CASE_SEND)
+        self.ch.append(ch)
+        self.val.append(val)
+        self.text.append(text)
+        return len(self.kind) - 1
+
+    def count(self) -> int:
+        return len(self.kind)
+
+class Chans:
+    """All channels of one runtime, addressed by int id. `r_ok`, `r_val`, `r_str` hold the result
+    of the last completed receive or send (read them right after the call)."""
+    cap: list[int]
+    closed: list[bool]
+    used: list[bool]
+    vals: list[list[int]]
+    strs: list[list[str]]
+    bhead: list[int]
+    rqh: list[int]
+    rqt: list[int]
+    rqn: list[int]
+    sqh: list[int]
+    sqt: list[int]
+    sqn: list[int]
+    free_ch: list[int]
+    w_tid: list[int]
+    w_case: list[int]
+    w_val: list[int]
+    w_str: list[str]
+    w_ch: list[int]
+    w_dir: list[int]
+    w_next: list[int]
+    w_prev: list[int]
+    w_free: list[int]
+    treg: list[list[int]]
+    rng: int
+    r_ok: int
+    r_val: int
+    r_str: str
+
+    def __init__(self, seed: int) -> None:
+        self.cap = []
+        self.closed = []
+        self.used = []
+        self.vals = []
+        self.strs = []
+        self.bhead = []
+        self.rqh = []
+        self.rqt = []
+        self.rqn = []
+        self.sqh = []
+        self.sqt = []
+        self.sqn = []
+        self.free_ch = []
+        self.w_tid = []
+        self.w_case = []
+        self.w_val = []
+        self.w_str = []
+        self.w_ch = []
+        self.w_dir = []
+        self.w_next = []
+        self.w_prev = []
+        self.w_free = []
+        self.treg = []
+        self.rng = seed & 2147483647
+        if self.rng == 0:
+            self.rng = 88172645
+        self.r_ok = 0
+        self.r_val = 0
+        self.r_str = ""
+
+    # ------------------------------------------------------------------ ids
+
+    def make(self, cap: int) -> int:
+        """New channel with `cap` buffer slots (0 = unbuffered)."""
+        if len(self.free_ch) > 0:
+            ch: int = self.free_ch.pop()
+            self.cap[ch] = cap
+            self.closed[ch] = False
+            self.used[ch] = True
+            self.vals[ch] = []
+            self.strs[ch] = []
+            self.bhead[ch] = 0
+            self.rqh[ch] = -1
+            self.rqt[ch] = -1
+            self.rqn[ch] = 0
+            self.sqh[ch] = -1
+            self.sqt[ch] = -1
+            self.sqn[ch] = 0
+            return ch
+        self.cap.append(cap)
+        self.closed.append(False)
+        self.used.append(True)
+        self.vals.append([])
+        self.strs.append([])
+        self.bhead.append(0)
+        self.rqh.append(-1)
+        self.rqt.append(-1)
+        self.rqn.append(0)
+        self.sqh.append(-1)
+        self.sqt.append(-1)
+        self.sqn.append(0)
+        return len(self.cap) - 1
+
+    def is_open(self, ch: int) -> bool:
+        return ch >= 0 and ch < len(self.used) and self.used[ch] and not self.closed[ch]
+
+    def valid(self, ch: int) -> bool:
+        return ch >= 0 and ch < len(self.used) and self.used[ch]
+
+    def buffered(self, ch: int) -> int:
+        """Values buffered right now (Go len(ch))."""
+        return len(self.vals[ch]) - self.bhead[ch]
+
+    def capacity(self, ch: int) -> int:
+        return self.cap[ch]
+
+    def receivers_waiting(self, ch: int) -> int:
+        return self.rqn[ch]
+
+    def senders_waiting(self, ch: int) -> int:
+        return self.sqn[ch]
+
+    # ------------------------------------------------------------------ waiters
+
+    def _rand(self, n: int) -> int:
+        x: int = self.rng
+        x = x ^ ((x << 13) & 2147483647)
+        x = x ^ (x >> 17)
+        x = x ^ ((x << 5) & 2147483647)
+        if x == 0:
+            x = 88172645
+        self.rng = x
+        return x % n
+
+    def _new_waiter(self, tid: int, case: int, ch: int, dir: int, val: int, text: str) -> int:
+        w: int = 0
+        if len(self.w_free) > 0:
+            w = self.w_free.pop()
+            self.w_tid[w] = tid
+            self.w_case[w] = case
+            self.w_val[w] = val
+            self.w_str[w] = text
+            self.w_ch[w] = ch
+            self.w_dir[w] = dir
+            self.w_next[w] = -1
+            self.w_prev[w] = -1
+        else:
+            self.w_tid.append(tid)
+            self.w_case.append(case)
+            self.w_val.append(val)
+            self.w_str.append(text)
+            self.w_ch.append(ch)
+            self.w_dir.append(dir)
+            self.w_next.append(-1)
+            self.w_prev.append(-1)
+            w = len(self.w_tid) - 1
+        return w
+
+    def _enqueue(self, w: int) -> None:
+        ch: int = self.w_ch[w]
+        if self.w_dir[w] == CASE_RECV:
+            t: int = self.rqt[ch]
+            self.w_prev[w] = t
+            if t < 0:
+                self.rqh[ch] = w
+            else:
+                self.w_next[t] = w
+            self.rqt[ch] = w
+            self.rqn[ch] += 1
+        else:
+            t2: int = self.sqt[ch]
+            self.w_prev[w] = t2
+            if t2 < 0:
+                self.sqh[ch] = w
+            else:
+                self.w_next[t2] = w
+            self.sqt[ch] = w
+            self.sqn[ch] += 1
+
+    def _unlink(self, w: int) -> None:
+        ch: int = self.w_ch[w]
+        p: int = self.w_prev[w]
+        n: int = self.w_next[w]
+        if self.w_dir[w] == CASE_RECV:
+            if p < 0:
+                self.rqh[ch] = n
+            else:
+                self.w_next[p] = n
+            if n < 0:
+                self.rqt[ch] = p
+            else:
+                self.w_prev[n] = p
+            self.rqn[ch] -= 1
+        else:
+            if p < 0:
+                self.sqh[ch] = n
+            else:
+                self.w_next[p] = n
+            if n < 0:
+                self.sqt[ch] = p
+            else:
+                self.w_prev[n] = p
+            self.sqn[ch] -= 1
+        self.w_next[w] = -1
+        self.w_prev[w] = -1
+        self.w_str[w] = ""
+        self.w_free.append(w)
+
+    def _ensure_reg(self, tid: int) -> None:
+        while len(self.treg) <= tid:
+            self.treg.append([])
+
+    def drop_waiters(self, tid: int) -> None:
+        """Remove every parked case of `tid` (the operation was completed or abandoned)."""
+        if tid >= len(self.treg):
+            return
+        regs: list[int] = self.treg[tid]
+        i: int = 0
+        while i < len(regs):
+            self._unlink(regs[i])
+            i += 1
+        self.treg[tid] = []
+
+    def cancel_wait(self, ops: Ops, tid: int) -> None:
+        """Abandon a parked operation of `tid` (used when a task is aborted)."""
+        ops.ensure(tid)
+        if ops.st[tid] == OP_WAIT:
+            self.drop_waiters(tid)
+            ops.reset(tid)
+
+    # ------------------------------------------------------------------ buffer
+
+    def _buf_push(self, ch: int, val: int, text: str) -> None:
+        self.vals[ch].append(val)
+        self.strs[ch].append(text)
+
+    def _buf_pop(self, ch: int) -> None:
+        h: int = self.bhead[ch]
+        self.r_val = self.vals[ch][h]
+        self.r_str = self.strs[ch][h]
+        self.strs[ch][h] = ""
+        h += 1
+        if h >= 32 and h * 2 >= len(self.vals[ch]):
+            self.vals[ch] = self.vals[ch][h:]
+            self.strs[ch] = self.strs[ch][h:]
+            h = 0
+        self.bhead[ch] = h
+
+    # ------------------------------------------------------------------ readiness
+
+    def recv_ready(self, ch: int) -> bool:
+        if ch < 0:
+            return False
+        return self.closed[ch] or self.buffered(ch) > 0 or self.sqh[ch] >= 0
+
+    def send_ready(self, ch: int) -> bool:
+        if ch < 0:
+            return False
+        return self.closed[ch] or self.rqh[ch] >= 0 or self.buffered(ch) < self.cap[ch]
+
+    # ------------------------------------------------------------------ non-blocking attempts
+
+    def _complete(self, ops: Ops, w: int, ok: int, val: int, text: str) -> None:
+        tid: int = self.w_tid[w]
+        case: int = self.w_case[w]
+        self.drop_waiters(tid)
+        ops.finish(tid, case, ok, val, text)
+
+    def try_recv(self, ops: Ops, ch: int) -> int:
+        """One non-blocking receive. T_OK: value in r_val/r_str, r_ok = 1. T_CLOSED: closed and
+        drained (r_ok = 0). T_BLOCK: nothing to take."""
+        if self.buffered(ch) > 0:
+            self._buf_pop(ch)
+            self.r_ok = 1
+            sw: int = self.sqh[ch]
+            if sw >= 0:
+                # a parked sender's value moves into the slot just freed
+                self._buf_push(ch, self.w_val[sw], self.w_str[sw])
+                self._complete(ops, sw, 1, 0, "")
+            return T_OK
+        sw2: int = self.sqh[ch]
+        if sw2 >= 0:
+            self.r_val = self.w_val[sw2]
+            self.r_str = self.w_str[sw2]
+            self.r_ok = 1
+            self._complete(ops, sw2, 1, 0, "")
+            return T_OK
+        if self.closed[ch]:
+            self.r_ok = 0
+            self.r_val = 0
+            self.r_str = ""
+            return T_CLOSED
+        return T_BLOCK
+
+    def try_send(self, ops: Ops, ch: int, val: int, text: str) -> int:
+        """One non-blocking send. T_OK: delivered or buffered. T_CLOSED: the channel is closed.
+        T_BLOCK: no receiver and no room."""
+        if self.closed[ch]:
+            return T_CLOSED
+        rw: int = self.rqh[ch]
+        if rw >= 0:
+            self._complete(ops, rw, 1, val, text)
+            return T_OK
+        if self.buffered(ch) < self.cap[ch]:
+            self._buf_push(ch, val, text)
+            return T_OK
+        return T_BLOCK
+
+    def offer(self, ops: Ops, ch: int, val: int) -> bool:
+        """Non-blocking send used by timers and I/O sources: drops the value when the channel is
+        full or closed. True when delivered or buffered."""
+        if ch < 0 or not self.used[ch]:
+            return False
+        return self.try_send(ops, ch, val, "") == T_OK
+
+    # ------------------------------------------------------------------ select
+
+    def select(self, ops: Ops, tid: int, cs: Cases, block: bool) -> int:
+        """Run a select. Returns the index of the case that completed, SEL_DEFAULT when `block`
+        is false and nothing was ready, or SEL_PENDING when the task is parked: return
+        "pending" from the step and call select again (with the same cases) when polled.
+        After a case index is returned: r_ok / r_val / r_str hold the result (recv: ok = 1 with
+        the value, or ok = 0 when the channel is closed; send: ok = 1 sent, ok = 0 the channel
+        is closed)."""
+        ops.ensure(tid)
+        if ops.st[tid] == OP_DONE:
+            c: int = ops.rcase[tid]
+            self.r_ok = ops.rok[tid]
+            self.r_val = ops.rval[tid]
+            self.r_str = ops.rstr[tid]
+            ops.reset(tid)
+            return c
+        if ops.st[tid] == OP_WAIT:
+            return SEL_PENDING
+        n: int = len(cs.kind)
+        ready: int = 0
+        i: int = 0
+        while i < n:
+            if cs.kind[i] == CASE_RECV:
+                if self.recv_ready(cs.ch[i]):
+                    ready += 1
+            else:
+                if self.send_ready(cs.ch[i]):
+                    ready += 1
+            i += 1
+        if ready > 0:
+            pick: int = 0
+            if ready > 1:
+                pick = self._rand(ready)
+            i = 0
+            while i < n:
+                isready: bool = False
+                if cs.kind[i] == CASE_RECV:
+                    isready = self.recv_ready(cs.ch[i])
+                else:
+                    isready = self.send_ready(cs.ch[i])
+                if isready:
+                    if pick == 0:
+                        if cs.kind[i] == CASE_RECV:
+                            self.try_recv(ops, cs.ch[i])
+                        else:
+                            r: int = self.try_send(ops, cs.ch[i], cs.val[i], cs.text[i])
+                            if r == T_OK:
+                                self.r_ok = 1
+                            else:
+                                self.r_ok = 0
+                        return i
+                    pick -= 1
+                i += 1
+        if not block:
+            return SEL_DEFAULT
+        self._ensure_reg(tid)
+        i = 0
+        while i < n:
+            ch: int = cs.ch[i]
+            if ch >= 0:
+                w: int = self._new_waiter(tid, i, ch, cs.kind[i], cs.val[i], cs.text[i])
+                self._enqueue(w)
+                self.treg[tid].append(w)
+            i += 1
+        ops.st[tid] = OP_WAIT
+        return SEL_PENDING
+
+    # ------------------------------------------------------------------ close / free
+
+    def close(self, ops: Ops, ch: int) -> bool:
+        """Close the channel. False when it was already closed (Go panics). Parked receivers
+        complete with ok = 0 and parked senders with ok = 0."""
+        if self.closed[ch]:
+            return False
+        self.closed[ch] = True
+        while self.rqh[ch] >= 0:
+            self._complete(ops, self.rqh[ch], 0, 0, "")
+        while self.sqh[ch] >= 0:
+            self._complete(ops, self.sqh[ch], 0, 0, "")
+        return True
+
+    def release(self, ops: Ops, ch: int) -> None:
+        """Close (if open) and recycle the id. Do not use the id afterwards."""
+        if ch < 0 or ch >= len(self.used) or not self.used[ch]:
+            return
+        self.close(ops, ch)
+        self.used[ch] = False
+        self.vals[ch] = []
+        self.strs[ch] = []
+        self.bhead[ch] = 0
+        self.free_ch.append(ch)

@@ -1,0 +1,762 @@
+# tigr_task/runtime.tg - the cooperative runtime: tasks, timers, channels, contexts, wait groups
+# and groups, all driven by a clock the CALLER advances.
+#
+# The runtime performs no I/O and reads no clock, so every program written against it can run
+# under a fake clock (a test, a simulation) or under the real driver (tigr_task.driver).
+# The shape of a program:
+#
+#     rt = Runtime(0, 1)                    # start tick, select seed
+#     t = rt.spawn(KIND_WORKER, 7)          # a task is a row, see tasks.tg
+#     while True:
+#         tid = rt.next()                   # next runnable task, -1 when none
+#         if tid < 0: break
+#         r = my_poll(rt, tid)              # YOUR step function, dispatching on rt.kind(tid)
+#         rt.after_poll(tid, r)             # POLL_DONE / POLL_PENDING / POLL_YIELD
+#     rt.advance(rt.next_deadline())        # jump (fake clock) or sleep (real clock) to the timer
+#
+# The helpers in tigr_task.run package that loop.
+#
+# Blocking operations are retried: when a call returns PENDING the task returns POLL_PENDING;
+# when the task is polled again it makes the SAME call, which then returns the result.
+
+from tigr_task.wheel import Wheel
+from tigr_task.ops import Ops, OP_NONE, OP_WAIT, OP_DONE
+from tigr_task.chan import Chans, Cases, SEL_PENDING, SEL_DEFAULT, CASE_RECV, CASE_SEND, T_OK, T_CLOSED, T_BLOCK
+from tigr_task.tasks import Tasks, POLL_DONE, POLL_PENDING, POLL_YIELD, ST_FREE, ST_RUNNABLE, ST_RUNNING, ST_PARKED, ST_DONE
+from tigr_task.ctx import Contexts, ERR_NONE, ERR_CANCELED, ERR_DEADLINE, CK_BACKGROUND, CK_CANCEL, CK_VALUE, CK_NOCANCEL
+from tigr_task.sync import Syncs, SYNC_OK, SYNC_PENDING
+
+PENDING: int = -2           # a blocking call parked the task
+WOULD_BLOCK: int = -1       # a non-blocking call could not proceed
+OK: int = 0
+
+CK_PLAIN: int = 0
+CK_TIMER: int = 1
+CK_TICKER: int = 2
+CK_IO: int = 3
+
+ABORTED: int = -1           # exit code of an aborted task
+
+class Runtime:
+    clock: int
+    wheel: Wheel
+    ops: Ops
+    chans: Chans
+    tasks: Tasks
+    ctxs: Contexts
+    syncs: Syncs
+    one_recv: Cases
+    one_send: Cases
+    # per channel
+    ckind: list[int]
+    tm_entry: list[int]
+    tm_period: list[int]
+    io_fd: list[int]
+    io_ev: list[int]
+    # per context
+    cx_entry: list[int]
+    cx_dlcode: list[int]
+    cx_dltext: list[str]
+    # per task
+    sleep_ch: list[int]
+    # groups
+    g_wg: list[int]
+    g_ctx: list[int]
+    g_limit: list[int]
+    g_active: list[int]
+    g_err: list[int]
+    g_qkind: list[list[int]]
+    g_qarg: list[list[int]]
+    g_used: list[bool]
+    g_free: list[int]
+
+    def __init__(self, start: int, seed: int) -> None:
+        self.clock = start
+        self.wheel = Wheel(start)
+        self.ops = Ops()
+        self.chans = Chans(seed)
+        self.tasks = Tasks()
+        self.ctxs = Contexts()
+        self.syncs = Syncs()
+        self.one_recv = Cases()
+        self.one_recv.recv(-1)
+        self.one_send = Cases()
+        self.one_send.send(-1, 0, "")
+        self.ckind = []
+        self.tm_entry = []
+        self.tm_period = []
+        self.io_fd = []
+        self.io_ev = []
+        self.cx_entry = []
+        self.cx_dlcode = []
+        self.cx_dltext = []
+        self.sleep_ch = []
+        self.g_wg = []
+        self.g_ctx = []
+        self.g_limit = []
+        self.g_active = []
+        self.g_err = []
+        self.g_qkind = []
+        self.g_qarg = []
+        self.g_used = []
+        self.g_free = []
+        self._cx_grow()
+
+    # ================================================================== time
+
+    def now(self) -> int:
+        """The runtime's current tick (what the caller last passed to advance)."""
+        return self.clock
+
+    def next_deadline(self) -> int:
+        """Earliest tick at which advance() has work, or -1 when no timer is pending."""
+        return self.wheel.next_deadline()
+
+    def advance(self, now: int) -> int:
+        """Set the time to `now` (ignored when it is in the past) and fire every timer due.
+        Returns how many fired."""
+        if now < self.clock:
+            now = self.clock
+        n: int = self.wheel.advance(now)
+        self.clock = now
+        if n > 0:
+            tags: list[int] = self.wheel.take()
+            i: int = 0
+            while i < len(tags):
+                self._fire(tags[i], now)
+                i += 1
+        return n
+
+    def _fire(self, tag: int, target: int) -> None:
+        if tag < 0:
+            c: int = -tag - 1
+            self.cx_entry_fired(c)
+            return
+        ch: int = tag
+        e: int = self.tm_entry[ch]
+        when: int = self.wheel.when[e]
+        self.chans.offer(self.ops, ch, when)
+        if self.ckind[ch] == CK_TICKER:
+            p: int = self.tm_period[ch]
+            nxt: int = when + p * (1 + (target - when) // p)
+            self.wheel.add(e, nxt)
+
+    # ================================================================== tasks
+
+    def _pump(self) -> None:
+        w: list[int] = self.ops.woken
+        if len(w) > 0:
+            self.ops.woken = []
+            i: int = 0
+            while i < len(w):
+                self.tasks.wake(w[i])
+                i += 1
+
+    def spawn(self, kind: int, arg: int) -> int:
+        """Start a detached task (its row is recycled when it finishes; it cannot be joined)."""
+        return self._spawn(kind, arg, True, -1)
+
+    def spawn_joinable(self, kind: int, arg: int) -> int:
+        """Start a task whose exit code can be read and which can be joined; call reap(tid)
+        when done with it."""
+        return self._spawn(kind, arg, False, -1)
+
+    def _spawn(self, kind: int, arg: int, detached: bool, group: int) -> int:
+        tid: int = self.tasks.spawn(kind, arg, detached, group)
+        self.ops.ensure(tid)
+        self.ops.reset(tid)
+        while len(self.sleep_ch) <= tid:
+            self.sleep_ch.append(-1)
+        self.sleep_ch[tid] = -1
+        return tid
+
+    def next(self) -> int:
+        """The next runnable task, or -1 when none can run until time advances or I/O arrives."""
+        self._pump()
+        return self.tasks.pop()
+
+    def runnable(self) -> int:
+        self._pump()
+        return self.tasks.runnable()
+
+    def after_poll(self, tid: int, r: int) -> None:
+        """Report what the step function returned for task `tid`."""
+        self._pump()
+        if self.tasks.aborted[tid]:
+            self._finish(tid, ABORTED)
+            return
+        if r == POLL_DONE:
+            self._finish(tid, self.tasks.exit_code[tid])
+        elif r == POLL_YIELD:
+            self.tasks.requeue(tid)
+        else:
+            self.tasks.park(tid)
+
+    def done(self, tid: int, code: int) -> int:
+        """Finish the task with an exit code: `return rt.done(tid, 0)` from a step."""
+        self.tasks.exit_code[tid] = code
+        return POLL_DONE
+
+    def _finish(self, tid: int, code: int) -> None:
+        self.tasks.mark_done(tid, code)
+        self.chans.cancel_wait(self.ops, tid)
+        self.syncs.drop_wait(self.ops, tid)
+        if tid < len(self.sleep_ch) and self.sleep_ch[tid] >= 0:
+            self.timer_free(self.sleep_ch[tid])
+            self.sleep_ch[tid] = -1
+        dc: int = self.tasks.done_ch[tid]
+        if dc >= 0:
+            self.chans.close(self.ops, dc)
+        g: int = self.tasks.group[tid]
+        if g >= 0:
+            self._group_finished(g, code)
+        if self.tasks.detached[tid]:
+            self.tasks.reap(tid)
+
+    def abort(self, tid: int) -> None:
+        """Cancel a task: it never runs again; its exit code is ABORTED. Resources it holds
+        (timers, channels) are the program's to free."""
+        if not self.tasks.valid(tid) or self.tasks.status[tid] == ST_DONE:
+            return
+        if self.tasks.status[tid] == ST_RUNNING:
+            self.tasks.aborted[tid] = True
+            return
+        self._finish(tid, ABORTED)
+
+    def wake(self, tid: int) -> None:
+        """Make a task that returned POLL_PENDING runnable (the program's own wake-ups)."""
+        self.tasks.wake(tid)
+
+    def kind(self, tid: int) -> int:
+        return self.tasks.kind[tid]
+
+    def arg(self, tid: int) -> int:
+        return self.tasks.arg[tid]
+
+    def state(self, tid: int) -> int:
+        return self.tasks.state[tid]
+
+    def set_state(self, tid: int, s: int) -> None:
+        self.tasks.state[tid] = s
+
+    def reg(self, tid: int, i: int) -> int:
+        return self.tasks.regs[tid * 4 + i]
+
+    def set_reg(self, tid: int, i: int, v: int) -> None:
+        self.tasks.regs[tid * 4 + i] = v
+
+    def alive(self) -> int:
+        """Tasks started and not finished."""
+        return self.tasks.live
+
+    def is_done(self, tid: int) -> bool:
+        return self.tasks.is_done(tid)
+
+    def exit_code(self, tid: int) -> int:
+        return self.tasks.exit_code[tid]
+
+    def reap(self, tid: int) -> None:
+        """Release the row of a finished joinable task and its done channel."""
+        dc: int = self.tasks.done_ch[tid]
+        if dc >= 0:
+            self.chans.release(self.ops, dc)
+            self.tasks.done_ch[tid] = -1
+        self.tasks.reap(tid)
+
+    def done_chan(self, tid: int) -> int:
+        """Channel closed when the (joinable) task finishes; usable in select."""
+        dc: int = self.tasks.done_ch[tid]
+        if dc < 0:
+            dc = self.chan_new(0)
+            self.tasks.done_ch[tid] = dc
+            if self.tasks.status[tid] == ST_DONE:
+                self.chans.close(self.ops, dc)
+        return dc
+
+    def join(self, waiter: int, target: int) -> int:
+        """Wait for `target` to finish: OK, or PENDING after parking `waiter`."""
+        r: int = self.recv(waiter, self.done_chan(target), True)
+        if r == PENDING:
+            return PENDING
+        return OK
+
+    def sleep(self, tid: int, delay: int) -> int:
+        """Sleep `delay` ticks: PENDING until the time has passed, then OK."""
+        while len(self.sleep_ch) <= tid:
+            self.sleep_ch.append(-1)
+        ch: int = self.sleep_ch[tid]
+        if ch < 0:
+            ch = self.timer_new(delay)
+            self.sleep_ch[tid] = ch
+        r: int = self.recv(tid, ch, True)
+        if r == PENDING:
+            return PENDING
+        self.timer_free(ch)
+        self.sleep_ch[tid] = -1
+        return OK
+
+    # ================================================================== channels
+
+    def chan_new(self, cap: int) -> int:
+        ch: int = self.chans.make(cap)
+        self._ch_grow(ch)
+        self.ckind[ch] = CK_PLAIN
+        self.tm_entry[ch] = -1
+        return ch
+
+    def _ch_grow(self, ch: int) -> None:
+        while len(self.ckind) <= ch:
+            self.ckind.append(CK_PLAIN)
+            self.tm_entry.append(-1)
+            self.tm_period.append(0)
+            self.io_fd.append(-1)
+            self.io_ev.append(0)
+
+    def chan_free(self, ch: int) -> None:
+        """Close (waking waiters) and recycle a channel id."""
+        if ch < 0 or not self.chans.valid(ch):
+            return
+        if self.ckind[ch] == CK_TIMER or self.ckind[ch] == CK_TICKER:
+            self.timer_free(ch)
+            return
+        self.chans.release(self.ops, ch)
+
+    def close(self, ch: int) -> bool:
+        """close(ch). False when it was already closed (Go panics)."""
+        return self.chans.close(self.ops, ch)
+
+    def chan_len(self, ch: int) -> int:
+        return self.chans.buffered(ch)
+
+    def chan_cap(self, ch: int) -> int:
+        return self.chans.capacity(ch)
+
+    def send(self, tid: int, ch: int, val: int, text: str, block: bool) -> int:
+        """Send on a channel. OK (then ok() is 1 sent, 0 the channel is closed), WOULD_BLOCK
+        (non-blocking and nobody takes it) or PENDING (parked; call again when polled)."""
+        self.one_send.ch[0] = ch
+        self.one_send.val[0] = val
+        self.one_send.text[0] = text
+        r: int = self.chans.select(self.ops, tid, self.one_send, block)
+        if r == SEL_PENDING:
+            return PENDING
+        if r == SEL_DEFAULT:
+            return WOULD_BLOCK
+        return OK
+
+    def recv(self, tid: int, ch: int, block: bool) -> int:
+        """Receive. OK (then ok() is 1 and val()/text() hold the message, or ok() is 0: closed),
+        WOULD_BLOCK or PENDING as for send."""
+        self.one_recv.ch[0] = ch
+        r: int = self.chans.select(self.ops, tid, self.one_recv, block)
+        if r == SEL_PENDING:
+            return PENDING
+        if r == SEL_DEFAULT:
+            return WOULD_BLOCK
+        return OK
+
+    def select(self, tid: int, cs: Cases, block: bool) -> int:
+        """Go select: the index of the case that completed, WOULD_BLOCK (-1: the default case,
+        when block is false) or PENDING (-2). The result is in ok() / val() / text()."""
+        return self.chans.select(self.ops, tid, cs, block)
+
+    def ok(self) -> int:
+        return self.chans.r_ok
+
+    def val(self) -> int:
+        return self.chans.r_val
+
+    def text(self) -> str:
+        return self.chans.r_str
+
+    # ================================================================== timers and tickers
+
+    def timer_new(self, delay: int) -> int:
+        """time.NewTimer: a channel that receives the expiry tick once, `delay` ticks from now."""
+        ch: int = self.chans.make(1)
+        self._ch_grow(ch)
+        self.ckind[ch] = CK_TIMER
+        e: int = self.wheel.new_entry(ch)
+        self.tm_entry[ch] = e
+        if delay < 0:
+            delay = 0
+        self.wheel.add(e, self.clock + delay)
+        return ch
+
+    def ticker_new(self, period: int) -> int:
+        """time.NewTicker: a channel that receives a tick every `period` ticks (> 0). A slow
+        receiver loses ticks (the channel holds one), as in Go."""
+        ch: int = self.chans.make(1)
+        self._ch_grow(ch)
+        self.ckind[ch] = CK_TICKER
+        e: int = self.wheel.new_entry(ch)
+        self.tm_entry[ch] = e
+        self.tm_period[ch] = period
+        self.wheel.add(e, self.clock + period)
+        return ch
+
+    def _drain(self, ch: int) -> bool:
+        if self.chans.buffered(ch) > 0:
+            self.chans._buf_pop(ch)
+            return True
+        return False
+
+    def timer_stop(self, ch: int) -> bool:
+        """Timer.Stop: True when the call stopped a timer that had not been received yet (a
+        fired but unreceived value is discarded, as in Go 1.23)."""
+        active: bool = self.wheel.cancel(self.tm_entry[ch])
+        stale: bool = self._drain(ch)
+        return active or stale
+
+    def timer_reset(self, ch: int, delay: int) -> bool:
+        """Timer.Reset: same result as Stop, then restarts the timer."""
+        r: bool = self.timer_stop(ch)
+        if delay < 0:
+            delay = 0
+        self.wheel.add(self.tm_entry[ch], self.clock + delay)
+        return r
+
+    def ticker_stop(self, ch: int) -> None:
+        self.wheel.cancel(self.tm_entry[ch])
+        self._drain(ch)
+
+    def ticker_reset(self, ch: int, period: int) -> None:
+        self.ticker_stop(ch)
+        self.tm_period[ch] = period
+        self.wheel.add(self.tm_entry[ch], self.clock + period)
+
+    def timer_free(self, ch: int) -> None:
+        """Stop and recycle a timer or ticker channel."""
+        if ch < 0 or not self.chans.valid(ch):
+            return
+        e: int = self.tm_entry[ch]
+        if e >= 0:
+            self.wheel.release(e)
+            self.tm_entry[ch] = -1
+        self.ckind[ch] = CK_PLAIN
+        self.chans.release(self.ops, ch)
+
+    # ================================================================== contexts
+
+    def _cx_grow(self) -> None:
+        while len(self.cx_entry) < len(self.ctxs.kind):
+            self.cx_entry.append(-1)
+            self.cx_dlcode.append(0)
+            self.cx_dltext.append("")
+
+    def ctx_background(self) -> int:
+        return 0
+
+    def _cx_new(self, kind: int, parent: int) -> int:
+        c: int = self.ctxs.new_node(kind, parent)
+        self._cx_grow()
+        self.cx_entry[c] = -1
+        self.cx_dlcode[c] = 0
+        self.cx_dltext[c] = ""
+        if kind == CK_CANCEL:
+            self.ctxs.done_ch[c] = self.chan_new(0)
+        return c
+
+    def _cx_finish_cancel(self, done: list[int]) -> None:
+        i: int = 0
+        while i < len(done):
+            o: int = done[i]
+            e: int = self.cx_entry[o]
+            if e >= 0:
+                self.wheel.release(e)
+                self.cx_entry[o] = -1
+            self.chans.close(self.ops, self.ctxs.done_ch[o])
+            i += 1
+
+    def ctx_with_cancel(self, parent: int) -> int:
+        """context.WithCancel. Call ctx_cancel when done (then ctx_release to recycle)."""
+        c: int = self._cx_new(CK_CANCEL, parent)
+        self._cx_finish_cancel(self.ctxs.attach(c))
+        return c
+
+    def ctx_with_cancel_cause(self, parent: int) -> int:
+        return self.ctx_with_cancel(parent)
+
+    def ctx_with_deadline(self, parent: int, deadline: int) -> int:
+        """context.WithDeadline: `deadline` is an absolute tick."""
+        return self.ctx_with_deadline_cause(parent, deadline, 0, "")
+
+    def ctx_with_deadline_cause(self, parent: int, deadline: int, ccode: int, ctext: str) -> int:
+        cur: int = self.ctxs.deadline(parent)
+        if cur >= 0 and cur < deadline:
+            return self.ctx_with_cancel(parent)
+        c: int = self._cx_new(CK_CANCEL, parent)
+        self.ctxs.dl[c] = deadline
+        self.ctxs.own_dl[c] = True
+        self.cx_dlcode[c] = ccode
+        self.cx_dltext[c] = ctext
+        self._cx_finish_cancel(self.ctxs.attach(c))
+        dur: int = deadline - self.clock
+        if dur <= 0:
+            self._cx_finish_cancel(self.ctxs.cancel(c, ERR_DEADLINE, ccode, ctext, True))
+            return c
+        if self.ctxs.err[c] == ERR_NONE:
+            e: int = self.wheel.new_entry(-(c + 1))
+            self.cx_entry[c] = e
+            self.wheel.add(e, deadline)
+        return c
+
+    def ctx_with_timeout(self, parent: int, timeout: int) -> int:
+        """context.WithTimeout."""
+        return self.ctx_with_deadline_cause(parent, self.clock + timeout, 0, "")
+
+    def ctx_with_timeout_cause(self, parent: int, timeout: int, ccode: int, ctext: str) -> int:
+        return self.ctx_with_deadline_cause(parent, self.clock + timeout, ccode, ctext)
+
+    def ctx_with_value(self, parent: int, key: int, val: int, text: str) -> int:
+        """context.WithValue (int key, int and string value)."""
+        c: int = self._cx_new(CK_VALUE, parent)
+        self.ctxs.key[c] = key
+        self.ctxs.vint[c] = val
+        self.ctxs.vtext[c] = text
+        return c
+
+    def ctx_without_cancel(self, parent: int) -> int:
+        """context.WithoutCancel: keeps the values, drops cancellation and the deadline."""
+        return self._cx_new(CK_NOCANCEL, parent)
+
+    def cx_entry_fired(self, c: int) -> None:
+        # the deadline timer of context `c` expired
+        if not self.ctxs.valid(c):
+            return
+        self._cx_finish_cancel(self.ctxs.cancel(c, ERR_DEADLINE, self.cx_dlcode[c], self.cx_dltext[c], True))
+
+    def ctx_cancel(self, c: int) -> None:
+        """The cancel function of WithCancel / WithDeadline / WithTimeout."""
+        o: int = self.ctxs.owner[c]
+        if o >= 0:
+            self._cx_finish_cancel(self.ctxs.cancel(o, ERR_CANCELED, 0, "", True))
+
+    def ctx_cancel_cause(self, c: int, ccode: int, ctext: str) -> None:
+        """The CancelCauseFunc of WithCancelCause."""
+        o: int = self.ctxs.owner[c]
+        if o >= 0:
+            self._cx_finish_cancel(self.ctxs.cancel(o, ERR_CANCELED, ccode, ctext, True))
+
+    def ctx_done(self, c: int) -> int:
+        """ctx.Done(): a channel closed on cancellation; -1 (never ready) for Background."""
+        return self.ctxs.done_chan(c)
+
+    def ctx_err(self, c: int) -> int:
+        """ctx.Err(): ERR_NONE, ERR_CANCELED or ERR_DEADLINE."""
+        return self.ctxs.get_err(c)
+
+    def ctx_cause(self, c: int) -> int:
+        """context.Cause(ctx) code (the Err code when no cause was given); text via ctx_cause_text."""
+        return self.ctxs.cause_code(c)
+
+    def ctx_cause_text(self, c: int) -> str:
+        return self.ctxs.cause_text(c)
+
+    def ctx_deadline(self, c: int) -> int:
+        """ctx.Deadline(): the absolute tick or -1."""
+        return self.ctxs.deadline(c)
+
+    def ctx_has_value(self, c: int, key: int) -> bool:
+        return self.ctxs.find_value(c, key) >= 0
+
+    def ctx_value(self, c: int, key: int) -> int:
+        x: int = self.ctxs.find_value(c, key)
+        if x < 0:
+            return 0
+        return self.ctxs.vint[x]
+
+    def ctx_value_text(self, c: int, key: int) -> str:
+        x: int = self.ctxs.find_value(c, key)
+        if x < 0:
+            return ""
+        return self.ctxs.vtext[x]
+
+    def ctx_release(self, c: int) -> None:
+        """Cancel `c` and its whole subtree and recycle their ids and channels."""
+        if c <= 0 or not self.ctxs.valid(c):
+            return
+        self._cx_finish_cancel(self.ctxs.release(c))
+        self._cx_free_rec(c)
+        self.ctxs.finish_release(c)
+
+    def _cx_free_rec(self, c: int) -> None:
+        i: int = 0
+        while i < len(self.ctxs.sub[c]):
+            self._cx_free_rec(self.ctxs.sub[c][i])
+            i += 1
+        e: int = self.cx_entry[c]
+        if e >= 0:
+            self.wheel.release(e)
+            self.cx_entry[c] = -1
+        if self.ctxs.kind[c] == CK_CANCEL and self.ctxs.done_ch[c] >= 0:
+            self.chan_free(self.ctxs.done_ch[c])
+            self.ctxs.done_ch[c] = -1
+
+    # ================================================================== wait groups, notify, mutex, semaphore
+
+    def wg_new(self) -> int:
+        return self.syncs.wg_new()
+
+    def wg_add(self, wg: int, n: int) -> bool:
+        """WaitGroup.Add (False when the counter would go negative: Go panics)."""
+        return self.syncs.wg_add(self.ops, wg, n)
+
+    def wg_done(self, wg: int) -> bool:
+        return self.syncs.wg_add(self.ops, wg, -1)
+
+    def wg_wait(self, tid: int, wg: int) -> int:
+        """WaitGroup.Wait: OK or PENDING."""
+        return self.syncs.wg_wait(self.ops, tid, wg)
+
+    def wg_free(self, wg: int) -> None:
+        self.syncs.wg_free_id(wg)
+
+    def notify_new(self) -> int:
+        return self.syncs.nf_new()
+
+    def notify_one(self, n: int) -> None:
+        self.syncs.nf_notify_one(self.ops, n)
+
+    def notify_waiters(self, n: int) -> None:
+        self.syncs.nf_notify_waiters(self.ops, n)
+
+    def notified(self, tid: int, n: int) -> int:
+        """Notify::notified: OK or PENDING."""
+        return self.syncs.nf_wait(self.ops, tid, n)
+
+    def semaphore_new(self, permits: int) -> int:
+        """A counting semaphore is a channel of capacity `permits`; acquire = send, release =
+        recv. Select-able. FIFO among waiting tasks."""
+        return self.chan_new(permits)
+
+    def mutex_new(self) -> int:
+        """A mutex is a semaphore of one: lock = send (parks while held), unlock = recv."""
+        return self.chan_new(1)
+
+    def acquire(self, tid: int, sem: int) -> int:
+        return self.send(tid, sem, 0, "", True)
+
+    def try_acquire(self, tid: int, sem: int) -> bool:
+        return self.send(tid, sem, 0, "", False) == OK
+
+    def release(self, tid: int, sem: int) -> None:
+        self.recv(tid, sem, False)
+
+    # ================================================================== groups (errgroup)
+
+    def group_new(self, parent_ctx: int, limit: int) -> int:
+        """errgroup.WithContext + SetLimit(limit) (limit <= 0: unlimited). The group's context is
+        group_ctx(g); it is cancelled with the first failing task's exit code as cause."""
+        g: int = 0
+        if len(self.g_free) > 0:
+            g = self.g_free.pop()
+        else:
+            self.g_wg.append(-1)
+            self.g_ctx.append(-1)
+            self.g_limit.append(0)
+            self.g_active.append(0)
+            self.g_err.append(0)
+            self.g_qkind.append([])
+            self.g_qarg.append([])
+            self.g_used.append(False)
+            g = len(self.g_wg) - 1
+        self.g_wg[g] = self.wg_new()
+        self.g_ctx[g] = self.ctx_with_cancel(parent_ctx)
+        self.g_limit[g] = limit
+        self.g_active[g] = 0
+        self.g_err[g] = 0
+        self.g_qkind[g] = []
+        self.g_qarg[g] = []
+        self.g_used[g] = True
+        return g
+
+    def group_ctx(self, g: int) -> int:
+        return self.g_ctx[g]
+
+    def group_go(self, g: int, kind: int, arg: int) -> int:
+        """errgroup.Go: start a task in the group, or queue it when the limit is reached
+        (returns -1 then; it starts when a running task finishes)."""
+        self.wg_add(self.g_wg[g], 1)
+        if self.g_limit[g] > 0 and self.g_active[g] >= self.g_limit[g]:
+            self.g_qkind[g].append(kind)
+            self.g_qarg[g].append(arg)
+            return -1
+        self.g_active[g] += 1
+        return self._spawn(kind, arg, True, g)
+
+    def group_try_go(self, g: int, kind: int, arg: int) -> int:
+        """errgroup.TryGo: -1 (not started, not queued) when the limit is reached."""
+        if self.g_limit[g] > 0 and self.g_active[g] >= self.g_limit[g]:
+            return -1
+        return self.group_go(g, kind, arg)
+
+    def _group_finished(self, g: int, code: int) -> None:
+        self.g_active[g] -= 1
+        if code != 0 and self.g_err[g] == 0:
+            self.g_err[g] = code
+            self.ctx_cancel_cause(self.g_ctx[g], code, "")
+        if len(self.g_qkind[g]) > 0:
+            k: int = self.g_qkind[g][0]
+            a: int = self.g_qarg[g][0]
+            self.g_qkind[g] = self.g_qkind[g][1:]
+            self.g_qarg[g] = self.g_qarg[g][1:]
+            self.g_active[g] += 1
+            self._spawn(k, a, True, g)
+        self.wg_done(self.g_wg[g])
+
+    def group_wait(self, tid: int, g: int) -> int:
+        """errgroup.Wait: PENDING until every task of the group finished, then OK; the first
+        non-zero exit code is group_err(g). Cancels the group context on return."""
+        r: int = self.wg_wait(tid, self.g_wg[g])
+        if r == SYNC_PENDING:
+            return PENDING
+        self.ctx_cancel(self.g_ctx[g])
+        return OK
+
+    def group_err(self, g: int) -> int:
+        return self.g_err[g]
+
+    def group_free(self, g: int) -> None:
+        if g >= 0 and g < len(self.g_used) and self.g_used[g]:
+            self.wg_free(self.g_wg[g])
+            self.ctx_release(self.g_ctx[g])
+            self.g_used[g] = False
+            self.g_free.append(g)
+
+    # ================================================================== I/O readiness sources (driver side)
+
+    def io_watch(self, fd: int, interest: int) -> int:
+        """A channel that receives the readiness bits (tigr_net EV_*) of file descriptor `fd`
+        while a task is waiting on it. `interest` is tigr_net READABLE / WRITABLE bits. The driver
+        polls only sources somebody waits on, so an idle connection costs nothing and a task that
+        stopped reading is not woken by data it ignores (backpressure reaches the socket)."""
+        ch: int = self.chans.make(1)
+        self._ch_grow(ch)
+        self.ckind[ch] = CK_IO
+        self.io_fd[ch] = fd
+        self.io_ev[ch] = interest
+        self.tm_entry[ch] = -1
+        return ch
+
+    def io_unwatch(self, ch: int) -> None:
+        self.ckind[ch] = CK_PLAIN
+        self.chans.release(self.ops, ch)
+
+    def io_interest(self, fds: list[int], interest: list[int], chs: list[int]) -> int:
+        """Append (fd, interest, channel) of every I/O source a task is waiting on; returns count."""
+        n: int = 0
+        ch: int = 0
+        total: int = len(self.ckind)
+        while ch < total:
+            if self.ckind[ch] == CK_IO and self.chans.used[ch] and self.chans.rqn[ch] > 0:
+                fds.append(self.io_fd[ch])
+                interest.append(self.io_ev[ch])
+                chs.append(ch)
+                n += 1
+            ch += 1
+        return n
+
+    def io_ready(self, ch: int, bits: int) -> None:
+        """Deliver readiness `bits` to the waiting task(s) of source `ch`."""
+        self.chans.offer(self.ops, ch, bits)

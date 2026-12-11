@@ -1,0 +1,281 @@
+# tigr_task/wheel.tg - hierarchical timer wheel (the design of tokio's time driver and of the Linux
+# timer wheel): 8 levels of 32 slots, level L slot width 32^L ticks, so the horizon is 2^40
+# ticks (34 years of milliseconds) and a farther deadline simply cascades repeatedly.
+#
+# The wheel never reads a clock. The caller says what time it is with `advance(now)`, which
+# makes every test deterministic: a fake clock is just an integer the test controls.
+#
+#   add / cancel / reset are O(1); advance is O(expired + cascaded); next_deadline is O(levels).
+#
+# Entries are slots of parallel lists (no per-timer object), addressed by an int id that the
+# owner keeps until it calls `release(id)`. Slot 8*32 is the "overdue" list: timers whose
+# deadline was already in the past when they were added fire on the next `advance`.
+
+LEVELS: int = 8
+SLOT_BITS: int = 5
+SLOTS: int = 32
+OVERDUE: int = 256          # LEVELS * SLOTS
+HORIZON_LEVEL_BITS: int = 40
+
+# entry states
+T_FREE: int = 0
+T_PENDING: int = 1          # linked in a slot
+T_IDLE: int = 2             # allocated, not scheduled (fired or cancelled)
+
+class Wheel:
+    """Timer wheel over integer ticks. `fired` collects the tags (see add) of expired entries
+    in deadline order, equal deadlines in insertion order; the caller drains it with take()."""
+    elapsed: int
+    when: list[int]
+    seq: list[int]
+    tag: list[int]
+    state: list[int]
+    nxt: list[int]
+    prv: list[int]
+    where: list[int]
+    heads: list[int]
+    tails: list[int]
+    occ: list[int]
+    free_ids: list[int]
+    fired: list[int]
+    pending: int
+    next_seq: int
+
+    def __init__(self, start: int) -> None:
+        self.elapsed = start
+        self.when = []
+        self.seq = []
+        self.tag = []
+        self.state = []
+        self.nxt = []
+        self.prv = []
+        self.where = []
+        self.heads = []
+        self.tails = []
+        self.occ = []
+        self.free_ids = []
+        self.fired = []
+        self.pending = 0
+        self.next_seq = 0
+        i: int = 0
+        while i <= OVERDUE:
+            self.heads.append(-1)
+            self.tails.append(-1)
+            i += 1
+        i = 0
+        while i < LEVELS:
+            self.occ.append(0)
+            i += 1
+
+    def count(self) -> int:
+        """Number of scheduled (pending) timers."""
+        return self.pending
+
+    def new_entry(self, tag: int) -> int:
+        """Allocate an idle entry carrying `tag` (any int the owner wants back when it fires)."""
+        if len(self.free_ids) > 0:
+            id: int = self.free_ids.pop()
+            self.when[id] = 0
+            self.seq[id] = 0
+            self.tag[id] = tag
+            self.state[id] = T_IDLE
+            self.nxt[id] = -1
+            self.prv[id] = -1
+            self.where[id] = -1
+            return id
+        self.when.append(0)
+        self.seq.append(0)
+        self.tag.append(tag)
+        self.state.append(T_IDLE)
+        self.nxt.append(-1)
+        self.prv.append(-1)
+        self.where.append(-1)
+        return len(self.when) - 1
+
+    def release(self, id: int) -> None:
+        """Cancel and free an entry; its id may be reused."""
+        if id < 0 or id >= len(self.state) or self.state[id] == T_FREE:
+            return
+        self.cancel(id)
+        self.state[id] = T_FREE
+        self.free_ids.append(id)
+
+    def is_pending(self, id: int) -> bool:
+        return id >= 0 and id < len(self.state) and self.state[id] == T_PENDING
+
+    def deadline(self, id: int) -> int:
+        return self.when[id]
+
+    def _link(self, id: int, slot: int) -> None:
+        t: int = self.tails[slot]
+        self.prv[id] = t
+        self.nxt[id] = -1
+        if t < 0:
+            self.heads[slot] = id
+        else:
+            self.nxt[t] = id
+        self.tails[slot] = id
+        self.where[id] = slot
+        if slot < OVERDUE:
+            lvl: int = slot >> SLOT_BITS
+            self.occ[lvl] = self.occ[lvl] | (1 << (slot & 31))
+
+    def _unlink(self, id: int) -> None:
+        slot: int = self.where[id]
+        p: int = self.prv[id]
+        n: int = self.nxt[id]
+        if p < 0:
+            self.heads[slot] = n
+        else:
+            self.nxt[p] = n
+        if n < 0:
+            self.tails[slot] = p
+        else:
+            self.prv[n] = p
+        self.prv[id] = -1
+        self.nxt[id] = -1
+        self.where[id] = -1
+        if slot < OVERDUE and self.heads[slot] < 0:
+            lvl: int = slot >> SLOT_BITS
+            self.occ[lvl] = self.occ[lvl] & ~(1 << (slot & 31))
+
+    def _slot_for(self, when: int) -> int:
+        # the level is the highest 5-bit digit in which `when` differs from `elapsed`
+        masked: int = (self.elapsed ^ when) | 31
+        lvl: int = 0
+        bits: int = 0
+        m: int = masked >> 5
+        while m > 0 and lvl < LEVELS - 1:
+            m = m >> 5
+            lvl += 1
+        bits = lvl * SLOT_BITS
+        return lvl * SLOTS + ((when >> bits) & 31)
+
+    def add(self, id: int, when: int) -> None:
+        """Schedule idle entry `id` to expire at tick `when` (a cancelled or fired entry may be
+        added again). A deadline at or before the wheel's time fires at the next advance."""
+        if self.state[id] == T_PENDING:
+            self._unlink(id)
+            self.pending -= 1
+        self.when[id] = when
+        self.seq[id] = self.next_seq
+        self.next_seq += 1
+        self.state[id] = T_PENDING
+        self.pending += 1
+        if when <= self.elapsed:
+            self._link(id, OVERDUE)
+        else:
+            self._link(id, self._slot_for(when))
+
+    def cancel(self, id: int) -> bool:
+        """Unschedule; True when the entry was pending (it had not expired yet)."""
+        if id < 0 or id >= len(self.state) or self.state[id] != T_PENDING:
+            return False
+        self._unlink(id)
+        self.state[id] = T_IDLE
+        self.pending -= 1
+        return True
+
+    def _level_next(self, lvl: int) -> int:
+        """Start tick of the first occupied slot of `lvl` at or after elapsed, or -1."""
+        mask: int = self.occ[lvl]
+        if mask == 0:
+            return -1
+        slot_range: int = 1 << (lvl * SLOT_BITS)
+        level_range: int = slot_range << SLOT_BITS
+        now_slot: int = (self.elapsed // slot_range) & 31
+        # rotate so that now_slot is bit 0, then find the lowest set bit
+        rot: int = (mask >> now_slot) | ((mask & ((1 << now_slot) - 1)) << (32 - now_slot))
+        low: int = rot & (-rot)
+        z: int = 0
+        while (low >> z) > 1:
+            z += 1
+        slot: int = (now_slot + z) & 31
+        level_start: int = self.elapsed - (self.elapsed & (level_range - 1))
+        dl: int = level_start + slot * slot_range
+        if dl <= self.elapsed:
+            dl += level_range
+        return dl
+
+    def next_deadline(self) -> int:
+        """Earliest tick at which advance() has something to do (a timer expires or a higher
+        level cascades), or -1 when the wheel is empty. Overdue timers report `elapsed`."""
+        if self.heads[OVERDUE] >= 0:
+            return self.elapsed
+        best: int = -1
+        lvl: int = 0
+        while lvl < LEVELS:
+            d: int = self._level_next(lvl)
+            if d >= 0 and (best < 0 or d < best):
+                best = d
+            lvl += 1
+        return best
+
+    def _take_slot(self, slot: int) -> int:
+        h: int = self.heads[slot]
+        self.heads[slot] = -1
+        self.tails[slot] = -1
+        if slot < OVERDUE:
+            lvl: int = slot >> SLOT_BITS
+            self.occ[lvl] = self.occ[lvl] & ~(1 << (slot & 31))
+        return h
+
+    def _fire_chain(self, h: int) -> None:
+        while h >= 0:
+            n: int = self.nxt[h]
+            self.nxt[h] = -1
+            self.prv[h] = -1
+            self.where[h] = -1
+            self.state[h] = T_IDLE
+            self.pending -= 1
+            self.fired.append(self.tag[h])
+            h = n
+
+    def advance(self, now: int) -> int:
+        """Move the wheel's time to `now` (ignored when it is in the past) and expire every
+        timer with deadline <= now. Returns how many timers fired (their tags are in `fired`)."""
+        before: int = len(self.fired)
+        if self.heads[OVERDUE] >= 0:
+            self._fire_chain(self._take_slot(OVERDUE))
+        while True:
+            # the earliest slot among all levels
+            best: int = -1
+            best_lvl: int = -1
+            lvl: int = 0
+            while lvl < LEVELS:
+                d: int = self._level_next(lvl)
+                if d >= 0 and (best < 0 or d < best):
+                    best = d
+                    best_lvl = lvl
+                lvl += 1
+            if best < 0 or best > now:
+                break
+            if best > self.elapsed:
+                self.elapsed = best
+            slot_range: int = 1 << (best_lvl * SLOT_BITS)
+            slot: int = best_lvl * SLOTS + ((best // slot_range) & 31)
+            h: int = self._take_slot(slot)
+            if best_lvl == 0:
+                self._fire_chain(h)
+            else:
+                while h >= 0:
+                    n: int = self.nxt[h]
+                    self.nxt[h] = -1
+                    self.prv[h] = -1
+                    self.where[h] = -1
+                    if self.when[h] <= self.elapsed:
+                        self.state[h] = T_IDLE
+                        self.pending -= 1
+                        self.fired.append(self.tag[h])
+                    else:
+                        self._link(h, self._slot_for(self.when[h]))
+                    h = n
+        if now > self.elapsed:
+            self.elapsed = now
+        return len(self.fired) - before
+
+    def take(self) -> list[int]:
+        """Return the tags that fired since the last take() and clear the buffer."""
+        out: list[int] = self.fired
+        self.fired = []
+        return out

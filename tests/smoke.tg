@@ -1,0 +1,64 @@
+# Smoke test: producer / consumer over an unbuffered channel with a sleeping producer.
+import sys
+from testkit import check, check_eq, finish
+from tigr_task import Runtime, run_virtual, POLL_DONE, POLL_PENDING, PENDING, OK, Cases
+
+KIND_PROD: int = 1
+KIND_CONS: int = 2
+
+class App:
+    ch: int
+    got: list[int]
+    log: list[str]
+    def __init__(self) -> None:
+        self.ch = -1
+        self.got = []
+        self.log = []
+
+    def poll(self, rt: Runtime, tid: int) -> int:
+        k: int = rt.kind(tid)
+        if k == KIND_PROD:
+            return self.producer(rt, tid)
+        return self.consumer(rt, tid)
+
+    def producer(self, rt: Runtime, tid: int) -> int:
+        # for i in 0..3: sleep(10); send(i)
+        while True:
+            i: int = rt.reg(tid, 0)
+            if i >= 3:
+                rt.close(self.ch)
+                return rt.done(tid, 0)
+            if rt.state(tid) == 0:
+                if rt.sleep(tid, 10) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 1)
+            if rt.state(tid) == 1:
+                if rt.send(tid, self.ch, i, "", True) == PENDING:
+                    return POLL_PENDING
+                rt.set_reg(tid, 0, i + 1)
+                rt.set_state(tid, 0)
+
+    def consumer(self, rt: Runtime, tid: int) -> int:
+        while True:
+            if rt.recv(tid, self.ch, True) == PENDING:
+                return POLL_PENDING
+            if rt.ok() == 0:
+                return rt.done(tid, 0)
+            self.got.append(rt.val())
+            self.log.append(str(rt.now()) + ":" + str(rt.val()))
+
+def main() -> int:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    app.ch = rt.chan_new(0)
+    rt.spawn(KIND_CONS, 0)
+    rt.spawn(KIND_PROD, 0)
+    run_virtual(app, rt, 1 << 40)
+    check_eq(len(app.got), 3, "three values")
+    check_eq(rt.now(), 30, "virtual time")
+    check(app.log[0] == "10:0" and app.log[2] == "30:2", "log " + str(app.log))
+    check_eq(rt.alive(), 0, "all done")
+    finish("smoke")
+    return 0
+
+main()

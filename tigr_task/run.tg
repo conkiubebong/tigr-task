@@ -1,0 +1,37 @@
+# tigr_task/run.tg - loops that drive a Runtime with a program's step function.
+#
+# `app` is any object with a method `poll(self, rt: Runtime, tid: int) -> int` that returns
+# POLL_DONE, POLL_PENDING or POLL_YIELD (see tasks.tg). It must be one class per program:
+# DaoMai 0.2.4 dispatches statically and rejects virtual calls and function values on Linux, so
+# the program dispatches between its task kinds itself, inside its one `poll`.
+
+from tigr_task.runtime import Runtime
+
+def run_ready(app, rt: Runtime, max_polls: int) -> int:
+    """Poll runnable tasks (FIFO) until none is runnable or `max_polls` steps ran. Returns the
+    number of steps. Does not move the clock."""
+    n: int = 0
+    while n < max_polls:
+        tid: int = rt.next()
+        if tid < 0:
+            break
+        r: int = app.poll(rt, tid)
+        rt.after_poll(tid, r)
+        n += 1
+    return n
+
+def run_virtual(app, rt: Runtime, until: int) -> int:
+    """Deterministic simulation (tokio's `time::pause` with auto-advance): run every task until
+    all are parked, then jump the clock to the next timer, until no task is alive, nothing can
+    ever run again (a deadlock) or the next timer is later than `until` (absolute tick; pass a
+    large number for no limit). Returns the number of steps."""
+    total: int = 0
+    while True:
+        total += run_ready(app, rt, 1 << 40)
+        if rt.alive() == 0:
+            break
+        d: int = rt.next_deadline()
+        if d < 0 or d > until:
+            break
+        rt.advance(d)
+    return total

@@ -1,0 +1,264 @@
+# tigr_task/ctx.tg - the data structure of Go's `context` package: a tree of contexts with
+# cancellation, deadlines, causes and values. It owns no clock and no channel: every call that
+# cancels returns the list of contexts that just became done, and the runtime closes their done
+# channels and drops their timers. Behavior follows context.go (Go 1.21+):
+#
+#   * the first cancel wins (err and cause are never overwritten), cancel is idempotent,
+#   * a child created from a cancelled parent is cancelled at once with the parent's err and cause,
+#   * cancelling a parent cancels the whole subtree with the parent's err and cause,
+#   * WithDeadline later than the parent's deadline is a plain WithCancel (the earlier wins),
+#   * a deadline already in the past cancels immediately with DeadlineExceeded,
+#   * Cause(ctx) is the cause given to the cancel call, else Err.
+#
+# Err values are codes: ERR_NONE (nil), ERR_CANCELED (context.Canceled) and
+# ERR_DEADLINE (context.DeadlineExceeded). A cause is a code plus a text.
+
+ERR_NONE: int = 0
+ERR_CANCELED: int = 1
+ERR_DEADLINE: int = 2
+
+CK_BACKGROUND: int = 0
+CK_CANCEL: int = 1
+CK_VALUE: int = 2
+CK_NOCANCEL: int = 3        # WithoutCancel: values survive, cancellation does not
+
+class Contexts:
+    """All contexts of one runtime. Id 0 is context.Background()."""
+    kind: list[int]
+    parent: list[int]
+    owner: list[int]
+    err: list[int]
+    ccode: list[int]
+    ctext: list[str]
+    dl: list[int]
+    own_dl: list[bool]
+    done_ch: list[int]
+    timer: list[int]
+    kids: list[list[int]]
+    key: list[int]
+    vint: list[int]
+    vtext: list[str]
+    used: list[bool]
+    free_ids: list[int]
+    sub: list[list[int]]
+
+    def __init__(self) -> None:
+        self.kind = []
+        self.parent = []
+        self.owner = []
+        self.err = []
+        self.ccode = []
+        self.ctext = []
+        self.dl = []
+        self.own_dl = []
+        self.done_ch = []
+        self.timer = []
+        self.kids = []
+        self.key = []
+        self.vint = []
+        self.vtext = []
+        self.used = []
+        self.free_ids = []
+        self.sub = []
+        self._alloc(CK_BACKGROUND, -1)
+
+    def _alloc(self, kind: int, parent: int) -> int:
+        id: int = 0
+        if len(self.free_ids) > 0:
+            id = self.free_ids.pop()
+            self.kind[id] = kind
+            self.parent[id] = parent
+            self.owner[id] = -1
+            self.err[id] = ERR_NONE
+            self.ccode[id] = ERR_NONE
+            self.ctext[id] = ""
+            self.dl[id] = -1
+            self.own_dl[id] = False
+            self.done_ch[id] = -1
+            self.timer[id] = -1
+            self.kids[id] = []
+            self.key[id] = 0
+            self.vint[id] = 0
+            self.vtext[id] = ""
+            self.used[id] = True
+            self.sub[id] = []
+            return id
+        self.kind.append(kind)
+        self.parent.append(parent)
+        self.owner.append(-1)
+        self.err.append(ERR_NONE)
+        self.ccode.append(ERR_NONE)
+        self.ctext.append("")
+        self.dl.append(-1)
+        self.own_dl.append(False)
+        self.done_ch.append(-1)
+        self.timer.append(-1)
+        self.kids.append([])
+        self.key.append(0)
+        self.vint.append(0)
+        self.vtext.append("")
+        self.used.append(True)
+        self.sub.append([])
+        return len(self.kind) - 1
+
+    def valid(self, c: int) -> bool:
+        return c >= 0 and c < len(self.used) and self.used[c]
+
+    def new_node(self, kind: int, parent: int) -> int:
+        """Allocate a context under `parent` (the runtime then fills in the done channel and
+        calls attach). Inherits the parent's owner (cancel source) and deadline."""
+        c: int = self._alloc(kind, parent)
+        if parent >= 0:
+            self.sub[parent].append(c)
+        if kind == CK_CANCEL:
+            self.owner[c] = c
+        elif kind == CK_NOCANCEL:
+            self.owner[c] = -1
+            self.dl[c] = -1
+        else:
+            self.owner[c] = self.owner[parent]
+        if kind != CK_NOCANCEL:
+            self.dl[c] = self.dl[parent]
+        return c
+
+    def attach(self, c: int) -> list[int]:
+        """Register a new cancelable context with its parent's cancel source. Returns the contexts
+        that became done because the parent is already done (the new one, then nothing else)."""
+        out: list[int] = []
+        p: int = self.parent[c]
+        po: int = -1
+        if p >= 0:
+            po = self.owner[p]
+        if po < 0:
+            return out
+        if self.err[po] != ERR_NONE:
+            self.err[c] = self.err[po]
+            self.ccode[c] = self.ccode[po]
+            self.ctext[c] = self.ctext[po]
+            out.append(c)
+            return out
+        self.kids[po].append(c)
+        return out
+
+    def cancel(self, c: int, err: int, ccode: int, ctext: str, detach: bool) -> list[int]:
+        """Cancel context `c` (its cancel source) with `err` and a cause. Returns every context
+        that became done, parents before children. No-op (empty list) when already done."""
+        out: list[int] = []
+        o: int = c
+        if o < 0 or self.kind[o] != CK_CANCEL:
+            return out
+        if self.err[o] != ERR_NONE:
+            return out
+        self._cancel_rec(o, err, ccode, ctext, out)
+        if detach:
+            p: int = self.parent[o]
+            po: int = -1
+            if p >= 0:
+                po = self.owner[p]
+            if po >= 0:
+                k: list[int] = self.kids[po]
+                i: int = 0
+                while i < len(k):
+                    if k[i] == o:
+                        k[i] = k[len(k) - 1]
+                        k.pop()
+                        break
+                    i += 1
+        return out
+
+    def _cancel_rec(self, o: int, err: int, ccode: int, ctext: str, out: list[int]) -> None:
+        self.err[o] = err
+        if ccode == ERR_NONE:
+            self.ccode[o] = err
+            self.ctext[o] = ""
+        else:
+            self.ccode[o] = ccode
+            self.ctext[o] = ctext
+        out.append(o)
+        k: list[int] = self.kids[o]
+        self.kids[o] = []
+        i: int = 0
+        while i < len(k):
+            if self.err[k[i]] == ERR_NONE:
+                self._cancel_rec(k[i], err, self.ccode[o], self.ctext[o], out)
+            i += 1
+
+    # ------------------------------------------------------------------ queries (Go: Err, Cause, Deadline, Value)
+
+    def get_err(self, c: int) -> int:
+        o: int = self.owner[c]
+        if o < 0:
+            return ERR_NONE
+        return self.err[o]
+
+    def cause_code(self, c: int) -> int:
+        o: int = self.owner[c]
+        if o < 0:
+            return ERR_NONE
+        return self.ccode[o]
+
+    def cause_text(self, c: int) -> str:
+        o: int = self.owner[c]
+        if o < 0:
+            return ""
+        return self.ctext[o]
+
+    def done_chan(self, c: int) -> int:
+        """Channel closed when the context is done; -1 (a nil channel, never ready) for
+        Background and WithoutCancel contexts."""
+        o: int = self.owner[c]
+        if o < 0:
+            return -1
+        return self.done_ch[o]
+
+    def deadline(self, c: int) -> int:
+        """The deadline tick, or -1 when there is none."""
+        return self.dl[c]
+
+    def find_value(self, c: int, key: int) -> int:
+        """Context that carries `key` walking up from c, or -1."""
+        x: int = c
+        while x >= 0:
+            if self.kind[x] == CK_VALUE and self.key[x] == key:
+                return x
+            x = self.parent[x]
+        return -1
+
+    def _free_rec(self, c: int) -> None:
+        i: int = 0
+        while i < len(self.sub[c]):
+            self._free_rec(self.sub[c][i])
+            i += 1
+        self.sub[c] = []
+        self.kids[c] = []
+        self.used[c] = False
+        self.free_ids.append(c)
+
+    def release(self, c: int) -> list[int]:
+        """Cancel `c` and its subtree if needed and recycle every id of the subtree. Returns the
+        contexts that became done (the runtime closes their channels first)."""
+        out: list[int] = []
+        if c <= 0 or not self.valid(c):
+            return out
+        out = self._cancel_all(c)
+        p: int = self.parent[c]
+        if p >= 0:
+            s: list[int] = self.sub[p]
+            i: int = 0
+            while i < len(s):
+                if s[i] == c:
+                    s[i] = s[len(s) - 1]
+                    s.pop()
+                    break
+                i += 1
+        return out
+
+    def _cancel_all(self, c: int) -> list[int]:
+        out: list[int] = []
+        if self.kind[c] == CK_CANCEL:
+            out = self.cancel(c, ERR_CANCELED, ERR_NONE, "", True)
+        return out
+
+    def finish_release(self, c: int) -> None:
+        """Second half of release(): called after the runtime closed the channels."""
+        self._free_rec(c)

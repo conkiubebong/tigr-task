@@ -1,0 +1,185 @@
+# tigr_task/sync.tg - WaitGroup (Go sync.WaitGroup) and Notify (tokio::sync::Notify) for parked
+# tasks. Mutex and Semaphore are channels (a channel of capacity n is a counting semaphore:
+# acquire = send, release = receive), so they work inside select; see Runtime.
+#
+# Waiting follows the one-operation protocol of ops.tg: a wait that cannot finish parks the
+# task (returns SYNC_PENDING); the task returns "pending" and, when polled again, repeats the
+# same call, which then returns SYNC_OK.
+
+from tigr_task.ops import Ops, OP_NONE, OP_WAIT, OP_DONE
+
+SYNC_OK: int = 0
+SYNC_PENDING: int = -2
+
+WK_NONE: int = 0
+WK_WG: int = 1
+WK_NOTIFY: int = 2
+
+class Syncs:
+    wg_n: list[int]
+    wg_waiters: list[list[int]]
+    wg_used: list[bool]
+    wg_free: list[int]
+    nf_permit: list[bool]
+    nf_waiters: list[list[int]]
+    nf_used: list[bool]
+    nf_free: list[int]
+    wait_kind: list[int]
+    wait_id: list[int]
+
+    def __init__(self) -> None:
+        self.wg_n = []
+        self.wg_waiters = []
+        self.wg_used = []
+        self.wg_free = []
+        self.nf_permit = []
+        self.nf_waiters = []
+        self.nf_used = []
+        self.nf_free = []
+        self.wait_kind = []
+        self.wait_id = []
+
+    def _ensure(self, tid: int) -> None:
+        while len(self.wait_kind) <= tid:
+            self.wait_kind.append(WK_NONE)
+            self.wait_id.append(-1)
+
+    # ------------------------------------------------------------------ WaitGroup
+
+    def wg_new(self) -> int:
+        if len(self.wg_free) > 0:
+            id: int = self.wg_free.pop()
+            self.wg_n[id] = 0
+            self.wg_waiters[id] = []
+            self.wg_used[id] = True
+            return id
+        self.wg_n.append(0)
+        self.wg_waiters.append([])
+        self.wg_used.append(True)
+        return len(self.wg_n) - 1
+
+    def wg_free_id(self, id: int) -> None:
+        if id >= 0 and id < len(self.wg_used) and self.wg_used[id]:
+            self.wg_used[id] = False
+            self.wg_free.append(id)
+
+    def wg_add(self, ops: Ops, id: int, delta: int) -> bool:
+        """WaitGroup.Add. False (counter unchanged) when it would become negative: Go panics."""
+        if self.wg_n[id] + delta < 0:
+            return False
+        self.wg_n[id] += delta
+        if self.wg_n[id] == 0:
+            w: list[int] = self.wg_waiters[id]
+            self.wg_waiters[id] = []
+            i: int = 0
+            while i < len(w):
+                self.wait_kind[w[i]] = WK_NONE
+                ops.finish(w[i], 0, 1, 0, "")
+                i += 1
+        return True
+
+    def wg_count(self, id: int) -> int:
+        return self.wg_n[id]
+
+    def wg_wait(self, ops: Ops, tid: int, id: int) -> int:
+        """WaitGroup.Wait: SYNC_OK when the counter is zero, SYNC_PENDING after parking."""
+        ops.ensure(tid)
+        self._ensure(tid)
+        if ops.st[tid] == OP_DONE:
+            ops.reset(tid)
+            return SYNC_OK
+        if ops.st[tid] == OP_WAIT:
+            return SYNC_PENDING
+        if self.wg_n[id] == 0:
+            return SYNC_OK
+        self.wg_waiters[id].append(tid)
+        self.wait_kind[tid] = WK_WG
+        self.wait_id[tid] = id
+        ops.st[tid] = OP_WAIT
+        return SYNC_PENDING
+
+    # ------------------------------------------------------------------ Notify
+
+    def nf_new(self) -> int:
+        if len(self.nf_free) > 0:
+            id: int = self.nf_free.pop()
+            self.nf_permit[id] = False
+            self.nf_waiters[id] = []
+            self.nf_used[id] = True
+            return id
+        self.nf_permit.append(False)
+        self.nf_waiters.append([])
+        self.nf_used.append(True)
+        return len(self.nf_permit) - 1
+
+    def nf_free_id(self, id: int) -> None:
+        if id >= 0 and id < len(self.nf_used) and self.nf_used[id]:
+            self.nf_used[id] = False
+            self.nf_free.append(id)
+
+    def nf_notify_one(self, ops: Ops, id: int) -> None:
+        """Wake the longest waiting task, or store one permit for the next waiter."""
+        w: list[int] = self.nf_waiters[id]
+        if len(w) > 0:
+            tid: int = w[0]
+            self.nf_waiters[id] = w[1:]
+            self.wait_kind[tid] = WK_NONE
+            ops.finish(tid, 0, 1, 0, "")
+        else:
+            self.nf_permit[id] = True
+
+    def nf_notify_waiters(self, ops: Ops, id: int) -> None:
+        """Wake every task waiting now; stores no permit."""
+        w: list[int] = self.nf_waiters[id]
+        self.nf_waiters[id] = []
+        i: int = 0
+        while i < len(w):
+            self.wait_kind[w[i]] = WK_NONE
+            ops.finish(w[i], 0, 1, 0, "")
+            i += 1
+
+    def nf_wait(self, ops: Ops, tid: int, id: int) -> int:
+        """Notify::notified: SYNC_OK with a stored permit or after a notification."""
+        ops.ensure(tid)
+        self._ensure(tid)
+        if ops.st[tid] == OP_DONE:
+            ops.reset(tid)
+            return SYNC_OK
+        if ops.st[tid] == OP_WAIT:
+            return SYNC_PENDING
+        if self.nf_permit[id]:
+            self.nf_permit[id] = False
+            return SYNC_OK
+        self.nf_waiters[id].append(tid)
+        self.wait_kind[tid] = WK_NOTIFY
+        self.wait_id[tid] = id
+        ops.st[tid] = OP_WAIT
+        return SYNC_PENDING
+
+    # ------------------------------------------------------------------ abort
+
+    def drop_wait(self, ops: Ops, tid: int) -> None:
+        """Remove `tid` from any wait group or notify queue (the task is being aborted)."""
+        if tid >= len(self.wait_kind):
+            return
+        k: int = self.wait_kind[tid]
+        id: int = self.wait_id[tid]
+        if k == WK_WG:
+            self._remove(self.wg_waiters[id], tid)
+        elif k == WK_NOTIFY:
+            self._remove(self.nf_waiters[id], tid)
+        if k != WK_NONE:
+            self.wait_kind[tid] = WK_NONE
+            ops.reset(tid)
+
+    def _remove(self, w: list[int], tid: int) -> None:
+        i: int = 0
+        while i < len(w):
+            if w[i] == tid:
+                j: int = i
+                while j + 1 < len(w):
+                    w[j] = w[j + 1]
+                    j += 1
+                w.pop()
+                return
+            i += 1

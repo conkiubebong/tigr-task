@@ -1,0 +1,59 @@
+# tigr_task/ops.tg - the one "operation in flight" every task can have.
+#
+# A task that cannot finish a channel operation (or a wait group wait, a join) parks: the
+# operation is registered with its counterpart and the task returns "pending" from its step.
+# When the counterpart completes the operation it stores the result here and wakes the task.
+# The task then calls the SAME operation again; it sees the stored result instead of
+# starting over. This is how a polled step can express a blocking Go operation (a send on an
+# unbuffered channel hands its value over exactly when a receiver takes it) without threads,
+# generators or closures.
+
+OP_NONE: int = 0
+OP_WAIT: int = 1
+OP_DONE: int = 2
+
+class Ops:
+    st: list[int]
+    rcase: list[int]
+    rok: list[int]
+    rval: list[int]
+    rstr: list[str]
+    woken: list[int]
+
+    def __init__(self) -> None:
+        self.st = []
+        self.rcase = []
+        self.rok = []
+        self.rval = []
+        self.rstr = []
+        self.woken = []
+
+    def ensure(self, tid: int) -> None:
+        while len(self.st) <= tid:
+            self.st.append(OP_NONE)
+            self.rcase.append(-1)
+            self.rok.append(0)
+            self.rval.append(0)
+            self.rstr.append("")
+
+    def reset(self, tid: int) -> None:
+        self.ensure(tid)
+        self.st[tid] = OP_NONE
+        self.rcase[tid] = -1
+        self.rok[tid] = 0
+        self.rval[tid] = 0
+        self.rstr[tid] = ""
+
+    def finish(self, tid: int, case: int, ok: int, val: int, text: str) -> None:
+        """Store the result of the parked operation and mark the task to be woken."""
+        self.st[tid] = OP_DONE
+        self.rcase[tid] = case
+        self.rok[tid] = ok
+        self.rval[tid] = val
+        self.rstr[tid] = text
+        self.woken.append(tid)
+
+    def take_woken(self) -> list[int]:
+        out: list[int] = self.woken
+        self.woken = []
+        return out
