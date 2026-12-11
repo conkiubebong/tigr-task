@@ -23,7 +23,7 @@ from tigr_task.wheel import Wheel
 from tigr_task.ops import Ops, OP_NONE, OP_WAIT, OP_DONE
 from tigr_task.chan import Chans, Cases, SEL_PENDING, SEL_DEFAULT, CASE_RECV, CASE_SEND, T_OK, T_CLOSED, T_BLOCK
 from tigr_task.tasks import Tasks, POLL_DONE, POLL_PENDING, POLL_YIELD, ST_FREE, ST_RUNNABLE, ST_RUNNING, ST_PARKED, ST_DONE
-from tigr_task.ctx import Contexts, ERR_NONE, ERR_CANCELED, ERR_DEADLINE, CK_BACKGROUND, CK_CANCEL, CK_VALUE, CK_NOCANCEL
+from tigr_task.ctx import Contexts, ERR_NONE, ERR_CANCELED, ERR_DEADLINE, CK_BACKGROUND, CK_CANCEL, CK_VALUE, CK_NOCANCEL, NO_DEADLINE
 from tigr_task.sync import Syncs, SYNC_OK, SYNC_PENDING
 
 PENDING: int = -2           # a blocking call parked the task
@@ -378,10 +378,15 @@ class Runtime:
         self.ckind[ch] = CK_TIMER
         e: int = self.wheel.new_entry(ch)
         self.tm_entry[ch] = e
-        if delay < 0:
-            delay = 0
-        self.wheel.add(e, self.clock + delay)
+        self._timer_arm(ch, e, delay)
         return ch
+
+    def _timer_arm(self, ch: int, e: int, delay: int) -> None:
+        # a timer already due is ready at once (Go checks the deadline when the channel is read)
+        if delay <= 0:
+            self.chans.offer(self.ops, ch, self.clock)
+        else:
+            self.wheel.add(e, self.clock + delay)
 
     def ticker_new(self, period: int) -> int:
         """time.NewTicker: a channel that receives a tick every `period` ticks (> 0). A slow
@@ -411,9 +416,7 @@ class Runtime:
     def timer_reset(self, ch: int, delay: int) -> bool:
         """Timer.Reset: same result as Stop, then restarts the timer."""
         r: bool = self.timer_stop(ch)
-        if delay < 0:
-            delay = 0
-        self.wheel.add(self.tm_entry[ch], self.clock + delay)
+        self._timer_arm(ch, self.tm_entry[ch], delay)
         return r
 
     def ticker_stop(self, ch: int) -> None:
@@ -483,7 +486,7 @@ class Runtime:
 
     def ctx_with_deadline_cause(self, parent: int, deadline: int, ccode: int, ctext: str) -> int:
         cur: int = self.ctxs.deadline(parent)
-        if cur >= 0 and cur < deadline:
+        if cur != NO_DEADLINE and cur < deadline:
             return self.ctx_with_cancel(parent)
         c: int = self._cx_new(CK_CANCEL, parent)
         self.ctxs.dl[c] = deadline
@@ -554,7 +557,7 @@ class Runtime:
         return self.ctxs.cause_text(c)
 
     def ctx_deadline(self, c: int) -> int:
-        """ctx.Deadline(): the absolute tick or -1."""
+        """ctx.Deadline(): the absolute tick, or NO_DEADLINE when there is none."""
         return self.ctxs.deadline(c)
 
     def ctx_has_value(self, c: int, key: int) -> bool:

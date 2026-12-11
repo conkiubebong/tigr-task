@@ -1,0 +1,11605 @@
+ticker 3 25	
+sleep 17	
+cwc 6 0	
+ticker 1 1	
+sleep 28	
+sleep 27	
+sleep 10	
+mk 3 2	
+kreset 3 25	
+sleep 16	
+cv 6 6 0 3	
+kstop 3	
+mk 3 0	
+sleep 5	
+cv 4 6 0 53	
+sleep 7	
+ct 8 6 17	
+cdc 9 0 160 10	
+sleep 40	
+show 4	err=nil cause=nil done=0 dl=-1
+ticker 0 1	
+sleep 100	
+timer 1 10	
+sleep 100	
+kstop 3	
+kstop 0	
+sleep 0	
+timer 0 5	
+krecv 3	none
+sleep 20	
+sleep 7	
+sleep 18	
+cwc 7 6	
+kstop 3	
+---
+cd 2 0 29	
+cwc 8 0	
+ccc 2 0	
+sleep 1	
+sleep 3000	
+cwc 9 0	
+ct 2 2 9	
+cdc 11 8 3022 10	
+cc 11 0	
+sleep 100	
+sleep 12	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+mk 1 2	
+snb 1 69	sent
+sleep 12	
+cd 8 11 3248	
+val 0 0	nil
+cancel 2	
+ccc 8 8	
+timer 5 5	
+show 11	err=nil cause=nil done=0 dl=-1
+show 11	err=nil cause=nil done=0 dl=-1
+sleep 23	
+sleep 40	
+sleep 1	
+---
+ct 6 0 19	
+sleep 2	
+sleep 1	
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+cv 11 6 1 28	
+timer 4 0	
+ticker 2 1	
+krecv 2	none
+sleep 28	
+sleep 17	
+kreset 2 3	
+sleep 17	
+kstop 2	
+sleep 5	
+sleep 21	
+mk 1 3	
+mk 1 0	
+show 11	err=deadline cause=deadline done=1 dl=19
+cv 5 11 0 74	
+---
+cv 3 0 2 98	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 4 2	
+sleep 1	
+sleep 24	
+cdc 9 3 32 13	
+sleep 3	
+sleep 5	
+sleep 3000	
+sleep 4	
+cwc 1 0	
+mk 1 0	
+show 0	err=nil cause=nil done=0 dl=-1
+cv 6 0 1 16	
+sleep 5	
+sleep 3000	
+sleep 10	
+timer 1 10	
+cv 3 0 1 9	
+ticker 3 25	
+sleep 1	
+close 4	ok
+len 4	0/2
+ticker 1 25	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 0 10	
+---
+ct 8 0 -1	
+mk 4 3	
+ticker 3 25	
+sleep 19	
+sleep 3000	
+ticker 0 25	
+sleep 5	
+sleep 2	
+close 4	ok
+len 4	0/3
+timer 1 1	
+timer 1 25	
+sleep 27	
+sleep 28	
+cd 9 8 3110	
+sleep 11	
+cancel 8	
+sleep 3000	
+timer 4 25	
+sleep 2	
+cc 10 8	
+tstop 1	true
+kstop 0	
+cv 10 9 0 93	
+ticker 3 25	
+sleep 3000	
+sleep 0	
+show 10	err=deadline cause=deadline done=1 dl=-1
+timer 4 0	
+sleep 17	
+trecv 4	val@9094
+sleep 25	
+close 4	panic
+len 4	0/3
+---
+sleep 15	
+ticker 1 1	
+timer 2 10	
+cwc 7 0	
+sleep 16	
+sleep 0	
+mk 2 2	
+sleep 100	
+sleep 14	
+sleep 5	
+ticker 2 25	
+trecv 2	val@25
+kreset 1 25	
+sleep 40	
+mk 4 2	
+show 7	err=nil cause=nil done=0 dl=-1
+mk 4 1	
+sleep 100	
+close 2	ok
+len 2	0/2
+snb 2 45	closed
+snb 4 35	sent
+sleep 17	
+show 7	err=nil cause=nil done=0 dl=-1
+sleep 20	
+tstop 2	false
+sleep 1	
+---
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 1 3	
+sleep 17	
+sleep 0	
+sleep 10	
+timer 4 10	
+sleep 10	
+sleep 2	
+krecv 1	val@3
+sleep 0	
+timer 4 100	
+krecv 1	none
+sleep 100	
+mk 0 0	
+mk 0 3	
+cd 8 0 163	
+sleep 100	
+timer 3 1	
+krecv 1	val@42
+sleep 40	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 4 0	
+cancelcause 8 10	
+treset 3 5	true
+snb 4 76	full
+---
+cwc 6 0	
+ticker 3 10	
+sleep 5	
+sleep 3000	
+sleep 2	
+cc 4 0	
+ticker 1 25	
+cd 6 6 3021	
+sleep 8	
+ticker 1 25	
+sleep 9	
+sleep 17	
+cc 8 4	
+sleep 40	
+sleep 5	
+sleep 0	
+cancelcause 4 12	
+show 6	err=deadline cause=deadline done=1 dl=3021
+cancel 8	
+timer 3 1	
+sleep 10	
+val 6 2	nil
+sleep 40	
+kreset 1 25	
+krecv 1	none
+sleep 1	
+cdc 11 4 3193 12	
+---
+ticker 0 10	
+cv 4 0 2 16	
+mk 2 3	
+ticker 3 25	
+krecv 0	none
+snb 2 62	sent
+kreset 3 3	
+krecv 3	none
+krecv 3	none
+sleep 17	
+kstop 0	
+krecv 3	val@3
+sleep 4	
+sleep 3	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 3	val@18
+cv 2 0 2 83	
+timer 3 10	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 40	
+krecv 0	none
+mk 2 2	
+sleep 3000	
+rnb 2	empty
+ticker 2 25	
+snb 2 69	sent
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+mk 2 0	
+show 2	err=nil cause=nil done=0 dl=-1
+---
+timer 0 10	
+sleep 4	
+sleep 0	
+cd 4 0 11	
+sleep 16	
+tstop 0	true
+cancel 4	
+ticker 1 10	
+sleep 2	
+mk 3 0	
+ccc 11 0	
+cd 6 0 27	
+show 6	err=nil cause=nil done=0 dl=27
+timer 3 1	
+treset 3 1	true
+mk 3 3	
+close 3	ok
+len 3	0/3
+sleep 1	
+timer 1 5	
+trecv 0	none
+tstop 1	true
+cwc 5 0	
+sleep 13	
+snb 3 64	closed
+---
+sleep 2	
+cc 7 0	
+mk 3 0	
+cancel 7	
+timer 4 10	
+sleep 2	
+cdc 9 7 37 12	
+sleep 2	
+cancelcause 7 14	
+sleep 1	
+sleep 13	
+timer 5 100	
+sleep 1	
+ticker 1 25	
+timer 2 0	
+ticker 0 25	
+cancelcause 9 10	
+sleep 8	
+trecv 2	val@21
+sleep 2	
+ticker 1 10	
+sleep 5	
+timer 5 25	
+timer 5 5	
+tstop 5	true
+sleep 14	
+kstop 0	
+---
+sleep 8	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 12	
+sleep 2	
+sleep 5	
+sleep 100	
+sleep 13	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 1 0	
+cv 1 0 0 33	
+sleep 3000	
+snb 1 5	full
+sleep 10	
+mk 2 2	
+sleep 27	
+sleep 8	
+cc 4 1	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 15	
+timer 0 10	
+cwc 1 0	
+sleep 16	
+timer 0 25	
+sleep 0	
+mk 2 0	
+snb 2 44	full
+show 1	err=nil cause=nil done=0 dl=-1
+trecv 0	none
+timer 2 25	
+ct 10 1 27	
+sleep 3000	
+tstop 0	true
+trecv 2	val@56
+timer 1 25	
+sleep 0	
+show 10	err=deadline cause=deadline done=1 dl=58
+tstop 0	false
+sleep 3	
+cv 11 1 1 2	
+sleep 0	
+sleep 4	
+trecv 0	none
+mk 3 1	
+---
+ticker 0 25	
+sleep 0	
+sleep 17	
+sleep 5	
+cd 3 0 76	
+ct 10 0 46	
+sleep 0	
+sleep 10	
+cancelcause 10 13	
+show 0	err=nil cause=nil done=0 dl=-1
+cd 5 3 58	
+sleep 10	
+sleep 5	
+krecv 0	val@25
+ticker 3 10	
+kreset 3 10	
+sleep 8	
+show 5	err=nil cause=nil done=0 dl=58
+timer 4 0	
+timer 4 10	
+sleep 3000	
+ccc 9 5	
+krecv 3	val@57
+sleep 17	
+ticker 3 1	
+sleep 2	
+timer 5 0	
+ct 7 9 25	
+kstop 3	
+timer 2 1	
+sleep 28	
+tstop 4	true
+cv 2 0 0 18	
+sleep 2	
+cancel 9	
+sleep 17	
+show 2	err=nil cause=nil done=0 dl=-1
+---
+sleep 17	
+sleep 3000	
+sleep 1	
+mk 3 0	
+cc 9 0	
+snb 3 77	full
+sleep 100	
+cd 9 0 3173	
+cdc 11 0 3175 10	
+sleep 5	
+sleep 100	
+ticker 2 25	
+snb 3 44	full
+show 9	err=deadline cause=deadline done=1 dl=3173
+timer 0 5	
+sleep 10	
+sleep 40	
+sleep 0	
+sleep 26	
+sleep 17	
+timer 4 25	
+ticker 1 1	
+cv 7 9 0 46	
+mk 4 3	
+---
+sleep 1	
+cdc 6 0 1 12	
+sleep 17	
+ct 8 6 25	
+cc 4 6	
+cv 9 4 1 93	
+sleep 100	
+mk 3 0	
+ct 4 9 33	
+rnb 3	empty
+sleep 6	
+ticker 1 3	
+krecv 1	none
+ccc 4 6	
+sleep 25	
+sleep 10	
+kstop 1	
+val 9 0	nil
+sleep 0	
+sleep 10	
+cancel 6	
+sleep 1	
+---
+mk 2 0	
+cc 11 0	
+sleep 5	
+timer 3 100	
+sleep 1	
+cv 5 0 1 8	
+ccc 8 0	
+close 2	ok
+len 2	0/0
+ticker 1 3	
+ticker 3 10	
+tstop 3	true
+close 2	panic
+len 2	0/0
+sleep 16	
+sleep 100	
+cdc 5 0 121 11	
+kreset 3 1	
+snb 2 46	closed
+trecv 3	none
+kreset 3 25	
+show 0	err=nil cause=nil done=0 dl=-1
+kstop 3	
+krecv 3	none
+cwc 6 8	
+krecv 3	none
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 9	
+sleep 25	
+---
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 0 10	
+sleep 17	
+sleep 10	
+cwc 8 0	
+cdc 6 0 3071 11	
+cv 5 8 0 17	
+mk 4 1	
+snb 4 8	sent
+snb 4 95	full
+sleep 17	
+ccc 10 0	
+ccc 8 6	
+cancel 8	
+sleep 20	
+sleep 100	
+snb 4 50	full
+val 8 1	nil
+cc 11 6	
+krecv 0	val@3010
+krecv 0	none
+mk 1 0	
+show 6	err=deadline cause=e11 done=1 dl=3071
+mk 1 1	
+show 5	err=nil cause=nil done=0 dl=-1
+mk 0 2	
+ticker 0 10	
+sleep 3000	
+mk 1 1	
+mk 0 2	
+mk 3 2	
+---
+ticker 0 1	
+sleep 0	
+timer 5 10	
+sleep 24	
+mk 4 0	
+sleep 1	
+mk 3 0	
+snb 3 58	full
+sleep 0	
+sleep 100	
+sleep 21	
+treset 5 100	true
+snb 4 41	full
+val 0 1	nil
+krecv 0	val@1
+tstop 5	true
+mk 3 1	
+close 4	ok
+len 4	0/0
+sleep 10	
+mk 0 2	
+treset 5 25	false
+mk 2 0	
+sleep 26	
+sleep 100	
+sleep 17	
+ticker 2 10	
+timer 1 100	
+timer 2 25	
+ccc 3 0	
+sleep 40	
+ticker 0 25	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+cwc 2 0	
+show 2	err=nil cause=nil done=0 dl=-1
+sleep 17	
+timer 3 100	
+timer 1 25	
+sleep 17	
+treset 1 10	true
+treset 1 25	true
+ticker 0 3	
+sleep 3000	
+sleep 40	
+ticker 1 1	
+ticker 1 3	
+cc 9 2	
+kreset 0 25	
+timer 1 25	
+ticker 1 3	
+treset 3 1	true
+trecv 3	none
+timer 1 0	
+kreset 0 25	
+ticker 3 3	
+sleep 19	
+show 2	err=nil cause=nil done=0 dl=-1
+tstop 1	true
+cv 5 2 1 11	
+kstop 3	
+sleep 2	
+cv 7 0 0 41	
+sleep 100	
+ticker 3 25	
+sleep 8	
+krecv 3	none
+---
+cwc 2 0	
+sleep 1	
+sleep 10	
+sleep 28	
+sleep 5	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+mk 2 0	
+cd 11 0 169	
+cwc 10 0	
+mk 0 0	
+mk 0 2	
+sleep 100	
+ticker 2 3	
+val 2 1	nil
+cd 3 10 269	
+snb 0 71	sent
+ticker 3 3	
+sleep 10	
+sleep 1	
+show 10	err=nil cause=nil done=0 dl=-1
+sleep 40	
+cv 8 10 2 32	
+snb 0 83	sent
+sleep 5	
+sleep 23	
+sleep 2	
+show 8	err=nil cause=nil done=0 dl=-1
+---
+cd 10 0 56	
+ticker 2 10	
+kreset 2 10	
+sleep 0	
+sleep 18	
+ticker 2 25	
+mk 3 0	
+sleep 100	
+sleep 0	
+timer 3 5	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+snb 3 67	full
+cv 8 10 0 48	
+sleep 100	
+sleep 3	
+ticker 2 1	
+ct 4 0 -1	
+show 4	err=deadline cause=deadline done=1 dl=221
+sleep 20	
+ticker 1 10	
+show 10	err=deadline cause=deadline done=1 dl=56
+---
+cv 6 0 0 5	
+sleep 5	
+sleep 40	
+sleep 17	
+sleep 11	
+mk 0 0	
+ct 3 6 0	
+ticker 1 25	
+ticker 0 10	
+krecv 1	none
+krecv 1	none
+sleep 2	
+sleep 17	
+kstop 1	
+ticker 2 10	
+sleep 1	
+sleep 0	
+ticker 0 1	
+cdc 9 0 135 13	
+show 3	err=deadline cause=deadline done=1 dl=73
+cdc 8 0 145 14	
+krecv 2	none
+show 0	err=nil cause=nil done=0 dl=-1
+show 9	err=nil cause=nil done=0 dl=135
+val 9 0	nil
+sleep 1	
+cd 2 9 116	
+show 6	err=nil cause=nil done=0 dl=-1
+sleep 2	
+kreset 0 25	
+cwc 2 2	
+mk 4 0	
+mk 4 3	
+cc 3 3	
+cc 9 2	
+sleep 2	
+close 0	ok
+len 0	0/0
+ticker 0 25	
+---
+sleep 5	
+sleep 17	
+sleep 24	
+sleep 40	
+ticker 2 10	
+sleep 2	
+sleep 100	
+sleep 40	
+cc 8 0	
+timer 5 0	
+sleep 26	
+sleep 17	
+cv 2 0 0 70	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+ticker 0 10	
+sleep 5	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 1 1	
+sleep 1	
+sleep 3000	
+sleep 3000	
+kstop 1	
+treset 5 25	true
+show 2	err=nil cause=nil done=0 dl=-1
+show 2	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 100	
+ticker 0 3	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 1 3	
+krecv 0	none
+---
+sleep 1	
+timer 4 1	
+ticker 3 1	
+sleep 0	
+sleep 15	
+cwc 5 0	
+ticker 0 25	
+cv 7 0 0 80	
+timer 5 10	
+sleep 5	
+mk 2 0	
+trecv 5	none
+timer 1 0	
+cd 11 0 58	
+mk 0 2	
+ct 1 5 2	
+rnb 0	empty
+sleep 2	
+treset 4 0	true
+sleep 11	
+cc 7 7	
+cd 8 1 63	
+treset 5 10	true
+ccc 1 5	
+snb 0 74	sent
+sleep 1	
+show 11	err=nil cause=nil done=0 dl=58
+mk 3 0	
+krecv 0	none
+mk 4 0	
+mk 0 3	
+close 4	ok
+len 4	0/0
+treset 4 0	true
+---
+ticker 3 25	
+timer 4 10	
+ticker 1 1	
+cwc 2 0	
+ct 7 0 52	
+show 2	err=nil cause=nil done=0 dl=-1
+kstop 3	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 40	
+timer 5 25	
+sleep 10	
+ticker 2 3	
+show 7	err=nil cause=nil done=0 dl=52
+trecv 5	none
+sleep 5	
+cv 5 0 0 17	
+krecv 1	val@1
+krecv 2	val@53
+trecv 4	val@10
+kstop 1	
+sleep 11	
+ticker 1 1	
+krecv 2	val@56
+kreset 2 1	
+---
+timer 0 25	
+sleep 1	
+sleep 3000	
+sleep 2	
+sleep 0	
+mk 1 0	
+cwc 2 0	
+sleep 5	
+sleep 27	
+sleep 18	
+sleep 2	
+sleep 3000	
+trecv 0	val@25
+snb 1 91	full
+sleep 17	
+mk 1 1	
+close 1	ok
+len 1	0/1
+---
+sleep 0	
+mk 0 2	
+sleep 2	
+snb 0 46	sent
+timer 3 10	
+ticker 0 25	
+cv 9 0 2 85	
+cd 5 0 35	
+sleep 8	
+cdc 8 5 51 10	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 25	
+sleep 1	
+mk 1 1	
+sleep 3000	
+sleep 15	
+val 0 2	nil
+trecv 3	val@12
+timer 3 0	
+mk 3 2	
+rnb 0	v46
+close 1	ok
+len 1	0/1
+sleep 3000	
+sleep 1	
+sleep 1	
+timer 1 25	
+---
+sleep 19	
+ct 8 0 42	
+ccc 1 8	
+sleep 7	
+ct 11 8 54	
+sleep 3000	
+sleep 17	
+timer 5 0	
+cancel 11	
+timer 2 10	
+sleep 40	
+timer 5 25	
+show 11	err=deadline cause=deadline done=1 dl=61
+mk 1 0	
+cd 7 8 3120	
+sleep 100	
+tstop 2	true
+cdc 5 11 3217 11	
+mk 0 3	
+cv 4 8 2 19	
+mk 0 0	
+trecv 2	none
+sleep 0	
+sleep 7	
+sleep 0	
+sleep 10	
+cc 8 11	
+sleep 100	
+cwc 11 1	
+timer 4 10	
+sleep 17	
+val 4 1	nil
+---
+ticker 2 25	
+sleep 1	
+sleep 5	
+mk 3 1	
+sleep 0	
+timer 5 1	
+sleep 16	
+mk 1 0	
+timer 5 100	
+tstop 5	true
+treset 5 1	false
+cd 11 0 58	
+sleep 3000	
+ticker 0 3	
+tstop 5	true
+treset 5 10	false
+krecv 2	val@25
+timer 0 0	
+mk 4 1	
+sleep 24	
+sleep 1	
+mk 3 3	
+sleep 17	
+kreset 2 10	
+ticker 0 1	
+kreset 0 25	
+timer 2 100	
+cdc 9 11 3105 14	
+sleep 10	
+sleep 17	
+tstop 2	true
+krecv 2	val@3074
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+mk 4 1	
+sleep 40	
+sleep 2	
+sleep 0	
+sleep 8	
+mk 0 1	
+cdc 4 0 119 11	
+close 4	ok
+len 4	0/1
+show 4	err=nil cause=nil done=0 dl=119
+sleep 10	
+sleep 10	
+show 4	err=nil cause=nil done=0 dl=119
+cdc 11 0 138 12	
+mk 2 0	
+---
+mk 3 0	
+sleep 15	
+sleep 2	
+sleep 2	
+sleep 5	
+mk 2 1	
+sleep 100	
+cv 1 0 1 79	
+ct 10 0 12	
+rnb 3	empty
+cwc 1 10	
+mk 4 0	
+rnb 3	empty
+sleep 1	
+sleep 100	
+snb 4 51	full
+sleep 5	
+timer 1 10	
+sleep 29	
+snb 3 60	full
+sleep 17	
+show 1	err=nil cause=nil done=0 dl=-1
+sleep 17	
+sleep 0	
+sleep 10	
+sleep 3000	
+sleep 18	
+sleep 40	
+sleep 20	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+sleep 16	
+ticker 1 3	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 7	
+timer 0 5	
+ccc 4 0	
+ticker 3 3	
+ticker 0 25	
+sleep 10	
+sleep 12	
+sleep 17	
+sleep 0	
+ccc 9 0	
+sleep 17	
+sleep 1	
+tstop 0	true
+timer 0 1	
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 29	
+val 4 2	nil
+treset 0 5	true
+mk 0 1	
+sleep 2	
+sleep 17	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 21	
+sleep 4	
+sleep 11	
+mk 4 0	
+close 4	ok
+len 4	0/0
+cwc 1 0	
+sleep 24	
+sleep 10	
+---
+sleep 0	
+sleep 23	
+sleep 0	
+ticker 2 10	
+ticker 0 25	
+ticker 2 25	
+timer 0 5	
+timer 1 25	
+cwc 10 0	
+cdc 9 0 46 14	
+sleep 0	
+show 9	err=nil cause=nil done=0 dl=46
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+show 9	err=nil cause=nil done=0 dl=46
+mk 2 0	
+tstop 1	true
+krecv 2	none
+krecv 2	none
+cc 2 9	
+treset 0 1	true
+mk 1 2	
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 9 2	
+sleep 2	
+timer 1 100	
+krecv 2	none
+kreset 2 10	
+krecv 2	none
+---
+sleep 27	
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+cd 6 0 3054	
+sleep 18	
+sleep 2	
+cdc 5 0 3067 13	
+cancel 6	
+cdc 1 6 3060 11	
+cc 3 6	
+sleep 3000	
+cancel 5	
+ccc 5 1	
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 27	
+---
+sleep 17	
+sleep 14	
+cc 9 0	
+ct 5 9 23	
+mk 0 0	
+timer 0 100	
+mk 1 2	
+cancel 5	
+cdc 11 5 71 13	
+sleep 100	
+ct 4 0 35	
+mk 2 0	
+snb 1 3	sent
+mk 0 0	
+mk 4 0	
+snb 4 48	full
+cancel 4	
+sleep 40	
+sleep 23	
+cd 2 11 194	
+cancelcause 5 11	
+cancelcause 2 10	
+mk 0 1	
+show 4	err=canceled cause=canceled done=1 dl=166
+cc 10 0	
+snb 1 78	sent
+sleep 17	
+rnb 0	empty
+sleep 0	
+mk 0 3	
+---
+mk 0 0	
+sleep 10	
+ticker 3 10	
+timer 2 25	
+sleep 1	
+trecv 2	none
+krecv 3	none
+ticker 1 10	
+timer 1 5	
+ticker 1 10	
+sleep 10	
+timer 5 10	
+krecv 1	val@21
+sleep 10	
+sleep 27	
+mk 4 3	
+ccc 9 0	
+cdc 9 0 84 10	
+sleep 10	
+sleep 23	
+close 0	ok
+len 0	0/0
+ct 5 9 11	
+close 0	panic
+len 0	0/0
+close 4	ok
+len 4	0/3
+ticker 2 10	
+close 4	panic
+len 4	0/3
+sleep 0	
+krecv 3	val@20
+---
+cdc 9 0 22 10	
+cc 10 0	
+cd 6 9 50	
+sleep 18	
+timer 5 100	
+val 9 0	nil
+cv 10 6 2 98	
+mk 4 0	
+sleep 1	
+mk 2 3	
+tstop 5	true
+sleep 0	
+timer 1 1	
+ticker 2 10	
+ticker 2 25	
+cd 6 6 78	
+sleep 18	
+mk 3 1	
+tstop 1	true
+ticker 1 25	
+ticker 0 3	
+show 6	err=deadline cause=e10 done=1 dl=22
+sleep 40	
+krecv 2	val@44
+sleep 10	
+treset 1 1	false
+timer 2 1	
+close 3	ok
+len 3	0/1
+show 0	err=nil cause=nil done=0 dl=-1
+trecv 5	none
+kreset 0 1	
+sleep 17	
+sleep 6	
+tstop 5	false
+---
+sleep 10	
+sleep 2	
+sleep 22	
+ccc 5 0	
+sleep 17	
+mk 4 0	
+sleep 10	
+cc 9 5	
+show 9	err=nil cause=nil done=0 dl=-1
+cd 6 9 64	
+sleep 19	
+sleep 18	
+show 5	err=nil cause=nil done=0 dl=-1
+sleep 100	
+sleep 100	
+timer 4 25	
+show 5	err=nil cause=nil done=0 dl=-1
+cd 3 0 331	
+show 6	err=deadline cause=deadline done=1 dl=64
+mk 1 3	
+sleep 10	
+tstop 4	true
+ticker 1 1	
+sleep 100	
+sleep 17	
+show 6	err=deadline cause=deadline done=1 dl=64
+sleep 17	
+sleep 40	
+sleep 2	
+---
+sleep 11	
+ct 10 0 -5	
+sleep 3000	
+mk 0 2	
+sleep 27	
+sleep 3000	
+timer 3 10	
+timer 4 0	
+ticker 2 3	
+sleep 0	
+krecv 2	none
+show 10	err=deadline cause=deadline done=1 dl=6
+ct 11 0 45	
+tstop 3	true
+kreset 2 10	
+snb 0 86	sent
+snb 0 88	sent
+kreset 2 3	
+sleep 3000	
+sleep 20	
+sleep 3000	
+treset 4 5	true
+cancel 11	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 2 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+timer 3 5	
+---
+timer 4 1	
+sleep 17	
+tstop 4	true
+sleep 100	
+cv 3 0 1 32	
+sleep 2	
+cwc 10 3	
+sleep 0	
+sleep 0	
+timer 0 25	
+timer 2 1	
+mk 1 0	
+show 10	err=nil cause=nil done=0 dl=-1
+mk 2 3	
+tstop 0	true
+treset 0 1	false
+ticker 1 25	
+sleep 2	
+timer 3 1	
+ticker 0 25	
+cd 4 3 136	
+sleep 3000	
+sleep 40	
+sleep 14	
+rnb 2	empty
+sleep 3	
+rnb 1	empty
+mk 3 2	
+tstop 0	true
+mk 1 1	
+ccc 5 10	
+tstop 3	true
+val 0 2	nil
+kreset 1 1	
+sleep 2	
+treset 3 100	false
+---
+timer 5 5	
+sleep 10	
+cd 5 0 30	
+show 5	err=nil cause=nil done=0 dl=30
+cdc 6 5 18 11	
+trecv 5	val@5
+sleep 17	
+sleep 11	
+cd 10 6 96	
+show 5	err=deadline cause=deadline done=1 dl=30
+sleep 3000	
+sleep 3000	
+mk 4 2	
+ticker 2 10	
+kreset 2 25	
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+krecv 2	none
+sleep 3000	
+sleep 3000	
+cdc 2 10 12052 10	
+ct 8 5 21	
+cdc 11 6 12108 12	
+---
+sleep 100	
+sleep 3000	
+timer 4 1	
+sleep 0	
+ccc 7 0	
+sleep 16	
+show 7	err=nil cause=nil done=0 dl=-1
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+cc 11 0	
+sleep 10	
+sleep 18	
+timer 4 10	
+timer 1 25	
+timer 3 0	
+mk 0 0	
+val 7 0	nil
+sleep 2	
+ticker 1 10	
+sleep 3000	
+ticker 3 25	
+mk 4 3	
+close 0	ok
+len 0	0/0
+mk 2 0	
+mk 3 2	
+show 11	err=nil cause=nil done=0 dl=-1
+sleep 26	
+sleep 27	
+snb 3 30	sent
+tstop 4	true
+---
+ticker 1 1	
+sleep 40	
+show 0	err=nil cause=nil done=0 dl=-1
+cc 1 0	
+sleep 0	
+show 1	err=nil cause=nil done=0 dl=-1
+cd 2 1 63	
+krecv 1	val@1
+sleep 5	
+kstop 1	
+val 0 1	nil
+cancel 2	
+cd 7 2 51	
+ccc 7 2	
+ticker 2 1	
+kstop 2	
+ccc 11 7	
+sleep 3000	
+show 7	err=canceled cause=canceled done=1 dl=63
+sleep 3000	
+sleep 40	
+cd 7 0 6105	
+ticker 3 25	
+timer 4 1	
+---
+sleep 2	
+mk 3 2	
+ct 11 0 -2	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+sleep 1	
+timer 2 100	
+ccc 11 0	
+treset 2 25	true
+sleep 2	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 12	
+sleep 17	
+sleep 26	
+ticker 0 1	
+sleep 0	
+timer 5 5	
+treset 5 25	true
+cc 10 11	
+kstop 0	
+cancel 11	
+cc 1 11	
+sleep 5	
+---
+sleep 17	
+sleep 1	
+sleep 16	
+sleep 3000	
+sleep 2	
+sleep 5	
+ccc 6 0	
+sleep 2	
+cwc 11 0	
+cc 9 0	
+ticker 1 10	
+ticker 1 25	
+ccc 1 6	
+show 9	err=nil cause=nil done=0 dl=-1
+ticker 3 3	
+sleep 24	
+kreset 3 3	
+ccc 7 9	
+timer 5 5	
+sleep 18	
+mk 3 0	
+sleep 3000	
+show 1	err=nil cause=nil done=0 dl=-1
+ticker 3 3	
+val 1 1	nil
+timer 1 25	
+timer 2 25	
+trecv 2	none
+val 6 2	nil
+krecv 3	none
+ticker 3 25	
+mk 3 1	
+---
+cd 10 0 46	
+ct 7 10 -4	
+show 10	err=nil cause=nil done=0 dl=46
+mk 1 3	
+mk 1 2	
+sleep 15	
+rnb 1	empty
+ticker 1 25	
+sleep 1	
+sleep 10	
+sleep 100	
+ticker 3 25	
+ticker 1 1	
+timer 1 10	
+cwc 5 7	
+sleep 0	
+sleep 0	
+sleep 18	
+trecv 1	val@136
+ccc 4 10	
+sleep 100	
+sleep 3000	
+kreset 1 1	
+krecv 1	none
+sleep 3000	
+cv 3 0 2 53	
+show 0	err=nil cause=nil done=0 dl=-1
+rnb 1	empty
+snb 1 62	sent
+ticker 3 3	
+sleep 0	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+mk 3 2	
+sleep 17	
+sleep 21	
+sleep 3000	
+sleep 0	
+sleep 3000	
+timer 0 10	
+treset 0 25	true
+sleep 20	
+ccc 3 0	
+sleep 100	
+ticker 2 3	
+timer 3 1	
+cd 1 0 6192	
+sleep 17	
+sleep 0	
+sleep 1	
+mk 1 2	
+cwc 1 1	
+ticker 1 3	
+ticker 0 10	
+sleep 17	
+close 3	ok
+len 3	0/2
+sleep 40	
+cwc 5 0	
+kstop 1	
+kstop 0	
+snb 3 28	closed
+kstop 1	
+sleep 1	
+timer 0 0	
+timer 4 5	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 2	val@6162
+ticker 2 25	
+cdc 10 0 6235 14	
+sleep 5	
+---
+sleep 18	
+sleep 10	
+sleep 40	
+ticker 1 10	
+ct 9 0 18	
+sleep 6	
+sleep 10	
+cwc 1 9	
+cv 3 9 1 60	
+sleep 10	
+mk 3 0	
+timer 4 100	
+val 9 0	nil
+tstop 4	true
+cancel 9	
+ticker 2 3	
+rnb 3	empty
+---
+show 0	err=nil cause=nil done=0 dl=-1
+ct 1 0 51	
+sleep 3000	
+sleep 24	
+mk 2 2	
+sleep 17	
+rnb 2	empty
+sleep 100	
+sleep 3000	
+cancelcause 1 13	
+sleep 3000	
+sleep 100	
+rnb 2	empty
+ccc 1 0	
+ticker 1 25	
+mk 3 2	
+sleep 17	
+timer 5 1	
+timer 1 100	
+ccc 2 1	
+treset 5 0	true
+trecv 1	none
+snb 3 57	sent
+close 2	ok
+len 2	0/2
+snb 3 59	sent
+mk 4 3	
+sleep 0	
+rnb 2	closed
+trecv 5	val@9258
+sleep 3000	
+---
+sleep 2	
+cdc 9 0 32 13	
+sleep 3000	
+cwc 7 9	
+sleep 24	
+sleep 0	
+sleep 1	
+sleep 5	
+sleep 6	
+mk 1 0	
+sleep 2	
+sleep 21	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 5	
+ccc 3 0	
+cdc 10 3 3115 12	
+timer 5 100	
+ticker 0 3	
+ticker 0 1	
+cwc 10 3	
+cwc 5 7	
+---
+sleep 5	
+sleep 5	
+sleep 1	
+sleep 13	
+sleep 17	
+mk 0 1	
+snb 0 81	sent
+sleep 0	
+rnb 0	v81
+timer 2 5	
+sleep 3000	
+sleep 24	
+sleep 10	
+treset 2 25	true
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 20	
+tstop 2	true
+sleep 3000	
+cc 1 0	
+trecv 2	none
+ccc 4 0	
+---
+ticker 2 25	
+cdc 8 0 39 10	
+cdc 10 8 29 11	
+timer 1 25	
+kreset 2 25	
+cd 3 8 59	
+ticker 3 25	
+cancelcause 3 12	
+ticker 3 10	
+timer 4 1	
+trecv 4	none
+cd 10 3 -4	
+timer 5 5	
+sleep 10	
+krecv 3	val@10
+sleep 11	
+sleep 4	
+val 8 1	nil
+timer 0 10	
+ccc 7 0	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 3	val@20
+treset 0 1	true
+cancelcause 8 14	
+tstop 0	true
+sleep 2	
+sleep 0	
+treset 5 5	true
+tstop 5	true
+trecv 5	none
+---
+sleep 2	
+mk 0 3	
+sleep 3000	
+ticker 3 25	
+cv 8 0 0 67	
+sleep 17	
+cd 7 0 3028	
+krecv 3	none
+ticker 1 1	
+show 7	err=nil cause=nil done=0 dl=3028
+cv 1 8 0 54	
+sleep 0	
+snb 0 19	sent
+sleep 40	
+krecv 1	val@3020
+sleep 2	
+kreset 1 25	
+sleep 10	
+cdc 1 7 3102 14	
+sleep 7	
+mk 3 1	
+mk 3 0	
+sleep 1	
+cdc 11 0 3111 10	
+sleep 5	
+---
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+sleep 11	
+cd 2 0 244	
+ticker 0 10	
+timer 2 5	
+ticker 2 10	
+sleep 3000	
+sleep 11	
+ticker 0 10	
+mk 2 0	
+treset 2 100	true
+sleep 5	
+ticker 3 3	
+cc 10 2	
+ccc 4 10	
+sleep 40	
+krecv 3	val@3230
+cd 2 10 3331	
+krecv 0	val@3232
+krecv 0	none
+sleep 1	
+timer 3 1	
+kreset 0 10	
+tstop 2	true
+---
+cc 2 0	
+sleep 28	
+mk 2 1	
+sleep 40	
+sleep 1	
+timer 4 0	
+sleep 26	
+sleep 2	
+ticker 3 3	
+sleep 0	
+tstop 4	true
+ticker 2 10	
+show 2	err=nil cause=nil done=0 dl=-1
+krecv 3	none
+sleep 2	
+sleep 3000	
+kstop 3	
+timer 5 0	
+krecv 3	none
+sleep 2	
+ticker 2 3	
+sleep 0	
+sleep 0	
+cv 9 0 2 85	
+sleep 14	
+---
+mk 1 0	
+sleep 10	
+sleep 17	
+ccc 5 0	
+rnb 1	empty
+cancel 5	
+timer 1 5	
+sleep 0	
+mk 1 0	
+cwc 4 0	
+cdc 1 5 62 12	
+trecv 1	none
+mk 3 0	
+sleep 10	
+snb 3 44	full
+mk 0 0	
+sleep 3000	
+timer 2 0	
+mk 3 2	
+cwc 9 4	
+sleep 0	
+ticker 1 10	
+val 9 0	nil
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 5	
+timer 4 0	
+ticker 3 3	
+timer 4 25	
+kreset 3 10	
+mk 1 0	
+snb 1 80	full
+sleep 1	
+close 1	ok
+len 1	0/0
+sleep 40	
+sleep 40	
+ticker 0 1	
+trecv 4	val@30
+close 1	panic
+len 1	0/0
+mk 4 2	
+ticker 1 25	
+mk 4 1	
+sleep 10	
+sleep 3000	
+---
+timer 2 0	
+ct 5 0 1	
+ccc 7 0	
+sleep 14	
+sleep 5	
+sleep 1	
+sleep 10	
+sleep 40	
+mk 2 0	
+cv 6 5 1 81	
+show 5	err=deadline cause=deadline done=1 dl=1
+ticker 0 3	
+sleep 1	
+ticker 3 1	
+treset 2 100	true
+mk 3 0	
+trecv 2	none
+sleep 10	
+sleep 19	
+show 7	err=nil cause=nil done=0 dl=-1
+sleep 27	
+krecv 3	val@72
+krecv 0	val@73
+sleep 26	
+krecv 0	val@130
+ticker 2 25	
+tstop 2	true
+sleep 100	
+show 7	err=nil cause=nil done=0 dl=-1
+sleep 24	
+kstop 0	
+---
+sleep 2	
+timer 2 0	
+sleep 1	
+mk 1 0	
+ct 5 0 34	
+sleep 40	
+sleep 11	
+trecv 2	val@2
+ccc 10 0	
+val 0 1	nil
+ticker 1 3	
+sleep 40	
+cc 11 10	
+sleep 17	
+sleep 13	
+ticker 1 25	
+ticker 0 1	
+rnb 1	empty
+cdc 9 0 152 11	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+show 11	err=nil cause=nil done=0 dl=-1
+sleep 24	
+sleep 11	
+sleep 29	
+sleep 1	
+timer 2 100	
+sleep 9	
+kreset 1 1	
+mk 3 1	
+sleep 2	
+---
+sleep 5	
+cv 11 0 1 31	
+sleep 0	
+mk 2 3	
+sleep 25	
+ct 9 0 29	
+sleep 18	
+ticker 1 25	
+timer 1 10	
+cc 3 11	
+sleep 3000	
+tstop 1	true
+ticker 1 1	
+sleep 40	
+sleep 10	
+sleep 100	
+timer 2 1	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+show 11	err=nil cause=nil done=0 dl=-1
+krecv 1	val@3049
+sleep 15	
+sleep 40	
+sleep 40	
+cv 1 11 1 97	
+ticker 3 10	
+trecv 1	none
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 22	
+trecv 1	none
+show 0	err=nil cause=nil done=0 dl=-1
+---
+mk 1 3	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 1 100	
+sleep 2	
+cdc 2 0 18 10	
+sleep 2	
+ccc 8 0	
+cd 11 2 55	
+sleep 21	
+ct 1 0 16	
+cancelcause 8 12	
+timer 1 5	
+mk 1 3	
+show 8	err=canceled cause=e12 done=1 dl=-1
+cdc 7 0 70 11	
+sleep 3	
+show 2	err=deadline cause=e10 done=1 dl=18
+ticker 2 10	
+sleep 7	
+kstop 2	
+snb 1 17	sent
+cdc 5 11 41 11	
+kstop 2	
+sleep 1	
+tstop 1	true
+snb 1 12	sent
+mk 1 1	
+val 1 2	nil
+---
+cdc 3 0 1 11	
+sleep 6	
+sleep 10	
+mk 1 3	
+close 1	ok
+len 1	0/3
+mk 4 1	
+sleep 1	
+sleep 2	
+sleep 10	
+mk 3 0	
+rnb 4	empty
+snb 3 2	full
+sleep 7	
+timer 5 1	
+close 1	panic
+len 1	0/3
+sleep 17	
+snb 4 51	sent
+rnb 3	empty
+close 3	ok
+len 3	0/0
+sleep 40	
+show 3	err=deadline cause=e11 done=1 dl=1
+sleep 2	
+sleep 100	
+ticker 1 25	
+treset 5 1	true
+cwc 5 3	
+treset 5 0	true
+kstop 1	
+sleep 40	
+---
+mk 3 2	
+rnb 3	empty
+sleep 17	
+close 3	ok
+len 3	0/2
+ct 1 0 16	
+sleep 0	
+sleep 1	
+cdc 4 0 15 11	
+ticker 0 3	
+sleep 2	
+cd 10 4 23	
+mk 4 2	
+close 3	panic
+len 3	0/2
+cancel 1	
+ticker 2 25	
+sleep 1	
+ticker 3 1	
+sleep 21	
+mk 1 0	
+snb 4 42	sent
+cc 8 4	
+show 4	err=deadline cause=e11 done=1 dl=15
+sleep 100	
+show 4	err=deadline cause=e11 done=1 dl=15
+---
+timer 4 25	
+cv 2 0 2 55	
+trecv 4	none
+tstop 4	true
+cc 6 2	
+sleep 24	
+sleep 3000	
+sleep 1	
+mk 2 0	
+snb 2 18	full
+cwc 4 0	
+ccc 11 4	
+trecv 4	none
+timer 5 100	
+show 2	err=nil cause=nil done=0 dl=-1
+sleep 3	
+sleep 5	
+ticker 2 10	
+cdc 6 11 3032 11	
+ticker 3 3	
+cancel 11	
+cancelcause 6 14	
+ccc 6 4	
+ticker 0 3	
+sleep 13	
+sleep 18	
+krecv 2	val@3043
+mk 4 1	
+sleep 17	
+mk 3 0	
+krecv 0	val@3036
+sleep 3000	
+kstop 0	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+sleep 17	
+timer 4 25	
+sleep 19	
+treset 4 25	true
+sleep 17	
+timer 5 10	
+sleep 17	
+sleep 28	
+mk 2 0	
+show 0	err=nil cause=nil done=0 dl=-1
+treset 5 1	true
+trecv 4	val@71
+rnb 2	empty
+ticker 0 25	
+cd 8 0 141	
+sleep 3000	
+sleep 10	
+sleep 1	
+trecv 5	val@109
+tstop 5	false
+show 8	err=deadline cause=deadline done=1 dl=141
+sleep 17	
+---
+sleep 2	
+timer 3 0	
+sleep 10	
+ccc 3 0	
+trecv 3	val@2
+treset 3 25	false
+timer 5 1	
+sleep 40	
+sleep 1	
+timer 5 0	
+cv 9 0 0 62	
+ccc 6 0	
+sleep 1	
+sleep 100	
+cdc 3 6 170 14	
+cwc 6 6	
+cv 4 6 0 26	
+mk 1 0	
+cancel 3	
+sleep 40	
+mk 3 0	
+cc 8 9	
+ticker 2 1	
+timer 5 0	
+cwc 8 8	
+timer 1 10	
+kreset 2 3	
+cdc 1 6 210 12	
+---
+sleep 11	
+sleep 3000	
+cdc 5 0 3020 12	
+ticker 2 10	
+cancel 5	
+sleep 17	
+ccc 2 0	
+sleep 17	
+sleep 18	
+val 0 2	nil
+cancel 2	
+kreset 2 1	
+sleep 0	
+sleep 3000	
+ticker 0 3	
+sleep 1	
+sleep 40	
+kstop 2	
+sleep 17	
+kstop 0	
+sleep 10	
+krecv 0	none
+timer 4 5	
+sleep 10	
+sleep 1	
+tstop 4	true
+---
+sleep 28	
+timer 3 0	
+sleep 1	
+sleep 29	
+sleep 3000	
+cdc 5 0 3087 13	
+sleep 2	
+sleep 17	
+timer 4 1	
+sleep 3	
+sleep 5	
+cv 1 5 0 32	
+timer 3 25	
+sleep 1	
+ticker 0 1	
+mk 4 0	
+ticker 2 1	
+show 5	err=nil cause=nil done=0 dl=3087
+krecv 2	none
+sleep 17	
+sleep 5	
+ticker 0 1	
+sleep 40	
+ticker 2 10	
+mk 1 2	
+show 5	err=deadline cause=e13 done=1 dl=3087
+rnb 1	empty
+mk 4 2	
+sleep 2	
+ticker 2 1	
+rnb 1	empty
+cc 7 0	
+---
+sleep 40	
+timer 5 25	
+cdc 7 0 48 10	
+mk 4 0	
+cd 6 7 96	
+ct 5 0 39	
+sleep 2	
+cwc 2 7	
+show 6	err=nil cause=nil done=0 dl=48
+ticker 3 3	
+sleep 40	
+show 7	err=deadline cause=e10 done=1 dl=48
+snb 4 67	full
+sleep 5	
+show 7	err=deadline cause=e10 done=1 dl=48
+cc 7 5	
+snb 4 7	full
+tstop 5	true
+sleep 26	
+cv 9 5 0 7	
+sleep 1	
+trecv 5	none
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+cc 6 0	
+cc 9 0	
+sleep 3000	
+sleep 5	
+timer 1 25	
+show 9	err=nil cause=nil done=0 dl=-1
+cdc 1 0 3047 10	
+mk 4 0	
+cdc 11 6 3046 13	
+timer 4 10	
+snb 4 54	full
+mk 1 3	
+cd 4 9 3003	
+sleep 17	
+cc 7 4	
+treset 1 25	true
+tstop 1	true
+sleep 24	
+mk 4 2	
+show 11	err=deadline cause=e13 done=1 dl=3046
+sleep 100	
+trecv 1	none
+close 1	ok
+len 1	0/3
+sleep 6	
+cancelcause 11 11	
+timer 3 5	
+sleep 100	
+sleep 17	
+snb 4 39	sent
+show 6	err=nil cause=nil done=0 dl=-1
+sleep 5	
+cancelcause 6 12	
+mk 2 3	
+trecv 4	val@3015
+snb 2 10	sent
+trecv 4	none
+---
+sleep 40	
+sleep 10	
+sleep 24	
+mk 4 3	
+timer 2 1	
+mk 0 0	
+ticker 1 1	
+tstop 2	true
+show 0	err=nil cause=nil done=0 dl=-1
+timer 1 25	
+mk 1 2	
+sleep 5	
+sleep 3000	
+ticker 0 10	
+cc 4 0	
+krecv 1	val@75
+mk 2 2	
+sleep 13	
+ct 2 0 3	
+tstop 1	true
+sleep 2	
+ticker 2 3	
+krecv 2	none
+trecv 2	none
+kreset 1 3	
+sleep 2	
+kreset 2 1	
+cd 8 2 3098	
+snb 1 73	sent
+show 8	err=deadline cause=deadline done=1 dl=3095
+show 0	err=nil cause=nil done=0 dl=-1
+cdc 11 0 3121 11	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+sleep 2	
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+ct 10 0 19	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+timer 4 25	
+ct 5 0 14	
+ticker 1 25	
+sleep 17	
+sleep 3000	
+sleep 25	
+tstop 4	true
+sleep 13	
+show 10	err=deadline cause=deadline done=1 dl=3025
+show 5	err=deadline cause=deadline done=1 dl=3022
+trecv 4	none
+kreset 1 1	
+sleep 22	
+sleep 28	
+mk 0 0	
+sleep 20	
+sleep 18	
+ticker 3 3	
+sleep 17	
+---
+timer 0 1	
+timer 1 5	
+cdc 7 0 33 10	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+sleep 29	
+ccc 2 7	
+cd 5 2 170	
+sleep 2	
+ticker 1 1	
+show 5	err=deadline cause=e10 done=1 dl=33
+sleep 40	
+tstop 1	true
+show 7	err=deadline cause=e10 done=1 dl=33
+timer 0 10	
+tstop 0	true
+sleep 10	
+cancel 2	
+sleep 10	
+sleep 2	
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+kstop 1	
+sleep 17	
+sleep 40	
+---
+ccc 3 0	
+mk 1 0	
+cancelcause 3 10	
+sleep 40	
+cwc 2 0	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 0 0	
+close 1	ok
+len 1	0/0
+sleep 28	
+sleep 12	
+mk 2 1	
+sleep 100	
+ct 6 0 49	
+cwc 9 2	
+cd 9 0 207	
+ct 4 6 50	
+sleep 16	
+cc 1 9	
+sleep 17	
+sleep 26	
+timer 2 100	
+cwc 6 1	
+show 6	err=nil cause=nil done=0 dl=-1
+show 4	err=deadline cause=deadline done=1 dl=229
+---
+sleep 10	
+cd 7 0 8	
+mk 0 0	
+sleep 15	
+timer 3 10	
+val 0 2	nil
+tstop 3	true
+sleep 0	
+sleep 3000	
+cc 11 0	
+sleep 5	
+sleep 4	
+sleep 10	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+snb 0 16	full
+sleep 1	
+timer 5 100	
+ticker 0 25	
+timer 4 0	
+timer 5 5	
+show 7	err=deadline cause=deadline done=1 dl=8
+close 0	ok
+len 0	0/0
+krecv 0	none
+cv 7 7 0 14	
+show 11	err=nil cause=nil done=0 dl=-1
+timer 5 0	
+sleep 17	
+sleep 11	
+tstop 3	false
+sleep 1	
+---
+mk 4 2	
+sleep 17	
+ccc 7 0	
+snb 4 30	sent
+sleep 10	
+ct 11 0 46	
+ticker 0 3	
+krecv 0	none
+sleep 1	
+timer 4 10	
+cv 10 11 1 27	
+cwc 6 7	
+mk 1 3	
+sleep 3000	
+sleep 0	
+ticker 0 3	
+sleep 17	
+ct 9 11 13	
+val 11 2	nil
+sleep 0	
+show 9	err=deadline cause=deadline done=1 dl=73
+timer 3 10	
+kreset 0 10	
+trecv 3	none
+cc 4 11	
+---
+sleep 1	
+sleep 5	
+timer 2 1	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 2 10	
+sleep 16	
+ticker 1 10	
+sleep 5	
+timer 3 10	
+timer 3 0	
+sleep 19	
+timer 1 1	
+ticker 0 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+cc 5 0	
+treset 3 5	true
+ticker 2 3	
+kreset 0 25	
+sleep 10	
+sleep 17	
+sleep 10	
+ticker 3 3	
+cdc 5 5 135 14	
+---
+cc 10 0	
+sleep 2	
+timer 5 1	
+sleep 1	
+sleep 100	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+ticker 0 25	
+mk 2 3	
+sleep 3000	
+sleep 5	
+ticker 1 10	
+mk 2 0	
+ticker 1 10	
+sleep 100	
+krecv 1	val@3128
+kreset 0 1	
+sleep 40	
+sleep 40	
+sleep 100	
+sleep 10	
+timer 2 25	
+close 2	ok
+len 2	0/0
+sleep 15	
+sleep 2	
+timer 0 100	
+ticker 1 25	
+mk 0 3	
+mk 3 0	
+sleep 10	
+sleep 13	
+timer 1 5	
+mk 0 0	
+cancel 10	
+treset 5 25	true
+sleep 5	
+krecv 1	val@3450
+---
+sleep 10	
+sleep 17	
+sleep 1	
+mk 1 3	
+sleep 100	
+ct 1 0 -1	
+cv 7 0 2 99	
+sleep 5	
+rnb 1	empty
+sleep 0	
+sleep 1	
+snb 1 27	sent
+show 1	err=deadline cause=deadline done=1 dl=127
+ticker 1 25	
+cancelcause 1 10	
+rnb 1	v27
+sleep 7	
+sleep 5	
+cd 3 0 178	
+cancelcause 1 14	
+ccc 4 1	
+timer 3 100	
+---
+sleep 40	
+sleep 0	
+sleep 5	
+ticker 3 1	
+sleep 5	
+sleep 17	
+cc 11 0	
+cwc 10 11	
+sleep 1	
+show 10	err=nil cause=nil done=0 dl=-1
+cc 7 0	
+krecv 3	val@46
+sleep 40	
+sleep 25	
+sleep 10	
+mk 0 0	
+timer 4 1	
+treset 4 1	true
+ticker 1 3	
+show 7	err=nil cause=nil done=0 dl=-1
+ccc 10 10	
+sleep 1	
+kstop 3	
+ct 11 10 49	
+snb 0 91	full
+---
+mk 2 0	
+mk 2 0	
+sleep 22	
+sleep 28	
+mk 3 1	
+sleep 19	
+mk 1 0	
+ticker 2 3	
+sleep 8	
+mk 2 2	
+mk 2 3	
+cv 8 0 1 31	
+rnb 2	empty
+cv 4 0 1 65	
+close 3	ok
+len 3	0/1
+cc 3 8	
+cwc 8 8	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 4 0	
+ticker 1 3	
+sleep 1	
+krecv 1	none
+snb 1 81	full
+sleep 3000	
+timer 3 5	
+sleep 17	
+sleep 17	
+sleep 28	
+sleep 12	
+snb 3 30	closed
+sleep 15	
+sleep 10	
+snb 4 88	full
+ticker 0 1	
+---
+ccc 10 0	
+show 0	err=nil cause=nil done=0 dl=-1
+show 10	err=nil cause=nil done=0 dl=-1
+sleep 2	
+cd 2 0 65	
+ticker 3 3	
+sleep 2	
+show 0	err=nil cause=nil done=0 dl=-1
+val 10 1	nil
+ticker 0 3	
+krecv 3	none
+ticker 1 3	
+ticker 1 10	
+krecv 3	none
+mk 1 0	
+ticker 1 3	
+kstop 1	
+sleep 5	
+sleep 2	
+sleep 23	
+cdc 11 2 45 10	
+ct 6 11 35	
+krecv 3	val@5
+sleep 6	
+sleep 0	
+sleep 19	
+sleep 3000	
+kstop 0	
+cd 8 6 3113	
+cc 2 10	
+sleep 1	
+---
+timer 3 1	
+cd 7 0 55	
+sleep 40	
+sleep 0	
+cwc 3 0	
+sleep 1	
+sleep 2	
+sleep 40	
+cv 6 3 0 9	
+cc 7 6	
+cc 10 6	
+mk 4 0	
+sleep 5	
+mk 3 0	
+tstop 3	true
+cancel 7	
+sleep 5	
+ticker 1 1	
+trecv 3	none
+sleep 17	
+val 0 0	nil
+timer 4 10	
+show 6	err=nil cause=nil done=0 dl=-1
+ct 8 3 -2	
+show 3	err=nil cause=nil done=0 dl=-1
+rnb 3	empty
+sleep 2	
+snb 4 66	full
+sleep 5	
+cancelcause 8 13	
+---
+cd 6 0 12	
+sleep 0	
+cc 2 6	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 1 10	
+sleep 0	
+ct 2 2 26	
+show 0	err=nil cause=nil done=0 dl=-1
+cancel 2	
+sleep 26	
+mk 2 3	
+close 2	ok
+len 2	0/3
+mk 2 3	
+cdc 3 0 42 11	
+show 0	err=nil cause=nil done=0 dl=-1
+show 3	err=nil cause=nil done=0 dl=42
+sleep 13	
+krecv 1	val@10
+sleep 40	
+timer 1 0	
+ticker 1 1	
+trecv 1	val@79
+val 6 2	nil
+show 2	err=canceled cause=canceled done=1 dl=12
+---
+sleep 29	
+sleep 3000	
+sleep 10	
+ccc 3 0	
+timer 2 1	
+sleep 28	
+sleep 40	
+sleep 40	
+trecv 2	val@3040
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+cd 11 0 3205	
+ticker 3 1	
+sleep 100	
+cd 3 0 3275	
+show 3	err=nil cause=nil done=0 dl=3275
+sleep 100	
+sleep 6	
+sleep 3000	
+sleep 18	
+sleep 100	
+treset 2 1	false
+trecv 2	none
+trecv 2	none
+mk 3 3	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+sleep 3000	
+sleep 18	
+sleep 10	
+sleep 17	
+sleep 28	
+mk 2 2	
+mk 3 3	
+sleep 1	
+sleep 100	
+mk 4 1	
+sleep 17	
+sleep 1	
+mk 2 0	
+ticker 3 1	
+ticker 2 25	
+kreset 3 1	
+ticker 3 3	
+sleep 1	
+sleep 2	
+cdc 11 0 3219 13	
+sleep 10	
+snb 2 22	full
+snb 4 82	sent
+sleep 10	
+sleep 40	
+mk 3 2	
+close 3	ok
+len 3	0/2
+close 2	ok
+len 2	0/0
+cd 10 0 3295	
+ct 4 10 3	
+---
+cdc 5 0 11 10	
+sleep 100	
+sleep 2	
+sleep 0	
+sleep 21	
+sleep 18	
+sleep 10	
+timer 2 0	
+timer 4 25	
+tstop 2	true
+timer 2 25	
+show 5	err=deadline cause=e10 done=1 dl=11
+mk 4 3	
+trecv 4	none
+timer 2 100	
+ticker 2 10	
+sleep 3	
+kreset 2 25	
+sleep 17	
+timer 2 1	
+timer 5 1	
+ccc 4 0	
+sleep 1	
+---
+cwc 1 0	
+mk 1 0	
+sleep 29	
+timer 0 100	
+sleep 1	
+mk 4 2	
+cdc 5 1 33 12	
+cd 8 1 60	
+snb 4 22	sent
+trecv 0	none
+sleep 10	
+timer 4 25	
+sleep 10	
+cancelcause 5 14	
+mk 3 1	
+sleep 2	
+sleep 17	
+sleep 5	
+sleep 3000	
+sleep 100	
+mk 0 0	
+sleep 1	
+val 0 0	nil
+show 1	err=nil cause=nil done=0 dl=-1
+ct 1 5 -2	
+sleep 1	
+sleep 0	
+cdc 7 0 3219 14	
+trecv 4	val@65
+sleep 3000	
+---
+cc 5 0	
+sleep 28	
+sleep 100	
+show 5	err=nil cause=nil done=0 dl=-1
+sleep 100	
+val 5 2	nil
+ct 4 0 44	
+sleep 5	
+sleep 40	
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+cc 5 5	
+sleep 40	
+sleep 3	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+ticker 0 1	
+krecv 0	none
+mk 2 2	
+sleep 28	
+ticker 0 25	
+mk 3 0	
+ticker 1 1	
+sleep 3000	
+---
+sleep 2	
+sleep 2	
+sleep 0	
+sleep 3	
+mk 1 1	
+snb 1 50	sent
+cd 11 0 60	
+val 0 2	nil
+sleep 10	
+cv 10 11 2 91	
+sleep 5	
+sleep 17	
+rnb 1	v50
+show 10	err=nil cause=nil done=0 dl=60
+sleep 17	
+sleep 7	
+ccc 8 10	
+sleep 1	
+sleep 3000	
+show 10	err=deadline cause=deadline done=1 dl=60
+---
+ct 2 0 34	
+cdc 8 2 24 13	
+ticker 0 1	
+sleep 2	
+timer 5 100	
+timer 4 10	
+sleep 100	
+sleep 40	
+cwc 6 2	
+krecv 0	val@1
+cwc 11 0	
+mk 3 2	
+timer 3 5	
+show 0	err=nil cause=nil done=0 dl=-1
+treset 3 25	true
+cv 1 0 0 31	
+cdc 10 11 138 12	
+sleep 5	
+sleep 10	
+sleep 6	
+mk 4 2	
+trecv 5	val@102
+close 3	ok
+len 3	0/2
+rnb 4	empty
+cv 1 11 2 92	
+sleep 8	
+kstop 0	
+sleep 1	
+sleep 25	
+sleep 8	
+---
+mk 1 2	
+cd 7 0 41	
+timer 5 25	
+ct 2 7 13	
+sleep 2	
+mk 0 3	
+mk 0 0	
+cd 11 0 16	
+mk 4 1	
+sleep 40	
+sleep 10	
+trecv 5	val@25
+sleep 100	
+close 4	ok
+len 4	0/1
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 9 0	
+mk 1 3	
+timer 1 0	
+timer 4 100	
+show 7	err=deadline cause=deadline done=1 dl=41
+sleep 3000	
+cancel 2	
+val 7 0	nil
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 2	
+mk 2 0	
+trecv 5	none
+sleep 17	
+mk 1 0	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 100	
+close 4	panic
+len 4	0/1
+rnb 2	empty
+tstop 5	false
+---
+sleep 2	
+sleep 2	
+sleep 17	
+ticker 2 25	
+sleep 0	
+mk 1 0	
+krecv 2	none
+mk 2 0	
+ct 4 0 36	
+snb 2 26	full
+ticker 2 3	
+snb 2 69	full
+sleep 29	
+mk 1 1	
+cancelcause 4 11	
+sleep 2	
+sleep 17	
+cdc 6 4 125 12	
+sleep 1	
+mk 3 3	
+sleep 1	
+sleep 20	
+timer 5 5	
+close 1	ok
+len 1	0/1
+mk 2 1	
+treset 5 25	true
+cd 1 6 131	
+cv 3 0 1 90	
+sleep 10	
+ticker 1 25	
+show 6	err=canceled cause=canceled done=1 dl=57
+mk 2 0	
+---
+sleep 26	
+sleep 10	
+sleep 40	
+sleep 0	
+sleep 40	
+timer 3 1	
+sleep 1	
+ticker 1 1	
+sleep 10	
+ticker 2 1	
+sleep 17	
+kstop 2	
+sleep 1	
+kstop 1	
+timer 4 1	
+cdc 7 0 182 11	
+ct 11 0 -3	
+sleep 100	
+sleep 18	
+sleep 8	
+kreset 1 10	
+ct 4 7 7	
+cd 3 11 274	
+sleep 23	
+trecv 4	val@146
+krecv 2	none
+sleep 1	
+---
+timer 2 100	
+timer 2 5	
+sleep 6	
+mk 3 2	
+mk 2 0	
+ticker 1 1	
+cwc 8 0	
+sleep 40	
+sleep 12	
+timer 5 100	
+cdc 6 8 99 13	
+sleep 40	
+trecv 5	none
+ticker 0 1	
+sleep 5	
+show 6	err=deadline cause=e13 done=1 dl=99
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 9	
+sleep 10	
+sleep 0	
+show 6	err=deadline cause=e13 done=1 dl=99
+sleep 1	
+snb 3 27	sent
+mk 4 0	
+sleep 40	
+show 8	err=nil cause=nil done=0 dl=-1
+sleep 100	
+tstop 5	true
+sleep 5	
+kreset 1 10	
+ct 7 0 29	
+ticker 3 10	
+sleep 4	
+cancel 6	
+show 7	err=nil cause=nil done=0 dl=397
+---
+ccc 3 0	
+sleep 0	
+ct 3 0 52	
+sleep 3000	
+sleep 29	
+sleep 3	
+sleep 1	
+sleep 17	
+sleep 3000	
+sleep 17	
+show 3	err=deadline cause=deadline done=1 dl=52
+mk 1 0	
+sleep 100	
+cc 6 0	
+mk 4 2	
+mk 2 1	
+sleep 10	
+sleep 11	
+ticker 1 10	
+close 1	ok
+len 1	0/0
+cancelcause 3 10	
+sleep 0	
+---
+mk 4 1	
+sleep 100	
+sleep 12	
+sleep 25	
+ticker 2 10	
+sleep 18	
+timer 1 25	
+sleep 40	
+mk 4 3	
+sleep 3000	
+cd 2 0 3226	
+sleep 100	
+timer 1 25	
+cv 1 2 0 97	
+sleep 1	
+sleep 1	
+kreset 2 1	
+tstop 1	true
+krecv 2	none
+cc 11 1	
+sleep 17	
+show 1	err=deadline cause=deadline done=1 dl=3226
+cd 2 0 3325	
+mk 2 3	
+---
+cv 1 0 2 90	
+sleep 5	
+sleep 11	
+cdc 7 0 47 13	
+sleep 5	
+show 7	err=nil cause=nil done=0 dl=47
+timer 4 5	
+timer 4 5	
+ticker 3 3	
+ticker 2 1	
+sleep 10	
+timer 4 1	
+kreset 3 3	
+ticker 0 25	
+ticker 1 10	
+sleep 0	
+sleep 17	
+sleep 25	
+sleep 10	
+ccc 1 0	
+sleep 5	
+ccc 3 1	
+timer 4 10	
+cdc 1 7 141 11	
+kreset 0 3	
+timer 3 10	
+ticker 2 25	
+ticker 1 3	
+---
+sleep 5	
+ccc 11 0	
+sleep 11	
+mk 3 2	
+sleep 0	
+cdc 9 0 71 13	
+cd 8 0 28	
+snb 3 87	sent
+sleep 10	
+val 8 2	nil
+sleep 14	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 6	
+sleep 1	
+ct 9 9 40	
+sleep 0	
+sleep 7	
+timer 3 25	
+cc 1 11	
+sleep 10	
+cdc 2 9 91 14	
+mk 2 3	
+sleep 5	
+---
+mk 0 2	
+rnb 0	empty
+mk 0 2	
+cc 4 0	
+sleep 17	
+sleep 1	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 5	
+sleep 100	
+sleep 5	
+ticker 2 10	
+timer 4 1	
+mk 1 3	
+trecv 4	none
+sleep 7	
+sleep 3000	
+sleep 2	
+cv 1 4 2 44	
+timer 4 5	
+sleep 1	
+timer 3 100	
+sleep 2	
+rnb 1	empty
+krecv 2	val@138
+cwc 11 0	
+tstop 3	true
+timer 0 0	
+timer 2 5	
+trecv 0	val@3140
+cdc 3 11 3153 14	
+sleep 22	
+ticker 3 3	
+---
+sleep 17	
+mk 2 0	
+sleep 5	
+ticker 0 25	
+cv 11 0 0 99	
+kreset 0 3	
+sleep 16	
+mk 1 1	
+sleep 26	
+val 0 2	nil
+sleep 14	
+mk 3 3	
+snb 3 49	sent
+close 2	ok
+len 2	0/0
+krecv 0	val@25
+timer 5 0	
+sleep 16	
+ticker 2 10	
+timer 1 100	
+krecv 0	val@79
+trecv 1	none
+sleep 40	
+sleep 0	
+sleep 0	
+snb 3 3	sent
+sleep 3000	
+sleep 3000	
+sleep 100	
+krecv 0	val@97
+timer 1 1	
+mk 2 0	
+snb 3 59	sent
+mk 0 2	
+ticker 1 25	
+---
+mk 2 2	
+timer 2 0	
+cdc 4 0 10 12	
+sleep 23	
+sleep 17	
+sleep 5	
+tstop 2	true
+sleep 3000	
+snb 2 71	sent
+sleep 1	
+treset 2 1	false
+sleep 2	
+cancelcause 4 11	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 10	
+timer 1 1	
+ct 4 4 19	
+treset 2 100	true
+cwc 2 0	
+ct 8 0 48	
+timer 0 25	
+val 0 2	nil
+sleep 0	
+sleep 0	
+mk 4 0	
+sleep 11	
+cd 5 8 3097	
+snb 2 57	sent
+show 5	err=nil cause=nil done=0 dl=3097
+close 4	ok
+len 4	0/0
+tstop 1	true
+---
+cwc 8 0	
+sleep 40	
+cv 4 0 0 99	
+timer 0 1	
+trecv 0	none
+sleep 17	
+ccc 6 0	
+sleep 12	
+mk 3 1	
+sleep 40	
+trecv 0	val@41
+treset 0 100	false
+sleep 0	
+sleep 2	
+tstop 0	true
+treset 0 100	false
+cdc 1 4 112 14	
+sleep 5	
+sleep 8	
+treset 0 25	true
+sleep 2	
+sleep 20	
+sleep 100	
+cwc 8 0	
+rnb 3	empty
+sleep 0	
+ct 6 6 29	
+mk 3 2	
+---
+cv 10 0 0 53	
+sleep 5	
+sleep 3000	
+mk 4 0	
+cv 4 10 2 50	
+timer 1 1	
+mk 4 3	
+timer 5 5	
+show 10	err=nil cause=nil done=0 dl=-1
+val 0 0	nil
+sleep 10	
+sleep 2	
+sleep 3000	
+sleep 10	
+sleep 17	
+snb 4 70	sent
+sleep 6	
+mk 2 2	
+cv 7 0 1 96	
+sleep 0	
+sleep 20	
+ccc 6 7	
+show 10	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+sleep 21	
+sleep 3000	
+ccc 2 0	
+timer 5 100	
+snb 2 99	sent
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 16	
+cv 10 0 1 44	
+cv 4 0 1 23	
+show 10	err=nil cause=nil done=0 dl=-1
+sleep 28	
+cd 6 10 86	
+ticker 3 3	
+ct 2 0 -4	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+mk 3 1	
+sleep 15	
+mk 4 0	
+timer 1 10	
+show 4	err=nil cause=nil done=0 dl=-1
+cancel 6	
+krecv 3	val@47
+close 3	ok
+len 3	0/1
+timer 1 100	
+mk 2 1	
+val 4 0	nil
+show 4	err=nil cause=nil done=0 dl=-1
+cwc 5 10	
+ticker 2 25	
+cwc 8 6	
+rnb 4	empty
+sleep 8	
+snb 3 48	closed
+ticker 3 25	
+ct 2 6 43	
+rnb 4	empty
+ct 7 2 29	
+ccc 5 10	
+sleep 17	
+cd 10 2 3080	
+---
+sleep 2	
+cc 3 0	
+timer 5 25	
+sleep 17	
+mk 3 0	
+mk 4 2	
+sleep 9	
+tstop 5	true
+ticker 0 10	
+treset 5 100	false
+ticker 1 3	
+ticker 1 25	
+ticker 2 3	
+rnb 4	empty
+krecv 1	none
+snb 3 7	full
+sleep 3000	
+close 3	ok
+len 3	0/0
+sleep 0	
+val 0 0	nil
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+snb 4 96	sent
+sleep 7	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+sleep 100	
+snb 4 38	sent
+close 3	panic
+len 3	0/0
+sleep 2	
+sleep 1	
+kstop 0	
+rnb 4	v96
+snb 4 55	sent
+sleep 3	
+---
+sleep 17	
+sleep 10	
+mk 2 2	
+ticker 2 3	
+mk 1 1	
+sleep 12	
+rnb 2	empty
+ct 8 0 33	
+sleep 10	
+ticker 3 3	
+sleep 17	
+cd 2 8 89	
+rnb 1	empty
+krecv 2	val@30
+ticker 3 1	
+timer 1 0	
+sleep 0	
+treset 1 10	true
+mk 2 1	
+sleep 28	
+timer 4 5	
+sleep 3000	
+timer 0 1	
+krecv 3	val@67
+timer 4 25	
+timer 1 5	
+krecv 3	none
+krecv 2	val@69
+timer 5 100	
+---
+sleep 5	
+cdc 11 0 11 10	
+cwc 9 0	
+show 0	err=nil cause=nil done=0 dl=-1
+show 11	err=nil cause=nil done=0 dl=11
+timer 0 5	
+ticker 0 25	
+mk 0 1	
+sleep 17	
+kreset 0 3	
+ticker 1 25	
+krecv 1	none
+cv 4 9 0 68	
+ticker 3 3	
+kreset 0 3	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 3	none
+tstop 0	true
+kstop 0	
+ct 5 4 39	
+treset 0 5	false
+mk 4 2	
+sleep 3000	
+cancel 5	
+sleep 2	
+close 4	ok
+len 4	0/2
+sleep 40	
+sleep 16	
+sleep 12	
+sleep 21	
+cv 1 11 2 43	
+timer 3 10	
+krecv 1	val@47
+---
+mk 0 2	
+sleep 5	
+ticker 0 1	
+sleep 13	
+ticker 0 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 5	
+timer 5 10	
+close 0	ok
+len 0	0/2
+mk 3 0	
+sleep 100	
+sleep 9	
+mk 2 3	
+close 3	ok
+len 3	0/0
+sleep 3	
+trecv 5	val@33
+sleep 1	
+mk 0 1	
+sleep 20	
+sleep 0	
+sleep 1	
+ticker 3 25	
+timer 3 10	
+sleep 40	
+tstop 5	false
+ticker 3 25	
+sleep 100	
+cd 11 0 316	
+cwc 4 0	
+sleep 10	
+krecv 3	val@222
+show 11	err=nil cause=nil done=0 dl=316
+---
+sleep 3000	
+cv 10 0 1 73	
+cc 7 10	
+sleep 1	
+timer 5 10	
+cdc 2 7 3062 13	
+sleep 3	
+sleep 1	
+mk 3 0	
+sleep 20	
+sleep 10	
+ticker 3 10	
+cwc 2 2	
+kstop 3	
+sleep 13	
+sleep 17	
+ccc 3 10	
+cancelcause 7 14	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+kstop 3	
+mk 4 1	
+cancelcause 3 13	
+sleep 1	
+timer 2 5	
+sleep 12	
+tstop 5	true
+timer 5 1	
+trecv 5	none
+timer 2 100	
+show 7	err=canceled cause=canceled done=1 dl=-1
+sleep 40	
+val 3 1	73
+mk 0 2	
+---
+sleep 10	
+ct 11 0 16	
+sleep 16	
+sleep 2	
+timer 0 1	
+cdc 7 11 88 10	
+val 7 1	nil
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3	
+sleep 17	
+treset 0 1	true
+sleep 27	
+sleep 21	
+cdc 4 0 129 12	
+sleep 2	
+cd 10 7 99	
+sleep 10	
+sleep 25	
+cancel 7	
+ticker 0 10	
+sleep 100	
+cd 11 7 283	
+sleep 40	
+sleep 7	
+krecv 0	val@143
+---
+ct 6 0 41	
+sleep 1	
+mk 1 3	
+cwc 11 0	
+sleep 9	
+ccc 2 6	
+sleep 40	
+show 2	err=deadline cause=deadline done=1 dl=41
+sleep 6	
+cd 7 6 72	
+show 2	err=deadline cause=deadline done=1 dl=41
+show 7	err=deadline cause=deadline done=1 dl=41
+show 11	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 0	
+sleep 40	
+ticker 2 3	
+sleep 7	
+rnb 1	empty
+val 7 2	nil
+ticker 3 1	
+ccc 4 0	
+cdc 6 6 107 10	
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 27	
+---
+cwc 4 0	
+ccc 1 4	
+val 1 2	nil
+sleep 24	
+sleep 40	
+sleep 17	
+timer 4 5	
+sleep 100	
+timer 4 100	
+cwc 6 4	
+show 1	err=nil cause=nil done=0 dl=-1
+ticker 3 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 16	
+tstop 4	true
+ticker 0 1	
+krecv 0	none
+cd 10 1 215	
+kstop 3	
+ticker 2 3	
+val 4 0	nil
+kreset 2 10	
+sleep 5	
+ticker 0 10	
+sleep 10	
+show 4	err=nil cause=nil done=0 dl=-1
+timer 2 100	
+tstop 2	true
+cd 10 10 235	
+tstop 2	false
+ccc 8 0	
+---
+sleep 27	
+mk 0 0	
+sleep 3000	
+sleep 3000	
+ticker 3 3	
+sleep 22	
+sleep 0	
+close 0	ok
+len 0	0/0
+cd 10 0 6050	
+ticker 0 10	
+kstop 3	
+timer 5 100	
+sleep 10	
+sleep 0	
+show 10	err=deadline cause=deadline done=1 dl=6050
+snb 0 79	closed
+trecv 5	none
+sleep 5	
+ticker 0 10	
+rnb 0	closed
+mk 2 3	
+cc 7 10	
+cdc 2 7 6097 12	
+mk 2 0	
+cd 3 2 6104	
+---
+sleep 17	
+ticker 2 1	
+ticker 3 1	
+cd 6 0 20	
+cdc 10 6 34 12	
+mk 3 0	
+sleep 5	
+sleep 10	
+ticker 2 10	
+sleep 3000	
+close 3	ok
+len 3	0/0
+ticker 3 3	
+ticker 1 3	
+cv 2 0 2 21	
+cwc 11 10	
+sleep 40	
+ticker 3 3	
+sleep 18	
+val 2 2	21
+krecv 3	val@3075
+kstop 3	
+ticker 0 1	
+cc 1 6	
+sleep 26	
+sleep 19	
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 2	val@42
+rnb 3	closed
+kstop 2	
+krecv 2	none
+---
+sleep 0	
+sleep 100	
+mk 1 0	
+sleep 3000	
+snb 1 73	full
+sleep 100	
+sleep 19	
+sleep 1	
+timer 0 100	
+sleep 2	
+sleep 100	
+sleep 0	
+ct 6 0 6	
+sleep 5	
+val 6 1	nil
+sleep 100	
+timer 4 10	
+sleep 1	
+cancelcause 6 13	
+sleep 2	
+cdc 5 6 3482 12	
+snb 1 4	full
+trecv 4	none
+sleep 17	
+cancelcause 6 10	
+show 0	err=nil cause=nil done=0 dl=-1
+show 5	err=deadline cause=deadline done=1 dl=3328
+cancel 5	
+sleep 6	
+tstop 4	true
+sleep 15	
+sleep 0	
+sleep 2	
+cd 1 6 3469	
+---
+ticker 1 3	
+sleep 10	
+cd 7 0 22	
+sleep 16	
+sleep 0	
+sleep 22	
+timer 5 5	
+timer 1 5	
+timer 3 25	
+timer 3 25	
+mk 3 1	
+treset 5 0	true
+snb 3 37	sent
+show 7	err=deadline cause=deadline done=1 dl=22
+ticker 3 1	
+krecv 3	none
+sleep 5	
+tstop 3	true
+ticker 2 25	
+sleep 100	
+krecv 1	val@3
+ticker 2 1	
+krecv 1	none
+sleep 18	
+ct 9 7 35	
+timer 1 100	
+kstop 2	
+sleep 17	
+kreset 2 10	
+cv 8 9 1 33	
+cdc 8 9 187 13	
+sleep 100	
+kreset 3 25	
+krecv 3	none
+timer 3 1	
+krecv 3	none
+sleep 0	
+show 7	err=deadline cause=deadline done=1 dl=22
+kstop 1	
+---
+sleep 1	
+sleep 40	
+cdc 8 0 41 13	
+mk 0 1	
+timer 3 100	
+ticker 3 3	
+sleep 22	
+val 0 0	nil
+val 8 0	nil
+rnb 0	empty
+cwc 11 0	
+sleep 10	
+tstop 3	true
+cancelcause 8 14	
+sleep 17	
+krecv 3	val@44
+show 8	err=deadline cause=e13 done=1 dl=41
+sleep 5	
+sleep 18	
+sleep 3	
+sleep 17	
+krecv 3	val@92
+---
+sleep 7	
+sleep 6	
+sleep 40	
+sleep 17	
+cv 1 0 1 66	
+timer 1 10	
+sleep 11	
+sleep 12	
+trecv 1	val@80
+sleep 17	
+cwc 11 1	
+sleep 40	
+cwc 2 0	
+mk 1 2	
+sleep 3000	
+close 1	ok
+len 1	0/2
+sleep 5	
+rnb 1	closed
+val 0 0	nil
+cv 9 0 1 76	
+sleep 10	
+val 11 0	nil
+show 2	err=nil cause=nil done=0 dl=-1
+cc 10 1	
+---
+timer 2 0	
+sleep 6	
+trecv 2	val@0
+sleep 17	
+cc 6 0	
+ct 6 0 31	
+ct 8 6 17	
+sleep 4	
+sleep 5	
+sleep 10	
+sleep 3000	
+sleep 17	
+cancel 8	
+sleep 100	
+sleep 2	
+---
+sleep 10	
+cv 7 0 2 11	
+sleep 10	
+sleep 1	
+sleep 2	
+sleep 1	
+sleep 5	
+ticker 2 1	
+sleep 0	
+krecv 2	none
+timer 3 0	
+sleep 0	
+ticker 3 25	
+timer 2 0	
+ct 5 0 45	
+sleep 1	
+timer 3 0	
+show 7	err=nil cause=nil done=0 dl=-1
+mk 1 0	
+trecv 2	val@29
+kreset 3 1	
+cwc 4 5	
+sleep 100	
+krecv 2	val@30
+sleep 2	
+cdc 4 4 180 10	
+sleep 23	
+cd 7 5 210	
+timer 1 25	
+sleep 10	
+sleep 10	
+timer 1 25	
+---
+timer 3 1	
+timer 5 100	
+timer 1 1	
+ticker 3 10	
+kstop 3	
+treset 1 10	true
+ccc 3 0	
+sleep 5	
+sleep 27	
+trecv 1	val@10
+sleep 40	
+treset 5 10	true
+sleep 5	
+sleep 0	
+timer 4 10	
+treset 4 1	true
+kreset 3 10	
+tstop 3	true
+krecv 3	none
+sleep 27	
+show 3	err=nil cause=nil done=0 dl=-1
+timer 3 1	
+kstop 3	
+sleep 1	
+trecv 4	val@78
+tstop 5	true
+sleep 17	
+sleep 5	
+sleep 16	
+cd 3 0 188	
+sleep 10	
+sleep 100	
+mk 1 3	
+cv 5 0 0 45	
+close 1	ok
+len 1	0/3
+snb 1 83	closed
+cv 1 3 1 21	
+krecv 3	none
+cd 4 0 302	
+sleep 10	
+---
+cv 6 0 1 50	
+cdc 3 0 37 10	
+sleep 25	
+sleep 10	
+sleep 2	
+ct 10 3 13	
+mk 4 2	
+val 6 2	nil
+mk 2 3	
+sleep 21	
+snb 2 20	sent
+show 6	err=nil cause=nil done=0 dl=-1
+val 3 1	nil
+snb 2 3	sent
+sleep 100	
+timer 5 5	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3	
+snb 4 83	sent
+sleep 1	
+ccc 9 3	
+rnb 4	v83
+sleep 19	
+ct 2 0 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+timer 0 1	
+trecv 5	val@163
+sleep 19	
+ticker 3 1	
+cc 8 3	
+---
+sleep 8	
+sleep 19	
+mk 2 1	
+sleep 4	
+mk 3 0	
+sleep 2	
+ticker 3 3	
+sleep 17	
+sleep 1	
+sleep 5	
+sleep 27	
+sleep 16	
+ticker 3 25	
+sleep 100	
+sleep 10	
+timer 5 5	
+ticker 2 1	
+sleep 17	
+sleep 0	
+ticker 1 10	
+kreset 3 1	
+timer 1 100	
+sleep 10	
+mk 1 1	
+ticker 2 1	
+kstop 3	
+kreset 3 25	
+kreset 1 1	
+timer 4 100	
+trecv 4	none
+cd 4 0 248	
+---
+sleep 100	
+sleep 2	
+cwc 5 0	
+sleep 1	
+mk 4 3	
+mk 3 3	
+sleep 17	
+sleep 40	
+mk 3 2	
+mk 3 3	
+rnb 3	empty
+timer 5 10	
+ticker 1 10	
+sleep 3000	
+ccc 1 5	
+krecv 1	val@170
+snb 4 65	sent
+kstop 1	
+sleep 1	
+sleep 17	
+kstop 1	
+sleep 14	
+val 1 0	nil
+show 1	err=nil cause=nil done=0 dl=-1
+sleep 2	
+timer 5 1	
+snb 3 69	sent
+kstop 1	
+ccc 6 1	
+---
+ticker 0 1	
+mk 3 0	
+sleep 5	
+sleep 1	
+ct 5 0 18	
+sleep 5	
+sleep 5	
+krecv 0	val@1
+rnb 3	empty
+sleep 17	
+sleep 8	
+cv 5 0 1 49	
+timer 5 25	
+sleep 22	
+ticker 0 3	
+ticker 2 3	
+cdc 6 5 83 12	
+cd 5 0 64	
+mk 3 0	
+snb 3 65	full
+kreset 0 3	
+cc 4 6	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+sleep 3000	
+ct 6 0 18	
+ticker 2 3	
+sleep 40	
+timer 0 100	
+cdc 5 0 3046 13	
+cc 7 6	
+show 5	err=nil cause=nil done=0 dl=3046
+sleep 1	
+sleep 0	
+mk 0 0	
+cancelcause 7 13	
+kstop 2	
+kreset 2 3	
+mk 2 0	
+kstop 2	
+ct 1 5 12	
+cc 2 5	
+show 1	err=nil cause=nil done=0 dl=3046
+cwc 9 2	
+mk 2 0	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+cancel 6	
+show 6	err=deadline cause=deadline done=1 dl=3018
+sleep 0	
+---
+timer 4 1	
+ticker 2 1	
+sleep 14	
+tstop 4	true
+cv 6 0 0 65	
+sleep 10	
+mk 1 3	
+sleep 5	
+ticker 3 10	
+sleep 10	
+sleep 0	
+sleep 21	
+timer 2 1	
+tstop 4	false
+sleep 0	
+krecv 2	val@1
+krecv 2	none
+tstop 4	false
+sleep 100	
+ccc 11 6	
+krecv 3	val@39
+snb 1 69	sent
+sleep 2	
+krecv 3	none
+sleep 24	
+krecv 2	val@61
+sleep 40	
+ct 5 11 44	
+ct 7 0 37	
+sleep 14	
+ticker 0 25	
+---
+sleep 3000	
+sleep 100	
+sleep 2	
+sleep 2	
+sleep 0	
+sleep 19	
+mk 0 0	
+close 0	ok
+len 0	0/0
+cv 4 0 2 27	
+timer 4 5	
+timer 4 25	
+mk 3 2	
+sleep 2	
+sleep 10	
+sleep 15	
+cwc 3 4	
+mk 4 0	
+close 0	panic
+len 0	0/0
+mk 4 0	
+ticker 0 1	
+sleep 22	
+ticker 0 10	
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 3 0	
+---
+mk 4 3	
+sleep 5	
+sleep 21	
+ticker 0 25	
+timer 1 0	
+treset 1 1	true
+sleep 17	
+krecv 0	none
+sleep 21	
+sleep 5	
+timer 2 0	
+close 4	ok
+len 4	0/3
+sleep 2	
+cdc 7 0 90 10	
+tstop 1	true
+trecv 1	none
+sleep 1	
+sleep 2	
+ticker 3 1	
+ct 2 0 2	
+ticker 0 25	
+sleep 40	
+cwc 4 2	
+kreset 3 3	
+close 4	panic
+len 4	0/3
+sleep 3000	
+snb 4 73	closed
+trecv 1	none
+kreset 0 3	
+---
+cc 9 0	
+sleep 1	
+timer 2 0	
+sleep 1	
+cv 11 9 0 74	
+sleep 17	
+tstop 2	true
+cancelcause 9 13	
+mk 2 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3	
+sleep 10	
+cv 5 0 0 80	
+timer 3 25	
+sleep 15	
+sleep 10	
+cc 5 5	
+sleep 25	
+ccc 7 0	
+show 0	err=nil cause=nil done=0 dl=-1
+trecv 3	val@57
+mk 2 0	
+ccc 8 7	
+sleep 3000	
+sleep 10	
+timer 3 10	
+timer 2 5	
+---
+cd 11 0 59	
+sleep 18	
+sleep 11	
+ticker 0 10	
+ticker 0 10	
+cd 1 11 67	
+timer 2 5	
+tstop 2	true
+sleep 10	
+mk 4 0	
+sleep 1	
+ct 7 1 -3	
+sleep 2	
+cancel 7	
+sleep 5	
+cd 2 11 60	
+cwc 9 0	
+timer 0 100	
+sleep 1	
+trecv 0	none
+tstop 2	false
+tstop 0	true
+show 1	err=nil cause=nil done=0 dl=59
+ticker 3 3	
+krecv 0	val@39
+sleep 6	
+krecv 3	val@51
+ticker 3 10	
+sleep 19	
+tstop 0	false
+---
+ct 3 0 -1	
+mk 0 1	
+mk 1 3	
+mk 4 0	
+snb 1 98	sent
+ticker 1 25	
+sleep 0	
+sleep 0	
+sleep 0	
+cwc 4 3	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+snb 4 56	full
+ticker 1 3	
+sleep 40	
+ticker 2 1	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 6	
+snb 1 98	sent
+cdc 9 0 94 12	
+sleep 1	
+snb 1 55	sent
+sleep 0	
+cwc 2 4	
+mk 2 2	
+timer 1 5	
+mk 0 0	
+ticker 1 25	
+sleep 3	
+ccc 7 3	
+show 2	err=nil cause=nil done=0 dl=-1
+sleep 100	
+sleep 3000	
+ct 2 0 -5	
+---
+mk 2 3	
+ticker 1 3	
+rnb 2	empty
+sleep 26	
+snb 2 16	sent
+sleep 17	
+sleep 10	
+sleep 100	
+rnb 2	v16
+timer 1 10	
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+mk 4 3	
+mk 3 2	
+sleep 1	
+sleep 100	
+kstop 1	
+sleep 17	
+ticker 2 25	
+snb 4 30	sent
+rnb 2	empty
+sleep 28	
+snb 3 85	sent
+sleep 5	
+sleep 10	
+ticker 2 1	
+---
+sleep 2	
+timer 0 1	
+sleep 5	
+cdc 6 0 63 13	
+mk 2 0	
+sleep 0	
+sleep 13	
+mk 0 1	
+trecv 0	val@3
+ticker 0 3	
+sleep 3000	
+cancel 6	
+val 0 1	nil
+trecv 0	none
+sleep 10	
+mk 1 0	
+rnb 0	empty
+sleep 3000	
+timer 2 25	
+ccc 5 6	
+sleep 14	
+rnb 0	empty
+ticker 3 1	
+---
+ticker 2 10	
+cc 11 0	
+mk 4 0	
+sleep 10	
+cd 6 0 46	
+cd 9 6 21	
+sleep 16	
+sleep 40	
+sleep 2	
+ccc 3 6	
+cwc 11 0	
+val 9 2	nil
+timer 0 5	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+tstop 0	true
+show 0	err=nil cause=nil done=0 dl=-1
+cv 2 9 1 1	
+krecv 2	val@10
+sleep 6	
+sleep 3000	
+sleep 5	
+mk 0 1	
+tstop 0	false
+cwc 2 6	
+sleep 3000	
+show 2	err=nil cause=nil done=0 dl=-1
+sleep 18	
+kreset 2 1	
+ct 2 11 15	
+sleep 10	
+sleep 100	
+cd 11 3 6270	
+---
+cdc 11 0 -4 10	
+cv 5 0 2 7	
+sleep 19	
+val 5 0	nil
+show 5	err=nil cause=nil done=0 dl=-1
+show 5	err=nil cause=nil done=0 dl=-1
+show 11	err=deadline cause=e10 done=1 dl=-4
+sleep 40	
+sleep 1	
+sleep 14	
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+ct 1 11 19	
+ct 6 1 54	
+sleep 3	
+ct 6 1 33	
+ticker 3 3	
+sleep 10	
+cancelcause 11 11	
+sleep 17	
+timer 4 100	
+kreset 3 25	
+show 11	err=deadline cause=e10 done=1 dl=-4
+sleep 2	
+---
+sleep 5	
+sleep 3000	
+sleep 2	
+cd 1 0 3037	
+sleep 5	
+sleep 0	
+sleep 13	
+cd 7 0 3071	
+sleep 17	
+sleep 1	
+sleep 9	
+ticker 0 10	
+cwc 7 1	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+show 1	err=deadline cause=deadline done=1 dl=3037
+sleep 14	
+sleep 5	
+sleep 23	
+mk 0 0	
+val 0 1	nil
+timer 2 1	
+sleep 29	
+---
+cv 7 0 1 18	
+sleep 25	
+mk 0 3	
+cd 6 0 32	
+cd 3 0 71	
+sleep 40	
+sleep 100	
+show 6	err=deadline cause=deadline done=1 dl=32
+sleep 13	
+show 6	err=deadline cause=deadline done=1 dl=32
+cancelcause 3 13	
+val 3 0	nil
+cd 8 6 221	
+sleep 10	
+sleep 1	
+cv 4 3 0 56	
+sleep 10	
+sleep 7	
+rnb 0	empty
+snb 0 28	sent
+mk 4 0	
+ticker 0 1	
+mk 1 2	
+sleep 18	
+sleep 17	
+timer 0 5	
+krecv 0	val@207
+snb 0 4	sent
+sleep 17	
+ticker 0 25	
+timer 0 100	
+sleep 1	
+val 0 2	nil
+---
+show 0	err=nil cause=nil done=0 dl=-1
+timer 0 5	
+timer 3 25	
+ticker 3 10	
+cc 7 0	
+trecv 0	none
+ticker 2 25	
+sleep 1	
+sleep 13	
+krecv 2	none
+sleep 40	
+sleep 5	
+timer 4 100	
+timer 0 10	
+treset 0 1	true
+tstop 3	true
+cwc 11 7	
+tstop 3	false
+sleep 1	
+sleep 3000	
+sleep 17	
+mk 4 1	
+sleep 20	
+ticker 3 25	
+show 11	err=nil cause=nil done=0 dl=-1
+---
+cd 2 0 56	
+ticker 0 25	
+sleep 100	
+cd 8 2 137	
+krecv 0	val@25
+kstop 0	
+kreset 0 1	
+mk 0 2	
+cv 7 2 1 40	
+cdc 11 8 95 10	
+cd 9 0 121	
+sleep 2	
+mk 3 1	
+snb 0 3	sent
+cancel 2	
+sleep 100	
+sleep 100	
+snb 0 2	sent
+sleep 5	
+ticker 0 1	
+cc 5 7	
+timer 5 10	
+sleep 2	
+rnb 3	empty
+cc 9 5	
+sleep 1	
+sleep 10	
+cancel 11	
+sleep 4	
+mk 1 3	
+---
+sleep 10	
+sleep 0	
+sleep 16	
+timer 4 100	
+ccc 9 0	
+sleep 1	
+sleep 14	
+cwc 7 9	
+cv 7 9 0 45	
+sleep 13	
+sleep 2	
+tstop 4	true
+sleep 26	
+sleep 17	
+sleep 11	
+mk 1 1	
+timer 5 100	
+snb 1 86	sent
+sleep 4	
+sleep 40	
+sleep 22	
+sleep 100	
+ccc 4 7	
+timer 1 1	
+---
+mk 2 2	
+mk 0 0	
+sleep 5	
+sleep 23	
+ticker 1 3	
+sleep 19	
+ccc 10 0	
+snb 2 33	sent
+ticker 0 1	
+snb 2 49	sent
+cv 5 10 1 55	
+show 10	err=nil cause=nil done=0 dl=-1
+timer 1 5	
+trecv 1	none
+mk 0 0	
+sleep 5	
+show 5	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+sleep 26	
+sleep 3000	
+val 10 0	nil
+sleep 40	
+ccc 11 5	
+timer 3 1	
+---
+sleep 0	
+timer 3 0	
+sleep 5	
+cwc 3 0	
+cv 4 3 0 59	
+ticker 2 3	
+sleep 1	
+sleep 5	
+mk 0 2	
+sleep 5	
+mk 2 1	
+trecv 3	val@0
+krecv 2	val@8
+mk 2 3	
+mk 3 0	
+ccc 1 0	
+timer 3 25	
+sleep 1	
+rnb 2	empty
+tstop 3	true
+ticker 0 1	
+mk 1 2	
+cd 5 1 30	
+timer 4 5	
+snb 2 57	sent
+sleep 17	
+snb 3 40	full
+cdc 10 5 93 11	
+ticker 3 3	
+ticker 3 3	
+---
+sleep 0	
+sleep 40	
+sleep 3000	
+sleep 100	
+timer 4 10	
+sleep 17	
+sleep 3000	
+sleep 17	
+sleep 40	
+sleep 3	
+ticker 3 3	
+cd 5 0 6272	
+ct 11 5 0	
+cdc 9 11 6268 10	
+cd 6 5 6233	
+timer 4 100	
+show 6	err=nil cause=nil done=0 dl=6233
+mk 4 0	
+cwc 8 5	
+sleep 27	
+sleep 5	
+sleep 100	
+sleep 10	
+---
+sleep 26	
+sleep 0	
+sleep 1	
+sleep 0	
+timer 3 5	
+timer 5 5	
+timer 4 5	
+timer 4 0	
+sleep 22	
+sleep 29	
+sleep 17	
+sleep 0	
+cv 3 0 2 26	
+tstop 5	true
+sleep 1	
+cdc 9 3 113 13	
+treset 3 1	true
+tstop 5	false
+ct 8 0 9	
+ticker 0 3	
+timer 1 100	
+tstop 4	true
+sleep 27	
+kreset 0 1	
+ct 6 9 29	
+mk 0 0	
+ccc 6 9	
+mk 1 2	
+treset 3 0	true
+---
+timer 1 25	
+sleep 5	
+sleep 1	
+treset 1 10	true
+cd 2 0 55	
+sleep 1	
+sleep 40	
+mk 2 1	
+sleep 14	
+sleep 2	
+tstop 1	true
+sleep 10	
+sleep 1	
+ticker 1 1	
+sleep 0	
+cc 2 2	
+snb 2 14	sent
+sleep 40	
+sleep 22	
+ticker 2 25	
+mk 0 1	
+krecv 2	none
+mk 4 2	
+sleep 5	
+sleep 100	
+kreset 2 10	
+sleep 17	
+snb 4 78	sent
+mk 3 1	
+---
+sleep 28	
+cc 9 0	
+timer 3 10	
+sleep 5	
+ticker 1 3	
+timer 1 1	
+sleep 1	
+sleep 100	
+val 9 0	nil
+ticker 0 10	
+timer 3 5	
+sleep 10	
+sleep 13	
+treset 3 1	true
+sleep 0	
+krecv 1	val@36
+sleep 26	
+ticker 0 3	
+timer 2 10	
+kstop 1	
+sleep 3000	
+tstop 2	true
+sleep 100	
+show 9	err=nil cause=nil done=0 dl=-1
+krecv 0	val@186
+sleep 2	
+sleep 13	
+sleep 19	
+sleep 10	
+cancelcause 9 12	
+sleep 10	
+tstop 2	false
+ticker 3 25	
+sleep 10	
+mk 3 2	
+cv 3 9 2 3	
+treset 1 25	true
+---
+sleep 2	
+sleep 17	
+sleep 11	
+sleep 1	
+mk 2 1	
+sleep 11	
+ticker 1 1	
+sleep 3000	
+ccc 6 0	
+cv 2 6 0 72	
+cdc 8 2 3041 10	
+cv 3 6 1 97	
+cancelcause 6 14	
+show 6	err=canceled cause=e14 done=1 dl=-1
+sleep 24	
+show 6	err=canceled cause=e14 done=1 dl=-1
+cc 11 2	
+kreset 1 3	
+val 0 2	nil
+timer 3 5	
+sleep 40	
+sleep 40	
+---
+ct 3 0 20	
+cd 11 0 49	
+ticker 0 10	
+cd 2 0 45	
+cv 8 11 1 25	
+timer 4 5	
+sleep 1	
+kreset 0 25	
+sleep 12	
+cv 4 8 2 9	
+sleep 100	
+krecv 0	val@26
+mk 1 0	
+sleep 40	
+cd 1 4 173	
+kstop 0	
+sleep 5	
+show 11	err=deadline cause=deadline done=1 dl=49
+ccc 1 3	
+sleep 100	
+show 8	err=deadline cause=deadline done=1 dl=49
+sleep 27	
+mk 1 2	
+sleep 17	
+show 3	err=deadline cause=deadline done=1 dl=20
+snb 1 49	sent
+krecv 0	none
+show 2	err=deadline cause=deadline done=1 dl=45
+mk 2 1	
+show 8	err=deadline cause=deadline done=1 dl=49
+---
+sleep 10	
+sleep 25	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+sleep 0	
+sleep 100	
+sleep 9	
+timer 1 10	
+sleep 40	
+ct 9 0 28	
+mk 1 1	
+cwc 7 0	
+sleep 23	
+sleep 2	
+sleep 6	
+sleep 40	
+snb 1 39	sent
+sleep 14	
+cwc 4 7	
+show 7	err=nil cause=nil done=0 dl=-1
+ct 2 4 8	
+sleep 5	
+sleep 17	
+sleep 24	
+---
+timer 0 5	
+sleep 40	
+sleep 23	
+cwc 6 0	
+sleep 1	
+sleep 5	
+mk 2 1	
+cwc 8 6	
+sleep 10	
+mk 0 0	
+show 8	err=nil cause=nil done=0 dl=-1
+close 2	ok
+len 2	0/1
+sleep 0	
+ticker 1 3	
+ct 1 0 40	
+sleep 2	
+mk 0 3	
+sleep 17	
+sleep 5	
+rnb 2	closed
+krecv 1	val@82
+sleep 2	
+treset 0 5	true
+sleep 22	
+ticker 0 10	
+timer 2 0	
+---
+timer 5 10	
+sleep 0	
+ct 6 0 39	
+sleep 10	
+sleep 9	
+sleep 29	
+val 0 2	nil
+sleep 2	
+sleep 3000	
+sleep 13	
+sleep 5	
+sleep 100	
+sleep 10	
+cc 8 6	
+ticker 2 25	
+kreset 2 10	
+timer 3 100	
+timer 3 1	
+ticker 1 1	
+krecv 2	none
+cv 1 8 0 69	
+ccc 3 0	
+sleep 3000	
+kstop 2	
+sleep 100	
+show 1	err=deadline cause=deadline done=1 dl=39
+krecv 2	none
+show 6	err=deadline cause=deadline done=1 dl=39
+---
+sleep 9	
+ticker 2 1	
+sleep 25	
+cv 6 0 1 62	
+mk 1 2	
+timer 2 1	
+ct 6 6 29	
+mk 3 2	
+krecv 2	val@10
+sleep 40	
+sleep 5	
+rnb 1	empty
+sleep 100	
+snb 3 83	sent
+mk 2 3	
+sleep 40	
+mk 4 3	
+snb 1 65	sent
+snb 1 26	sent
+cd 2 6 264	
+snb 3 24	sent
+ct 1 6 51	
+krecv 2	val@35
+krecv 2	none
+sleep 2	
+---
+sleep 2	
+sleep 0	
+mk 2 1	
+ticker 2 10	
+cd 3 0 43	
+mk 1 3	
+cv 10 3 2 22	
+sleep 5	
+cwc 10 10	
+cv 7 10 1 12	
+kreset 2 1	
+kreset 2 25	
+cd 5 7 70	
+mk 3 0	
+mk 0 3	
+ticker 1 3	
+sleep 40	
+snb 0 92	sent
+krecv 2	val@32
+show 5	err=nil cause=nil done=0 dl=70
+kstop 1	
+cwc 10 0	
+show 3	err=deadline cause=deadline done=1 dl=43
+sleep 40	
+sleep 5	
+ticker 1 1	
+krecv 1	none
+---
+ticker 1 1	
+cv 10 0 0 3	
+sleep 2	
+timer 5 0	
+mk 4 0	
+val 10 2	nil
+snb 4 71	full
+timer 0 0	
+sleep 27	
+tstop 5	true
+trecv 5	none
+sleep 3000	
+kstop 1	
+sleep 14	
+sleep 25	
+sleep 3000	
+rnb 4	empty
+ticker 3 25	
+snb 4 25	full
+sleep 3000	
+mk 0 1	
+trecv 5	none
+kreset 3 10	
+kreset 1 3	
+timer 1 5	
+timer 0 5	
+kreset 1 1	
+sleep 40	
+mk 4 1	
+krecv 3	val@9078
+---
+sleep 10	
+mk 2 2	
+timer 1 1	
+ct 8 0 14	
+sleep 0	
+sleep 100	
+val 8 1	nil
+sleep 40	
+trecv 1	val@11
+close 2	ok
+len 2	0/2
+mk 4 2	
+sleep 10	
+cd 3 8 215	
+mk 1 1	
+sleep 9	
+show 3	err=deadline cause=deadline done=1 dl=24
+sleep 5	
+val 0 1	nil
+cv 10 0 0 89	
+sleep 2	
+timer 2 25	
+sleep 1	
+sleep 1	
+show 8	err=deadline cause=deadline done=1 dl=24
+cwc 2 0	
+cv 6 3 0 86	
+cdc 11 8 175 11	
+ticker 0 25	
+---
+timer 4 10	
+sleep 10	
+sleep 20	
+cwc 10 0	
+cdc 5 10 41 12	
+trecv 4	val@10
+cv 7 5 0 6	
+mk 4 3	
+show 5	err=nil cause=nil done=0 dl=41
+show 5	err=nil cause=nil done=0 dl=41
+cc 7 0	
+sleep 25	
+cdc 9 5 92 14	
+show 7	err=nil cause=nil done=0 dl=-1
+timer 4 1	
+ticker 1 3	
+cv 7 10 0 69	
+cv 6 7 2 78	
+sleep 1	
+sleep 100	
+show 9	err=deadline cause=e12 done=1 dl=41
+sleep 28	
+cc 1 5	
+close 4	ok
+len 4	0/3
+sleep 5	
+show 9	err=deadline cause=e12 done=1 dl=41
+---
+ccc 11 0	
+sleep 7	
+ccc 9 0	
+timer 1 0	
+sleep 25	
+ticker 2 25	
+sleep 0	
+timer 5 100	
+timer 0 1	
+tstop 0	true
+ccc 1 0	
+sleep 40	
+cv 7 1 2 85	
+sleep 6	
+kreset 2 3	
+sleep 5	
+sleep 10	
+sleep 2	
+mk 1 2	
+kreset 2 25	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 5	
+cancel 9	
+trecv 1	val@7
+sleep 5	
+ccc 3 9	
+mk 2 2	
+timer 4 10	
+trecv 5	none
+---
+ct 8 0 53	
+sleep 0	
+sleep 0	
+sleep 16	
+ticker 2 10	
+sleep 100	
+sleep 5	
+cancel 8	
+sleep 5	
+cancelcause 8 14	
+sleep 2	
+sleep 3000	
+sleep 17	
+ticker 1 25	
+kreset 1 1	
+sleep 9	
+ticker 0 3	
+ccc 2 0	
+mk 4 0	
+sleep 10	
+sleep 0	
+sleep 1	
+ct 9 8 17	
+---
+sleep 1	
+sleep 24	
+sleep 40	
+sleep 5	
+sleep 0	
+ticker 1 25	
+timer 5 100	
+sleep 2	
+trecv 5	none
+trecv 5	none
+ccc 6 0	
+cdc 11 6 122 13	
+tstop 5	true
+mk 1 0	
+timer 5 25	
+sleep 0	
+sleep 100	
+timer 2 1	
+sleep 2	
+sleep 1	
+treset 2 1	true
+sleep 5	
+---
+sleep 3000	
+sleep 3000	
+sleep 17	
+sleep 0	
+sleep 10	
+timer 1 1	
+timer 1 5	
+sleep 40	
+timer 2 1	
+sleep 18	
+sleep 2	
+trecv 1	val@6032
+cdc 2 0 6095 14	
+ccc 8 2	
+treset 1 25	false
+sleep 5	
+sleep 1	
+sleep 0	
+tstop 2	true
+sleep 17	
+cdc 7 8 6110 10	
+ticker 0 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+---
+sleep 28	
+cdc 2 0 53 13	
+mk 0 0	
+sleep 5	
+ticker 0 25	
+sleep 2	
+cd 6 2 87	
+sleep 10	
+sleep 1	
+sleep 3000	
+sleep 19	
+ticker 0 1	
+sleep 5	
+sleep 3000	
+ct 7 0 13	
+sleep 7	
+sleep 20	
+show 6	err=deadline cause=e13 done=1 dl=53
+cancel 6	
+timer 4 1	
+cwc 8 7	
+show 7	err=deadline cause=deadline done=1 dl=6083
+kstop 0	
+sleep 3000	
+ticker 0 1	
+---
+cv 9 0 1 97	
+cc 9 9	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 0	
+ticker 1 25	
+sleep 12	
+timer 2 1	
+mk 2 3	
+sleep 17	
+sleep 7	
+sleep 19	
+sleep 1	
+sleep 3000	
+timer 5 25	
+sleep 17	
+tstop 5	true
+krecv 1	val@25
+krecv 1	none
+kreset 1 25	
+ccc 10 9	
+treset 2 5	true
+ct 8 0 48	
+mk 3 2	
+sleep 17	
+sleep 3	
+ticker 1 1	
+cwc 3 9	
+sleep 5	
+mk 3 0	
+---
+sleep 1	
+sleep 14	
+sleep 16	
+mk 3 3	
+sleep 28	
+close 3	ok
+len 3	0/3
+mk 1 1	
+sleep 2	
+timer 5 1	
+timer 0 100	
+ticker 0 1	
+show 0	err=nil cause=nil done=0 dl=-1
+rnb 3	closed
+sleep 100	
+sleep 29	
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+tstop 5	true
+sleep 10	
+trecv 0	val@161
+sleep 23	
+tstop 5	false
+sleep 11	
+krecv 0	val@62
+timer 4 1	
+sleep 100	
+cc 7 0	
+snb 3 70	closed
+treset 4 10	true
+---
+timer 0 5	
+sleep 21	
+sleep 5	
+sleep 9	
+timer 1 5	
+ticker 3 25	
+krecv 3	none
+kstop 3	
+ticker 0 10	
+cwc 10 0	
+show 10	err=nil cause=nil done=0 dl=-1
+timer 2 25	
+cd 2 0 31	
+trecv 1	none
+sleep 40	
+tstop 0	true
+sleep 5	
+sleep 20	
+show 10	err=nil cause=nil done=0 dl=-1
+show 2	err=deadline cause=deadline done=1 dl=31
+cd 5 0 159	
+sleep 23	
+sleep 40	
+trecv 1	val@40
+sleep 5	
+kreset 0 10	
+krecv 0	none
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 2 0	
+cdc 1 0 181 10	
+ccc 11 1	
+treset 1 5	false
+---
+sleep 17	
+sleep 5	
+sleep 9	
+sleep 6	
+sleep 40	
+mk 3 2	
+cc 11 0	
+timer 4 5	
+trecv 4	none
+close 3	ok
+len 3	0/2
+mk 0 0	
+timer 3 5	
+ticker 3 25	
+close 0	ok
+len 0	0/0
+snb 0 28	closed
+tstop 4	true
+sleep 17	
+show 11	err=nil cause=nil done=0 dl=-1
+show 0	err=nil cause=nil done=0 dl=-1
+mk 4 0	
+mk 4 0	
+cd 5 11 116	
+krecv 3	none
+timer 4 25	
+ticker 3 10	
+---
+cd 4 0 -2	
+cdc 6 0 39 11	
+mk 4 3	
+sleep 5	
+sleep 19	
+sleep 3000	
+ticker 0 1	
+sleep 0	
+val 4 1	nil
+ccc 8 6	
+kstop 0	
+sleep 17	
+cwc 1 0	
+ccc 1 0	
+close 4	ok
+len 4	0/3
+timer 0 10	
+show 1	err=nil cause=nil done=0 dl=-1
+cc 4 6	
+sleep 100	
+sleep 1	
+sleep 10	
+cancelcause 4 14	
+snb 4 74	closed
+timer 1 0	
+cwc 3 8	
+cancel 1	
+cwc 3 4	
+trecv 0	val@3051
+---
+sleep 2	
+sleep 17	
+ct 1 0 34	
+sleep 27	
+timer 4 25	
+ccc 11 0	
+sleep 1	
+sleep 12	
+sleep 25	
+mk 1 3	
+cd 8 1 88	
+cc 7 0	
+val 8 1	nil
+val 8 2	nil
+show 1	err=deadline cause=deadline done=1 dl=53
+cancel 1	
+close 1	ok
+len 1	0/3
+sleep 10	
+sleep 0	
+cc 1 1	
+sleep 17	
+rnb 1	closed
+treset 4 100	true
+sleep 28	
+mk 0 1	
+---
+cd 10 0 56	
+sleep 18	
+ticker 1 10	
+sleep 40	
+ticker 0 3	
+sleep 3000	
+krecv 0	val@61
+sleep 2	
+ticker 3 1	
+kstop 0	
+cwc 7 0	
+timer 4 25	
+sleep 17	
+cwc 7 10	
+krecv 0	none
+sleep 21	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 3	val@3061
+cancel 10	
+sleep 15	
+sleep 1	
+sleep 10	
+kstop 3	
+mk 0 0	
+sleep 28	
+val 0 1	nil
+---
+sleep 8	
+sleep 3	
+sleep 17	
+sleep 100	
+timer 1 25	
+ticker 0 10	
+sleep 40	
+sleep 17	
+sleep 2	
+sleep 2	
+timer 5 1	
+cdc 4 0 239 10	
+cdc 7 0 248 13	
+krecv 0	val@138
+sleep 26	
+sleep 40	
+ccc 8 7	
+cv 8 7 0 7	
+treset 1 25	true
+sleep 22	
+cv 6 7 2 58	
+cd 10 6 309	
+cv 6 4 0 83	
+ticker 2 3	
+kstop 0	
+krecv 2	none
+---
+cwc 4 0	
+mk 4 0	
+timer 0 0	
+ticker 3 10	
+timer 2 1	
+sleep 0	
+timer 3 100	
+val 0 1	nil
+snb 4 86	full
+trecv 0	val@0
+sleep 0	
+sleep 1	
+cwc 6 4	
+kstop 3	
+sleep 9	
+mk 0 2	
+sleep 5	
+kreset 3 25	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 5	
+sleep 24	
+trecv 2	val@1
+---
+sleep 2	
+sleep 17	
+sleep 17	
+sleep 40	
+timer 0 1	
+sleep 17	
+trecv 0	val@77
+sleep 1	
+sleep 0	
+cv 5 0 1 71	
+sleep 100	
+sleep 10	
+ccc 4 5	
+sleep 40	
+ticker 0 1	
+ccc 7 0	
+sleep 100	
+sleep 4	
+cc 10 0	
+tstop 0	false
+ticker 1 10	
+sleep 17	
+sleep 0	
+kreset 1 10	
+cancel 10	
+mk 1 0	
+krecv 1	none
+mk 0 1	
+---
+cdc 3 0 24 10	
+mk 3 0	
+rnb 3	empty
+ticker 1 25	
+show 3	err=nil cause=nil done=0 dl=24
+mk 1 3	
+sleep 27	
+kreset 1 1	
+sleep 0	
+show 3	err=deadline cause=e10 done=1 dl=24
+sleep 16	
+close 3	ok
+len 3	0/0
+cwc 11 0	
+timer 5 5	
+sleep 10	
+sleep 1	
+cwc 10 3	
+trecv 5	val@48
+snb 3 72	closed
+ct 11 11 17	
+show 11	err=nil cause=nil done=0 dl=71
+snb 3 84	closed
+mk 1 3	
+sleep 20	
+sleep 5	
+sleep 3000	
+krecv 1	val@28
+cv 9 3 2 18	
+ct 6 9 26	
+sleep 19	
+mk 1 0	
+kreset 1 10	
+---
+sleep 40	
+ticker 3 25	
+val 0 2	nil
+timer 0 100	
+sleep 10	
+treset 0 100	true
+cd 7 0 96	
+ticker 2 25	
+sleep 14	
+cd 10 0 60	
+ticker 1 3	
+sleep 3000	
+krecv 1	val@67
+mk 2 0	
+cancel 7	
+rnb 2	empty
+close 2	ok
+len 2	0/0
+cdc 9 0 3102 10	
+show 9	err=nil cause=nil done=0 dl=3102
+sleep 100	
+sleep 1	
+krecv 2	val@75
+ct 8 10 23	
+ticker 2 1	
+---
+ticker 3 10	
+timer 2 100	
+ticker 0 1	
+cv 1 0 2 84	
+ticker 2 3	
+ccc 9 0	
+show 9	err=nil cause=nil done=0 dl=-1
+ct 9 9 21	
+sleep 10	
+cdc 5 9 26 11	
+ccc 10 0	
+sleep 2	
+timer 4 100	
+mk 0 0	
+sleep 5	
+sleep 17	
+sleep 5	
+mk 1 2	
+ticker 1 10	
+show 10	err=nil cause=nil done=0 dl=-1
+mk 2 2	
+sleep 0	
+cc 4 0	
+show 0	err=nil cause=nil done=0 dl=-1
+show 5	err=deadline cause=deadline done=1 dl=21
+sleep 11	
+ticker 1 25	
+cv 1 0 1 21	
+ticker 3 3	
+rnb 1	empty
+krecv 0	val@1
+ccc 1 4	
+treset 4 1	true
+timer 1 5	
+val 0 1	nil
+rnb 1	empty
+tstop 1	true
+krecv 1	none
+ccc 9 1	
+timer 4 25	
+---
+cd 3 0 -4	
+sleep 10	
+sleep 17	
+ticker 0 25	
+sleep 19	
+sleep 10	
+sleep 40	
+show 3	err=deadline cause=deadline done=1 dl=-4
+sleep 17	
+mk 3 3	
+sleep 10	
+sleep 3000	
+mk 2 1	
+krecv 0	val@52
+snb 2 1	sent
+sleep 1	
+snb 3 43	sent
+mk 1 2	
+ticker 0 3	
+ticker 0 3	
+mk 3 0	
+cdc 11 0 3120 11	
+cwc 2 0	
+timer 5 1	
+---
+sleep 2	
+sleep 2	
+sleep 10	
+ticker 2 3	
+sleep 0	
+ticker 1 25	
+mk 3 0	
+mk 0 0	
+kreset 1 1	
+snb 3 14	full
+krecv 1	none
+sleep 100	
+sleep 5	
+krecv 2	val@17
+sleep 8	
+rnb 0	empty
+sleep 1	
+cdc 1 0 169 10	
+snb 3 24	full
+cwc 5 1	
+sleep 23	
+sleep 100	
+sleep 10	
+sleep 10	
+sleep 2	
+ticker 3 3	
+---
+sleep 1	
+sleep 1	
+mk 0 1	
+ct 2 0 54	
+rnb 0	empty
+ticker 1 25	
+mk 0 0	
+sleep 0	
+timer 5 5	
+cdc 6 0 34 12	
+sleep 5	
+sleep 100	
+sleep 10	
+snb 0 85	full
+kstop 1	
+timer 1 5	
+sleep 2	
+show 2	err=deadline cause=deadline done=1 dl=56
+rnb 0	empty
+sleep 27	
+show 2	err=deadline cause=deadline done=1 dl=56
+mk 0 3	
+sleep 24	
+snb 0 86	sent
+sleep 0	
+cv 9 0 2 74	
+sleep 28	
+close 0	ok
+len 0	1/3
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 100	
+cwc 7 0	
+sleep 40	
+sleep 1	
+sleep 2	
+sleep 10	
+sleep 9	
+ccc 2 7	
+sleep 10	
+ticker 1 10	
+ct 10 0 15	
+mk 1 1	
+mk 3 1	
+sleep 28	
+kreset 1 10	
+sleep 28	
+sleep 5	
+sleep 3000	
+cancelcause 10 14	
+kreset 1 3	
+val 7 0	nil
+sleep 3000	
+sleep 100	
+sleep 2	
+sleep 6	
+show 10	err=deadline cause=deadline done=1 dl=187
+sleep 100	
+cancel 10	
+rnb 3	empty
+snb 1 41	sent
+---
+sleep 10	
+sleep 4	
+sleep 28	
+sleep 40	
+sleep 100	
+cv 9 0 2 33	
+timer 3 5	
+ticker 3 3	
+sleep 5	
+sleep 11	
+sleep 2	
+ct 4 9 51	
+sleep 5	
+tstop 3	true
+krecv 3	val@185
+ticker 1 10	
+tstop 3	false
+ticker 0 25	
+krecv 0	none
+cwc 10 9	
+sleep 21	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 1	
+sleep 10	
+sleep 5	
+tstop 3	false
+---
+ct 1 0 -4	
+sleep 100	
+val 0 2	nil
+timer 3 100	
+timer 5 0	
+sleep 7	
+cwc 3 0	
+sleep 5	
+sleep 7	
+cdc 8 3 156 10	
+sleep 0	
+sleep 40	
+timer 3 0	
+sleep 17	
+cc 3 3	
+ct 10 3 4	
+cancel 1	
+cdc 10 8 201 14	
+trecv 3	val@159
+ccc 5 10	
+sleep 28	
+trecv 3	none
+val 3 0	nil
+timer 5 25	
+sleep 6	
+---
+ticker 1 1	
+ticker 1 3	
+sleep 23	
+cc 11 0	
+sleep 40	
+ticker 2 10	
+timer 1 10	
+sleep 3	
+tstop 1	true
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 0 0	
+sleep 3000	
+treset 1 0	false
+sleep 1	
+krecv 1	val@3
+show 11	err=nil cause=nil done=0 dl=-1
+mk 4 0	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 18	
+mk 1 0	
+close 1	ok
+len 1	0/0
+cv 1 0 2 79	
+ticker 2 3	
+sleep 100	
+sleep 20	
+sleep 3000	
+show 1	err=nil cause=nil done=0 dl=-1
+krecv 2	val@21
+cc 3 0	
+snb 1 29	closed
+sleep 24	
+sleep 5	
+cd 5 1 3186	
+kreset 2 1	
+kreset 2 1	
+cancel 3	
+sleep 17	
+kreset 2 10	
+show 3	err=canceled cause=canceled done=1 dl=-1
+cwc 3 1	
+krecv 2	none
+sleep 5	
+snb 1 31	closed
+show 3	err=nil cause=nil done=0 dl=-1
+---
+mk 1 3	
+sleep 2	
+mk 4 1	
+snb 4 7	sent
+sleep 40	
+sleep 100	
+cdc 10 0 189 12	
+ticker 3 10	
+rnb 1	empty
+snb 4 0	full
+ct 6 0 51	
+sleep 0	
+show 10	err=nil cause=nil done=0 dl=189
+cv 10 10 1 18	
+cwc 4 10	
+sleep 40	
+cv 9 4 0 37	
+show 10	err=nil cause=nil done=0 dl=189
+snb 4 39	full
+ticker 0 1	
+sleep 1	
+snb 4 23	full
+sleep 3000	
+sleep 20	
+ccc 5 0	
+timer 2 100	
+sleep 40	
+cd 7 10 3264	
+snb 4 24	full
+timer 5 0	
+mk 2 1	
+mk 1 3	
+sleep 40	
+val 10 2	nil
+---
+timer 4 25	
+ticker 0 3	
+cc 8 0	
+sleep 10	
+ct 1 8 13	
+mk 0 1	
+mk 4 3	
+tstop 4	true
+ccc 10 8	
+kreset 0 1	
+ticker 0 25	
+mk 2 1	
+mk 4 2	
+show 8	err=nil cause=nil done=0 dl=-1
+rnb 4	empty
+ticker 2 10	
+cd 10 0 64	
+cwc 3 0	
+sleep 17	
+sleep 1	
+sleep 100	
+krecv 0	val@35
+close 4	ok
+len 4	0/2
+cv 7 10 1 63	
+sleep 17	
+snb 4 95	closed
+sleep 3000	
+---
+cd 5 0 -5	
+sleep 1	
+mk 1 1	
+sleep 4	
+mk 4 0	
+sleep 17	
+ticker 0 25	
+timer 5 5	
+sleep 25	
+sleep 29	
+cc 10 5	
+cancel 10	
+sleep 27	
+treset 5 25	true
+cv 2 5 0 5	
+snb 4 93	full
+timer 3 25	
+sleep 100	
+sleep 12	
+ticker 3 10	
+cancel 5	
+kreset 0 25	
+sleep 2	
+sleep 17	
+cancelcause 10 11	
+close 4	ok
+len 4	0/0
+ticker 0 1	
+sleep 29	
+sleep 10	
+kstop 0	
+kreset 3 10	
+sleep 1	
+mk 3 0	
+---
+cc 2 0	
+sleep 40	
+ticker 1 10	
+sleep 0	
+sleep 6	
+timer 5 5	
+sleep 3000	
+sleep 27	
+cancelcause 2 14	
+mk 4 2	
+sleep 10	
+sleep 17	
+sleep 3000	
+krecv 1	val@50
+sleep 100	
+sleep 2	
+timer 0 5	
+sleep 17	
+sleep 40	
+sleep 19	
+kstop 1	
+sleep 0	
+sleep 12	
+sleep 5	
+krecv 1	none
+ticker 3 25	
+timer 1 25	
+tstop 0	true
+sleep 17	
+---
+sleep 100	
+sleep 40	
+cc 11 0	
+sleep 19	
+cdc 3 0 174 13	
+ticker 2 1	
+cancelcause 3 14	
+sleep 5	
+show 11	err=nil cause=nil done=0 dl=-1
+sleep 2	
+sleep 40	
+sleep 16	
+sleep 15	
+cc 8 3	
+timer 5 1	
+val 0 2	nil
+timer 3 5	
+sleep 100	
+krecv 2	val@160
+timer 4 0	
+treset 4 1	true
+cd 11 3 342	
+kreset 2 1	
+treset 3 100	true
+sleep 22	
+val 0 1	nil
+timer 1 25	
+---
+timer 0 5	
+sleep 2	
+sleep 2	
+sleep 15	
+mk 1 0	
+sleep 22	
+val 0 2	nil
+close 1	ok
+len 1	0/0
+sleep 40	
+cdc 1 0 114 14	
+timer 5 10	
+sleep 12	
+sleep 3000	
+mk 2 3	
+sleep 17	
+sleep 2	
+timer 5 10	
+cc 11 1	
+sleep 7	
+ticker 2 10	
+sleep 17	
+show 1	err=deadline cause=e14 done=1 dl=114
+ticker 3 10	
+sleep 2	
+sleep 9	
+show 11	err=deadline cause=e14 done=1 dl=114
+cwc 8 0	
+---
+sleep 100	
+sleep 100	
+sleep 0	
+cwc 2 0	
+ct 5 0 13	
+sleep 22	
+sleep 10	
+sleep 2	
+mk 0 0	
+ticker 0 25	
+cwc 4 2	
+sleep 3000	
+sleep 15	
+timer 3 10	
+sleep 2	
+ticker 0 1	
+sleep 20	
+sleep 11	
+sleep 0	
+sleep 2	
+sleep 10	
+kreset 0 10	
+sleep 10	
+sleep 22	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+---
+timer 3 5	
+cv 10 0 1 61	
+sleep 10	
+cwc 9 10	
+sleep 17	
+timer 1 10	
+mk 4 3	
+sleep 1	
+sleep 3000	
+trecv 3	val@5
+tstop 1	true
+trecv 3	none
+sleep 17	
+rnb 4	empty
+cd 5 10 3050	
+ticker 0 25	
+ticker 1 1	
+sleep 2	
+snb 4 52	sent
+mk 4 0	
+mk 3 3	
+sleep 1	
+sleep 5	
+timer 1 0	
+krecv 1	val@3046
+---
+mk 4 0	
+sleep 12	
+cdc 4 0 40 13	
+sleep 5	
+snb 4 17	full
+timer 0 100	
+mk 2 0	
+sleep 3000	
+close 4	ok
+len 4	0/0
+ticker 3 1	
+sleep 0	
+timer 2 5	
+cd 7 4 3076	
+sleep 5	
+timer 4 1	
+close 2	ok
+len 2	0/0
+mk 2 1	
+cc 10 7	
+trecv 4	none
+show 4	err=deadline cause=e13 done=1 dl=40
+ticker 1 3	
+sleep 40	
+sleep 3000	
+tstop 4	true
+sleep 40	
+rnb 4	closed
+cv 1 10 0 8	
+ticker 3 1	
+show 4	err=deadline cause=e13 done=1 dl=40
+snb 4 77	closed
+val 0 2	nil
+treset 0 5	true
+cdc 11 1 6116 12	
+sleep 26	
+---
+val 0 2	nil
+sleep 1	
+sleep 19	
+sleep 40	
+mk 3 1	
+sleep 5	
+cv 6 0 2 74	
+sleep 8	
+sleep 0	
+sleep 40	
+mk 0 3	
+timer 2 0	
+ticker 1 10	
+sleep 22	
+sleep 10	
+ticker 0 25	
+tstop 2	true
+ccc 9 0	
+timer 3 5	
+trecv 3	none
+snb 3 63	sent
+cdc 7 9 198 11	
+sleep 21	
+close 0	ok
+len 0	0/3
+cancel 9	
+kstop 1	
+krecv 0	none
+rnb 0	closed
+val 0 0	nil
+val 0 0	nil
+sleep 22	
+sleep 2	
+sleep 1	
+---
+mk 2 3	
+ticker 3 3	
+ticker 2 10	
+sleep 5	
+snb 2 57	sent
+mk 4 3	
+close 2	ok
+len 2	1/3
+snb 2 78	closed
+krecv 2	none
+snb 4 59	sent
+sleep 17	
+sleep 17	
+sleep 1	
+ticker 3 10	
+kstop 2	
+sleep 100	
+sleep 21	
+sleep 17	
+cdc 3 0 186 11	
+sleep 2	
+sleep 2	
+mk 3 1	
+sleep 19	
+sleep 0	
+sleep 2	
+sleep 5	
+cwc 7 3	
+cd 5 7 261	
+kstop 3	
+---
+cc 4 0	
+sleep 29	
+timer 1 25	
+timer 4 10	
+sleep 17	
+cwc 10 0	
+sleep 0	
+show 4	err=nil cause=nil done=0 dl=-1
+cd 8 4 58	
+sleep 17	
+tstop 4	true
+sleep 10	
+ticker 1 3	
+mk 2 1	
+show 10	err=nil cause=nil done=0 dl=-1
+cdc 8 4 93 10	
+kreset 1 3	
+sleep 13	
+sleep 1	
+cc 8 10	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 100	
+sleep 17	
+sleep 10	
+sleep 40	
+show 4	err=nil cause=nil done=0 dl=-1
+mk 2 3	
+---
+sleep 10	
+mk 1 1	
+timer 5 0	
+cwc 9 0	
+cdc 8 9 46 10	
+tstop 5	true
+ccc 8 8	
+snb 1 92	sent
+sleep 100	
+mk 4 0	
+mk 0 0	
+snb 4 41	full
+sleep 3000	
+cdc 5 0 3137 10	
+snb 1 97	full
+rnb 1	v92
+close 0	ok
+len 0	0/0
+show 8	err=deadline cause=e10 done=1 dl=46
+val 0 2	nil
+ticker 0 10	
+sleep 40	
+sleep 3000	
+sleep 5	
+cancelcause 5 12	
+mk 1 0	
+krecv 0	val@3120
+sleep 0	
+close 4	ok
+len 4	0/0
+sleep 1	
+sleep 9	
+snb 1 28	full
+ticker 0 3	
+timer 0 1	
+---
+sleep 3000	
+ccc 1 0	
+sleep 10	
+mk 0 1	
+sleep 0	
+snb 0 48	sent
+sleep 100	
+cdc 11 1 3169 11	
+sleep 1	
+snb 0 9	full
+sleep 40	
+cwc 6 11	
+sleep 0	
+sleep 0	
+sleep 10	
+cc 10 1	
+cv 9 0 0 27	
+cv 9 6 2 19	
+val 10 2	nil
+cv 7 6 1 4	
+sleep 1	
+sleep 5	
+sleep 3000	
+val 10 0	nil
+ct 9 1 19	
+show 6	err=nil cause=nil done=0 dl=-1
+show 7	err=nil cause=nil done=0 dl=-1
+sleep 5	
+snb 0 5	full
+sleep 3000	
+val 10 0	nil
+show 6	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+---
+cd 3 0 44	
+ct 8 0 39	
+timer 3 1	
+mk 3 1	
+sleep 40	
+sleep 23	
+sleep 0	
+sleep 0	
+cdc 5 8 80 13	
+sleep 10	
+ticker 0 1	
+krecv 0	none
+sleep 2	
+sleep 28	
+mk 2 1	
+cdc 10 5 107 14	
+show 5	err=deadline cause=deadline done=1 dl=39
+timer 1 1	
+krecv 0	val@74
+show 5	err=deadline cause=deadline done=1 dl=39
+show 10	err=deadline cause=deadline done=1 dl=39
+snb 2 67	sent
+cancel 10	
+mk 1 0	
+---
+sleep 40	
+timer 1 0	
+timer 3 25	
+mk 3 0	
+cd 5 0 45	
+cwc 8 0	
+sleep 13	
+cwc 2 0	
+mk 3 0	
+trecv 1	val@40
+timer 0 5	
+trecv 1	none
+tstop 0	true
+sleep 1	
+rnb 3	empty
+sleep 13	
+ticker 2 1	
+sleep 3000	
+sleep 22	
+kreset 2 3	
+kstop 2	
+trecv 3	val@65
+cv 1 8 1 81	
+trecv 3	none
+cwc 5 2	
+sleep 10	
+---
+sleep 3000	
+sleep 40	
+sleep 3	
+ticker 3 25	
+cv 4 0 2 71	
+ct 1 4 52	
+sleep 40	
+timer 4 1	
+sleep 22	
+mk 3 3	
+kstop 3	
+cd 6 1 3116	
+sleep 10	
+ccc 6 1	
+sleep 28	
+show 4	err=nil cause=nil done=0 dl=-1
+ticker 1 1	
+krecv 1	none
+ticker 3 25	
+kreset 3 10	
+kreset 1 1	
+cdc 6 4 3180 10	
+sleep 40	
+sleep 40	
+---
+sleep 0	
+mk 0 3	
+cc 2 0	
+sleep 10	
+sleep 17	
+snb 0 65	sent
+sleep 2	
+sleep 23	
+ticker 2 25	
+mk 0 0	
+mk 1 3	
+ticker 3 3	
+cdc 8 0 102 12	
+cd 8 8 47	
+krecv 2	none
+sleep 27	
+timer 3 0	
+sleep 17	
+sleep 40	
+mk 2 0	
+timer 0 1	
+val 2 0	nil
+---
+sleep 100	
+sleep 2	
+sleep 5	
+sleep 40	
+ticker 0 10	
+sleep 100	
+sleep 3000	
+ticker 3 1	
+sleep 5	
+ticker 0 10	
+sleep 1	
+ticker 2 3	
+sleep 10	
+mk 1 0	
+cc 4 0	
+sleep 29	
+krecv 0	val@3262
+kreset 0 10	
+sleep 1	
+sleep 0	
+sleep 40	
+sleep 17	
+sleep 27	
+mk 0 3	
+cdc 9 4 3398 13	
+sleep 0	
+ticker 2 10	
+ticker 2 10	
+close 0	ok
+len 0	0/3
+cv 11 9 0 47	
+sleep 10	
+snb 1 58	full
+---
+ticker 1 1	
+krecv 1	none
+sleep 9	
+sleep 16	
+sleep 10	
+sleep 2	
+sleep 1	
+mk 3 3	
+mk 3 3	
+ticker 1 3	
+sleep 1	
+sleep 2	
+close 3	ok
+len 3	0/3
+snb 3 78	closed
+sleep 20	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+sleep 2	
+close 3	panic
+len 3	0/3
+sleep 17	
+sleep 0	
+timer 2 10	
+ticker 2 3	
+mk 3 0	
+ticker 2 3	
+---
+ticker 3 3	
+cdc 5 0 1 11	
+ticker 0 3	
+show 5	err=nil cause=nil done=0 dl=1
+sleep 27	
+sleep 40	
+sleep 2	
+sleep 17	
+krecv 0	val@3
+sleep 22	
+sleep 0	
+ticker 2 25	
+timer 3 25	
+kreset 3 10	
+cdc 4 0 149 11	
+sleep 10	
+sleep 17	
+sleep 17	
+timer 1 100	
+sleep 5	
+ticker 1 1	
+mk 4 3	
+show 4	err=deadline cause=e11 done=1 dl=149
+timer 0 0	
+sleep 1	
+snb 4 11	sent
+kreset 3 10	
+cc 9 5	
+mk 3 1	
+krecv 3	none
+---
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 0 1	
+sleep 2	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+sleep 6	
+cwc 5 0	
+sleep 40	
+sleep 40	
+mk 4 3	
+krecv 0	val@2
+mk 1 0	
+timer 4 5	
+sleep 0	
+show 5	err=nil cause=nil done=0 dl=-1
+show 5	err=nil cause=nil done=0 dl=-1
+sleep 17	
+treset 4 10	true
+tstop 4	true
+snb 4 80	sent
+sleep 17	
+ccc 4 5	
+sleep 40	
+sleep 5	
+close 1	ok
+len 1	0/0
+sleep 10	
+ticker 2 10	
+mk 0 3	
+sleep 24	
+sleep 5	
+ticker 1 3	
+krecv 1	none
+---
+sleep 23	
+mk 3 0	
+sleep 13	
+close 3	ok
+len 3	0/0
+close 3	panic
+len 3	0/0
+sleep 0	
+sleep 20	
+sleep 5	
+cwc 11 0	
+rnb 3	closed
+timer 5 25	
+close 3	panic
+len 3	0/0
+sleep 3000	
+ccc 10 11	
+close 3	panic
+len 3	0/0
+cwc 9 10	
+sleep 40	
+treset 5 5	true
+sleep 40	
+ct 7 11 19	
+sleep 100	
+cc 7 0	
+snb 3 58	closed
+snb 3 53	closed
+cc 5 7	
+timer 4 25	
+val 5 1	nil
+sleep 3000	
+show 11	err=nil cause=nil done=0 dl=-1
+cdc 6 0 6237 10	
+cd 9 11 6300	
+show 9	err=nil cause=nil done=0 dl=6300
+sleep 29	
+sleep 2	
+ccc 7 9	
+---
+cc 7 0	
+timer 1 25	
+sleep 1	
+mk 4 0	
+cd 7 0 23	
+sleep 17	
+mk 0 2	
+timer 0 100	
+rnb 4	empty
+sleep 100	
+mk 2 0	
+sleep 0	
+tstop 1	true
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+mk 1 1	
+snb 1 33	sent
+ticker 0 1	
+sleep 40	
+tstop 1	false
+ticker 3 25	
+sleep 16	
+rnb 4	empty
+krecv 0	val@219
+sleep 7	
+sleep 26	
+kreset 3 10	
+ccc 8 7	
+---
+ticker 1 3	
+cd 9 0 51	
+ccc 9 0	
+sleep 16	
+krecv 1	val@3
+timer 0 0	
+treset 0 5	true
+kreset 1 1	
+cdc 10 9 52 12	
+sleep 17	
+tstop 0	true
+sleep 100	
+mk 3 0	
+kreset 1 3	
+sleep 2	
+sleep 1	
+sleep 19	
+timer 2 1	
+ct 4 9 47	
+show 4	err=nil cause=nil done=0 dl=202
+sleep 40	
+cwc 6 4	
+sleep 0	
+cwc 11 4	
+tstop 2	true
+kstop 1	
+---
+cdc 7 0 37 13	
+timer 4 0	
+timer 3 0	
+cancelcause 7 14	
+sleep 2	
+sleep 3000	
+ticker 0 25	
+ct 11 0 47	
+cdc 4 11 3047 10	
+sleep 17	
+sleep 0	
+sleep 2	
+trecv 3	val@0
+show 4	err=nil cause=nil done=0 dl=3047
+show 7	err=canceled cause=canceled done=1 dl=37
+show 7	err=canceled cause=canceled done=1 dl=37
+sleep 17	
+show 11	err=nil cause=nil done=0 dl=3049
+mk 4 0	
+show 7	err=canceled cause=canceled done=1 dl=37
+cd 8 0 3046	
+show 8	err=nil cause=nil done=0 dl=3046
+show 11	err=nil cause=nil done=0 dl=3049
+sleep 17	
+snb 4 59	full
+tstop 4	true
+tstop 3	false
+---
+cc 8 0	
+ticker 3 25	
+sleep 2	
+mk 3 1	
+mk 0 1	
+mk 1 2	
+sleep 17	
+rnb 1	empty
+timer 4 5	
+ticker 3 3	
+timer 3 0	
+sleep 100	
+mk 2 2	
+sleep 40	
+sleep 27	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 26	
+close 2	ok
+len 2	0/2
+ticker 1 3	
+snb 2 13	closed
+close 3	ok
+len 3	0/1
+trecv 3	val@19
+kstop 3	
+rnb 3	closed
+treset 3 10	false
+tstop 3	true
+rnb 3	closed
+snb 1 26	sent
+sleep 2	
+close 3	panic
+len 3	0/1
+kreset 3 25	
+rnb 1	v26
+timer 1 100	
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 0 0	
+---
+cv 8 0 1 14	
+sleep 100	
+ticker 1 25	
+ticker 1 25	
+cdc 7 8 126 11	
+mk 3 2	
+sleep 10	
+kstop 1	
+timer 1 5	
+sleep 6	
+kstop 1	
+timer 3 100	
+sleep 1	
+val 8 0	nil
+sleep 27	
+show 0	err=nil cause=nil done=0 dl=-1
+cancel 7	
+ccc 2 0	
+cc 6 8	
+sleep 23	
+ccc 9 0	
+rnb 3	empty
+ct 1 2 29	
+cwc 3 6	
+timer 0 5	
+mk 1 0	
+cc 9 1	
+mk 0 0	
+---
+sleep 0	
+mk 2 3	
+rnb 2	empty
+cc 11 0	
+sleep 3000	
+cdc 11 11 3057 13	
+sleep 5	
+val 11 1	nil
+ticker 0 25	
+cv 1 11 2 2	
+sleep 10	
+sleep 1	
+sleep 10	
+ct 1 11 18	
+sleep 10	
+sleep 0	
+sleep 40	
+sleep 27	
+mk 2 1	
+sleep 17	
+cwc 5 0	
+mk 1 0	
+close 1	ok
+len 1	0/0
+sleep 4	
+sleep 40	
+sleep 1	
+sleep 17	
+sleep 8	
+sleep 5	
+close 2	ok
+len 2	0/1
+val 0 1	nil
+---
+sleep 2	
+sleep 100	
+ct 6 0 39	
+sleep 100	
+sleep 10	
+sleep 10	
+sleep 28	
+sleep 10	
+sleep 17	
+sleep 100	
+ticker 2 3	
+sleep 40	
+mk 3 1	
+kreset 2 1	
+cc 5 0	
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+cc 6 0	
+kstop 2	
+kreset 2 3	
+cdc 1 6 517 12	
+sleep 0	
+---
+sleep 4	
+sleep 3000	
+timer 2 1	
+sleep 1	
+ticker 1 10	
+sleep 40	
+tstop 2	true
+sleep 24	
+ccc 10 0	
+ct 11 10 5	
+ct 10 10 37	
+show 11	err=nil cause=nil done=0 dl=3074
+krecv 1	val@3015
+cdc 4 10 3081 14	
+sleep 5	
+sleep 100	
+ccc 10 0	
+ticker 0 10	
+val 11 1	nil
+cancel 11	
+cdc 9 0 3199 12	
+sleep 10	
+ccc 2 10	
+sleep 17	
+show 9	err=deadline cause=e12 done=1 dl=3199
+---
+cwc 2 0	
+sleep 5	
+sleep 100	
+mk 0 1	
+cc 10 0	
+ticker 2 10	
+sleep 3000	
+cancel 10	
+cd 11 0 3132	
+cdc 9 2 3103 13	
+mk 4 0	
+timer 3 10	
+cv 11 11 0 91	
+sleep 100	
+show 11	err=deadline cause=deadline done=1 dl=3132
+show 11	err=deadline cause=deadline done=1 dl=3132
+ticker 1 10	
+ticker 1 3	
+sleep 0	
+sleep 40	
+mk 4 2	
+sleep 0	
+timer 3 100	
+ct 11 9 -3	
+sleep 10	
+sleep 3000	
+cancelcause 10 11	
+show 9	err=deadline cause=e13 done=1 dl=3103
+---
+sleep 19	
+timer 0 0	
+treset 0 1	true
+mk 4 1	
+snb 4 13	sent
+timer 4 5	
+trecv 4	none
+tstop 0	true
+sleep 17	
+ticker 0 25	
+ticker 0 25	
+cdc 3 0 69 11	
+sleep 2	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+kstop 0	
+ticker 1 25	
+cd 9 3 97	
+sleep 5	
+ticker 1 10	
+sleep 40	
+mk 1 0	
+timer 1 1	
+timer 3 100	
+sleep 3000	
+cwc 11 9	
+kstop 1	
+val 0 0	nil
+cv 9 0 2 89	
+krecv 1	none
+cd 5 0 3106	
+val 5 1	nil
+tstop 0	false
+mk 3 0	
+cv 5 11 1 9	
+ticker 1 25	
+show 11	err=nil cause=nil done=0 dl=-1
+---
+mk 2 3	
+timer 2 10	
+mk 2 1	
+sleep 25	
+sleep 100	
+ccc 11 0	
+sleep 0	
+sleep 27	
+timer 1 100	
+cwc 2 0	
+sleep 5	
+sleep 20	
+cv 9 2 1 98	
+tstop 1	true
+tstop 2	true
+sleep 12	
+sleep 15	
+show 0	err=nil cause=nil done=0 dl=-1
+tstop 1	false
+sleep 11	
+tstop 2	false
+sleep 1	
+sleep 0	
+sleep 0	
+val 0 0	nil
+sleep 1	
+show 2	err=nil cause=nil done=0 dl=-1
+mk 1 0	
+sleep 28	
+mk 4 2	
+rnb 1	empty
+sleep 10	
+cc 4 0	
+---
+sleep 10	
+sleep 0	
+sleep 21	
+cc 7 0	
+cwc 6 0	
+mk 3 2	
+sleep 2	
+ccc 2 0	
+show 6	err=nil cause=nil done=0 dl=-1
+val 2 1	nil
+sleep 1	
+snb 3 47	sent
+sleep 0	
+timer 4 25	
+trecv 4	none
+sleep 10	
+show 2	err=nil cause=nil done=0 dl=-1
+timer 2 1	
+timer 5 100	
+val 7 0	nil
+show 6	err=nil cause=nil done=0 dl=-1
+sleep 100	
+close 3	ok
+len 3	1/2
+trecv 2	val@45
+tstop 5	true
+cancel 7	
+sleep 29	
+sleep 2	
+trecv 5	none
+sleep 2	
+sleep 24	
+sleep 5	
+---
+mk 2 1	
+cwc 7 0	
+sleep 40	
+sleep 12	
+show 7	err=nil cause=nil done=0 dl=-1
+ccc 9 0	
+close 2	ok
+len 2	0/1
+cc 4 9	
+sleep 17	
+sleep 2	
+ticker 0 3	
+sleep 11	
+show 9	err=nil cause=nil done=0 dl=-1
+ticker 1 25	
+ccc 7 7	
+sleep 27	
+sleep 1	
+sleep 13	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 1	val@107
+sleep 1	
+ct 3 7 24	
+sleep 40	
+sleep 6	
+---
+sleep 23	
+sleep 40	
+ticker 0 10	
+sleep 5	
+cv 10 0 2 23	
+mk 0 3	
+show 10	err=nil cause=nil done=0 dl=-1
+ccc 7 10	
+ct 2 0 14	
+sleep 2	
+sleep 100	
+sleep 10	
+ticker 1 3	
+kstop 0	
+show 2	err=deadline cause=deadline done=1 dl=82
+krecv 1	none
+show 2	err=deadline cause=deadline done=1 dl=82
+ccc 8 2	
+val 7 0	nil
+sleep 10	
+---
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 25	
+ticker 2 10	
+sleep 100	
+sleep 12	
+sleep 0	
+kreset 2 3	
+sleep 100	
+timer 1 25	
+sleep 1	
+trecv 1	none
+cd 4 0 310	
+sleep 1	
+cv 7 4 2 64	
+sleep 27	
+cd 5 4 285	
+sleep 10	
+cv 11 7 0 66	
+sleep 2	
+mk 1 1	
+timer 5 25	
+snb 1 90	sent
+sleep 1	
+timer 0 10	
+cv 1 0 1 39	
+---
+sleep 3000	
+sleep 2	
+ticker 2 1	
+show 0	err=nil cause=nil done=0 dl=-1
+kreset 2 25	
+timer 1 100	
+ticker 0 1	
+trecv 1	none
+cwc 7 0	
+show 0	err=nil cause=nil done=0 dl=-1
+trecv 1	none
+krecv 2	none
+sleep 27	
+sleep 1	
+sleep 100	
+timer 0 1	
+sleep 6	
+sleep 3000	
+mk 1 1	
+sleep 2	
+krecv 0	val@3003
+sleep 2	
+sleep 10	
+sleep 3000	
+sleep 40	
+ticker 0 3	
+cv 3 7 2 68	
+sleep 3	
+cc 1 7	
+sleep 0	
+---
+cv 11 0 2 45	
+sleep 10	
+sleep 13	
+mk 1 2	
+cd 4 11 31	
+mk 4 0	
+sleep 10	
+cdc 6 11 77 12	
+sleep 24	
+timer 4 100	
+sleep 26	
+sleep 17	
+mk 1 0	
+mk 3 2	
+sleep 2	
+sleep 3000	
+ccc 2 11	
+ticker 0 25	
+sleep 2	
+cwc 8 6	
+val 0 1	nil
+sleep 1	
+sleep 3000	
+sleep 10	
+---
+timer 4 100	
+sleep 5	
+sleep 26	
+ccc 11 0	
+ccc 3 0	
+ticker 3 3	
+sleep 5	
+tstop 4	true
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+kstop 3	
+sleep 3000	
+kreset 3 1	
+kreset 3 25	
+krecv 3	none
+krecv 3	none
+sleep 1	
+sleep 40	
+cwc 9 0	
+show 3	err=nil cause=nil done=0 dl=-1
+mk 0 1	
+timer 4 1	
+sleep 9	
+ticker 1 10	
+ticker 0 1	
+cdc 8 11 3130 12	
+timer 5 25	
+---
+ct 5 0 12	
+sleep 4	
+sleep 3000	
+timer 2 25	
+sleep 17	
+sleep 10	
+cc 9 5	
+sleep 1	
+ct 10 5 19	
+timer 2 0	
+sleep 100	
+sleep 10	
+sleep 13	
+val 0 2	nil
+sleep 3000	
+ccc 1 0	
+sleep 100	
+sleep 3000	
+sleep 2	
+val 10 0	nil
+ct 7 5 51	
+ticker 2 3	
+show 10	err=deadline cause=deadline done=1 dl=12
+mk 3 2	
+treset 2 10	true
+sleep 10	
+cdc 7 0 9323 13	
+treset 2 0	true
+mk 4 1	
+sleep 27	
+ticker 0 10	
+---
+ticker 3 3	
+sleep 3000	
+sleep 28	
+sleep 18	
+ticker 0 25	
+sleep 5	
+sleep 0	
+kreset 3 10	
+sleep 3000	
+sleep 40	
+sleep 3000	
+cc 11 0	
+val 11 2	nil
+mk 1 2	
+ticker 0 10	
+kreset 3 25	
+sleep 10	
+sleep 10	
+mk 3 1	
+cdc 11 11 9131 10	
+cancelcause 11 11	
+sleep 6	
+sleep 21	
+sleep 2	
+rnb 3	empty
+sleep 21	
+sleep 40	
+---
+cc 7 0	
+ticker 3 25	
+timer 2 25	
+timer 2 25	
+ticker 2 10	
+sleep 7	
+sleep 40	
+ct 1 0 18	
+sleep 1	
+ticker 2 1	
+krecv 3	val@25
+sleep 23	
+mk 3 1	
+sleep 3000	
+cwc 11 7	
+mk 1 0	
+kreset 2 1	
+krecv 2	none
+timer 2 25	
+sleep 1	
+kstop 3	
+sleep 2	
+ticker 3 25	
+timer 2 1	
+sleep 5	
+sleep 12	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+mk 2 0	
+ticker 1 3	
+sleep 6	
+sleep 100	
+sleep 27	
+sleep 0	
+sleep 0	
+ticker 1 25	
+mk 0 0	
+ticker 0 1	
+cv 4 0 2 89	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+show 4	err=nil cause=nil done=0 dl=-1
+kstop 0	
+sleep 0	
+close 0	ok
+len 0	0/0
+cwc 5 4	
+sleep 23	
+timer 5 1	
+sleep 8	
+val 0 2	nil
+rnb 2	empty
+kstop 0	
+krecv 1	val@158
+sleep 17	
+cdc 10 0 3200 13	
+show 4	err=nil cause=nil done=0 dl=-1
+---
+cdc 7 0 39 14	
+cv 5 7 2 3	
+cc 4 0	
+sleep 12	
+sleep 1	
+sleep 26	
+cdc 5 7 73 14	
+mk 4 3	
+sleep 100	
+timer 3 0	
+sleep 18	
+ticker 3 1	
+krecv 3	none
+cancelcause 4 14	
+timer 1 25	
+sleep 25	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 5	
+cancelcause 7 11	
+ticker 0 1	
+tstop 1	true
+sleep 40	
+---
+ccc 9 0	
+ticker 0 25	
+timer 4 1	
+timer 1 25	
+sleep 24	
+show 9	err=nil cause=nil done=0 dl=-1
+mk 0 2	
+timer 5 25	
+timer 5 0	
+timer 4 0	
+cwc 3 0	
+sleep 19	
+cwc 10 0	
+val 0 1	nil
+timer 0 5	
+sleep 4	
+mk 3 2	
+sleep 1	
+trecv 1	val@25
+timer 4 1	
+snb 0 58	sent
+cwc 1 3	
+sleep 100	
+krecv 0	val@25
+tstop 1	false
+show 9	err=nil cause=nil done=0 dl=-1
+mk 3 0	
+tstop 4	true
+sleep 0	
+mk 1 0	
+sleep 7	
+tstop 5	true
+mk 0 0	
+tstop 0	true
+rnb 1	empty
+rnb 0	empty
+cc 4 1	
+---
+cdc 5 0 11 11	
+ticker 3 25	
+cd 9 5 15	
+sleep 17	
+cdc 7 0 57 13	
+ccc 7 9	
+sleep 100	
+sleep 1	
+show 5	err=deadline cause=e11 done=1 dl=11
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+cancel 9	
+sleep 0	
+krecv 3	val@25
+cdc 4 5 188 10	
+cc 2 7	
+cd 8 0 129	
+show 5	err=deadline cause=e11 done=1 dl=11
+krecv 3	none
+sleep 5	
+sleep 9	
+sleep 5	
+cd 10 5 160	
+cancel 8	
+val 0 1	nil
+cancel 5	
+sleep 0	
+cv 2 5 2 86	
+sleep 11	
+mk 1 3	
+---
+sleep 29	
+sleep 3000	
+ct 10 0 18	
+mk 0 0	
+sleep 29	
+mk 1 0	
+sleep 20	
+cdc 8 10 3076 10	
+timer 0 25	
+ticker 2 25	
+sleep 40	
+close 1	ok
+len 1	0/0
+cv 10 8 1 1	
+close 1	panic
+len 1	0/0
+kreset 2 1	
+mk 0 3	
+ticker 2 1	
+close 1	panic
+len 1	0/0
+snb 0 70	sent
+kreset 2 1	
+mk 1 0	
+trecv 0	val@3103
+ct 6 0 53	
+show 10	err=deadline cause=deadline done=1 dl=3047
+mk 3 1	
+---
+mk 3 0	
+sleep 14	
+sleep 2	
+mk 4 2	
+ticker 3 10	
+timer 0 5	
+trecv 0	none
+snb 3 39	full
+ct 6 0 12	
+sleep 3000	
+cv 2 0 1 33	
+ticker 2 25	
+timer 3 100	
+sleep 10	
+tstop 0	true
+sleep 10	
+close 3	ok
+len 3	0/0
+tstop 3	true
+trecv 3	none
+kreset 3 1	
+show 6	err=deadline cause=deadline done=1 dl=28
+cv 9 2 0 11	
+tstop 3	false
+sleep 10	
+sleep 17	
+snb 4 50	sent
+cwc 9 6	
+cv 1 0 1 31	
+mk 4 2	
+cdc 11 0 3093 13	
+sleep 100	
+show 1	err=nil cause=nil done=0 dl=-1
+---
+sleep 1	
+sleep 5	
+cwc 11 0	
+sleep 40	
+sleep 10	
+sleep 5	
+cc 6 0	
+sleep 17	
+ccc 9 6	
+sleep 9	
+ticker 3 1	
+mk 2 0	
+mk 4 0	
+val 9 0	nil
+sleep 40	
+sleep 3000	
+sleep 10	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 3 25	
+krecv 3	none
+sleep 0	
+sleep 8	
+sleep 7	
+mk 4 1	
+ct 9 0 6	
+timer 3 5	
+trecv 3	none
+sleep 40	
+cwc 11 0	
+timer 2 1	
+treset 2 25	true
+mk 4 3	
+tstop 3	true
+cdc 10 0 93 13	
+sleep 3	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 1 10	
+---
+sleep 2	
+timer 0 100	
+ticker 1 1	
+mk 0 3	
+sleep 10	
+timer 5 10	
+sleep 4	
+sleep 3000	
+timer 1 100	
+treset 5 0	true
+close 0	ok
+len 0	0/3
+sleep 17	
+sleep 25	
+tstop 0	true
+ticker 1 1	
+sleep 20	
+ticker 2 1	
+cc 6 0	
+ct 3 6 44	
+snb 0 89	closed
+sleep 3	
+trecv 1	none
+timer 1 25	
+krecv 1	val@3059
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 0 10	
+ticker 2 10	
+treset 0 1	false
+---
+sleep 100	
+cc 1 0	
+sleep 100	
+sleep 0	
+sleep 11	
+sleep 17	
+cdc 9 1 262 13	
+sleep 20	
+sleep 2	
+timer 0 5	
+val 1 1	nil
+sleep 2	
+ticker 0 1	
+kreset 0 25	
+ct 10 0 17	
+trecv 0	none
+sleep 10	
+kreset 0 25	
+show 9	err=deadline cause=e13 done=1 dl=262
+timer 3 10	
+sleep 100	
+timer 1 25	
+val 0 0	nil
+sleep 3000	
+tstop 0	true
+ticker 0 25	
+show 1	err=nil cause=nil done=0 dl=-1
+tstop 0	false
+sleep 10	
+sleep 17	
+sleep 2	
+---
+cdc 9 0 13 11	
+cd 2 9 34	
+mk 1 0	
+ticker 3 1	
+cancel 2	
+cancelcause 9 12	
+cdc 1 0 44 11	
+sleep 0	
+cdc 1 0 23 11	
+show 1	err=nil cause=nil done=0 dl=23
+ticker 2 3	
+ticker 3 3	
+sleep 10	
+val 2 2	nil
+show 9	err=canceled cause=canceled done=1 dl=13
+sleep 100	
+krecv 2	val@3
+sleep 5	
+sleep 6	
+krecv 3	val@3
+ticker 3 3	
+mk 2 3	
+sleep 40	
+snb 1 27	full
+sleep 2	
+show 1	err=deadline cause=e11 done=1 dl=23
+rnb 2	empty
+kreset 2 25	
+---
+sleep 40	
+cc 4 0	
+mk 0 0	
+ccc 9 4	
+timer 5 10	
+sleep 40	
+tstop 5	true
+ticker 0 1	
+show 9	err=nil cause=nil done=0 dl=-1
+krecv 0	none
+sleep 9	
+timer 1 25	
+tstop 1	true
+sleep 1	
+sleep 17	
+krecv 0	val@81
+cwc 5 0	
+mk 2 2	
+sleep 1	
+kstop 0	
+kstop 0	
+tstop 1	false
+val 9 1	nil
+sleep 40	
+sleep 17	
+snb 2 0	sent
+sleep 10	
+sleep 2	
+trecv 5	none
+mk 0 0	
+---
+sleep 10	
+cdc 6 0 57 12	
+sleep 26	
+timer 2 0	
+ticker 0 1	
+cwc 6 6	
+sleep 11	
+sleep 21	
+sleep 0	
+show 6	err=nil cause=nil done=0 dl=-1
+mk 1 0	
+sleep 0	
+mk 4 1	
+trecv 2	val@36
+timer 4 100	
+sleep 5	
+cc 9 0	
+sleep 0	
+sleep 3000	
+sleep 12	
+krecv 0	val@37
+sleep 17	
+mk 4 2	
+mk 2 1	
+ticker 1 1	
+---
+sleep 10	
+sleep 40	
+mk 1 0	
+ticker 3 10	
+krecv 3	none
+ticker 2 3	
+ticker 3 10	
+sleep 100	
+cc 11 0	
+kstop 3	
+ccc 4 0	
+sleep 40	
+sleep 17	
+sleep 4	
+cd 9 0 236	
+show 0	err=nil cause=nil done=0 dl=-1
+snb 1 24	full
+sleep 5	
+sleep 2	
+timer 4 0	
+ticker 1 25	
+ct 4 9 54	
+krecv 1	none
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+kstop 2	
+ticker 1 25	
+sleep 17	
+---
+ticker 2 1	
+timer 0 100	
+mk 1 3	
+timer 2 100	
+timer 2 5	
+sleep 40	
+treset 0 1	true
+cd 6 0 87	
+treset 0 25	true
+treset 0 5	true
+ticker 0 25	
+sleep 26	
+cdc 7 6 97 11	
+krecv 2	val@1
+sleep 6	
+ticker 0 1	
+ticker 3 1	
+kreset 2 25	
+cancel 7	
+cv 11 7 2 29	
+cwc 1 0	
+trecv 2	val@5
+cancelcause 7 12	
+kreset 0 10	
+sleep 1	
+cd 6 6 90	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 2	none
+cancelcause 6 13	
+cancelcause 6 12	
+cwc 6 7	
+---
+sleep 17	
+sleep 10	
+mk 4 0	
+mk 2 0	
+cwc 11 0	
+ticker 1 25	
+sleep 17	
+cv 5 11 0 96	
+mk 3 2	
+sleep 16	
+sleep 40	
+sleep 0	
+rnb 4	empty
+cdc 1 5 97 12	
+sleep 1	
+sleep 14	
+sleep 5	
+val 1 1	nil
+snb 3 33	sent
+timer 4 0	
+tstop 4	true
+sleep 3000	
+snb 2 40	full
+cwc 6 1	
+timer 5 10	
+sleep 3000	
+ccc 1 5	
+snb 2 57	full
+ticker 2 3	
+krecv 1	val@52
+val 0 2	nil
+---
+timer 1 10	
+sleep 3	
+mk 4 3	
+timer 0 10	
+sleep 6	
+sleep 3	
+tstop 0	true
+sleep 4	
+sleep 5	
+sleep 21	
+timer 3 10	
+sleep 20	
+sleep 0	
+sleep 26	
+ticker 0 10	
+sleep 40	
+sleep 3000	
+sleep 5	
+close 4	ok
+len 4	0/3
+trecv 3	val@52
+mk 1 1	
+timer 5 25	
+treset 1 0	true
+tstop 1	true
+sleep 1	
+tstop 5	true
+show 0	err=nil cause=nil done=0 dl=-1
+mk 0 0	
+sleep 1	
+close 1	ok
+len 1	0/1
+---
+cc 1 0	
+ticker 1 3	
+sleep 1	
+sleep 1	
+cdc 11 0 -3 13	
+sleep 8	
+sleep 7	
+mk 2 1	
+mk 0 3	
+sleep 3	
+kstop 1	
+ticker 1 10	
+sleep 5	
+close 0	ok
+len 0	0/3
+sleep 3000	
+sleep 4	
+ticker 3 25	
+cc 10 11	
+cv 2 0 1 23	
+ct 11 11 10	
+ticker 1 10	
+show 10	err=deadline cause=e13 done=1 dl=-3
+cancel 11	
+sleep 3	
+krecv 3	none
+cv 10 0 1 55	
+show 2	err=nil cause=nil done=0 dl=-1
+krecv 3	none
+sleep 1	
+sleep 17	
+sleep 2	
+show 10	err=nil cause=nil done=0 dl=-1
+---
+mk 1 1	
+timer 5 1	
+cc 2 0	
+sleep 1	
+cc 7 2	
+sleep 10	
+treset 5 1	true
+cancel 7	
+sleep 1	
+treset 5 0	true
+treset 5 1	true
+mk 0 3	
+sleep 17	
+sleep 2	
+sleep 100	
+sleep 10	
+timer 3 5	
+sleep 19	
+snb 0 35	sent
+close 0	ok
+len 0	1/3
+trecv 3	val@146
+close 1	ok
+len 1	0/1
+sleep 17	
+timer 3 10	
+tstop 5	true
+---
+sleep 4	
+cwc 3 0	
+ticker 3 1	
+sleep 1	
+sleep 20	
+sleep 11	
+sleep 17	
+sleep 0	
+ct 6 0 46	
+sleep 26	
+sleep 17	
+sleep 1	
+sleep 2	
+sleep 4	
+ccc 4 0	
+cancel 4	
+cdc 1 6 144 13	
+sleep 10	
+sleep 17	
+val 6 1	nil
+cwc 4 1	
+sleep 17	
+ticker 1 10	
+sleep 10	
+sleep 5	
+---
+sleep 100	
+ticker 2 1	
+sleep 12	
+ticker 3 3	
+ticker 0 3	
+sleep 2	
+sleep 2	
+mk 3 2	
+cv 7 0 0 99	
+snb 3 36	sent
+sleep 10	
+ct 1 0 29	
+kstop 3	
+sleep 5	
+mk 4 2	
+sleep 10	
+krecv 3	none
+ticker 3 1	
+sleep 100	
+sleep 5	
+sleep 40	
+timer 0 1	
+snb 4 49	sent
+sleep 11	
+cd 4 0 331	
+sleep 1	
+sleep 17	
+cd 10 1 335	
+ccc 4 4	
+krecv 2	val@101
+---
+sleep 3000	
+sleep 40	
+sleep 12	
+mk 0 0	
+mk 4 0	
+sleep 23	
+sleep 0	
+sleep 40	
+snb 0 53	full
+sleep 17	
+timer 0 25	
+ccc 9 0	
+mk 1 3	
+cwc 3 0	
+snb 4 14	full
+tstop 0	true
+tstop 0	false
+sleep 0	
+cv 1 3 1 28	
+cd 1 3 3139	
+---
+ct 3 0 44	
+val 3 0	nil
+cv 2 3 1 72	
+cd 11 3 12	
+show 3	err=nil cause=nil done=0 dl=44
+sleep 17	
+sleep 17	
+val 0 1	nil
+sleep 28	
+timer 4 100	
+timer 4 0	
+sleep 1	
+show 3	err=deadline cause=deadline done=1 dl=44
+sleep 2	
+ticker 2 1	
+cdc 4 0 62 12	
+ticker 2 3	
+cd 4 11 89	
+cc 2 0	
+sleep 26	
+timer 0 0	
+show 4	err=deadline cause=deadline done=1 dl=12
+sleep 2	
+cancelcause 4 14	
+sleep 100	
+kreset 2 10	
+cancelcause 11 11	
+cv 1 4 0 28	
+---
+ticker 3 1	
+sleep 10	
+sleep 14	
+cd 10 0 28	
+sleep 40	
+sleep 100	
+sleep 2	
+ticker 0 25	
+timer 2 5	
+krecv 0	none
+kstop 3	
+cc 1 0	
+timer 0 100	
+mk 3 1	
+cwc 2 10	
+val 2 0	nil
+treset 0 0	true
+cv 3 2 0 18	
+rnb 3	empty
+ticker 3 1	
+mk 1 1	
+kstop 3	
+snb 3 84	sent
+show 3	err=nil cause=nil done=0 dl=-1
+show 10	err=deadline cause=deadline done=1 dl=28
+krecv 3	none
+---
+sleep 10	
+sleep 3000	
+sleep 2	
+sleep 17	
+ticker 2 3	
+sleep 40	
+cwc 8 0	
+ticker 1 25	
+ticker 3 25	
+krecv 2	val@3032
+sleep 27	
+timer 0 5	
+sleep 3000	
+ccc 11 0	
+ccc 2 0	
+sleep 27	
+cancel 11	
+ct 10 8 11	
+kstop 3	
+krecv 3	none
+val 8 0	nil
+ccc 7 10	
+sleep 3000	
+cancelcause 10 14	
+sleep 27	
+---
+sleep 100	
+sleep 20	
+sleep 100	
+sleep 2	
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+cc 1 0	
+sleep 2	
+sleep 10	
+sleep 5	
+show 1	err=nil cause=nil done=0 dl=-1
+sleep 5	
+sleep 0	
+ccc 11 0	
+show 1	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 0	
+show 1	err=nil cause=nil done=0 dl=-1
+timer 4 100	
+sleep 3000	
+---
+mk 4 0	
+timer 1 5	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+cd 7 0 52	
+sleep 5	
+sleep 10	
+trecv 1	val@5
+ccc 10 0	
+sleep 5	
+treset 1 10	false
+sleep 10	
+close 4	ok
+len 4	0/0
+mk 0 0	
+sleep 0	
+sleep 5	
+cancel 7	
+tstop 1	true
+mk 1 1	
+sleep 10	
+trecv 1	none
+sleep 2	
+sleep 26	
+mk 2 3	
+snb 0 88	full
+sleep 5	
+sleep 0	
+sleep 0	
+cd 6 0 99	
+close 4	panic
+len 4	0/0
+---
+sleep 3000	
+sleep 23	
+cdc 7 0 3022 12	
+ccc 5 0	
+ct 1 5 45	
+timer 0 5	
+sleep 100	
+trecv 0	val@3028
+cancelcause 7 10	
+sleep 1	
+show 5	err=nil cause=nil done=0 dl=-1
+ticker 0 10	
+val 5 1	nil
+sleep 1	
+tstop 0	false
+sleep 3	
+trecv 0	none
+sleep 3000	
+ticker 1 25	
+val 1 2	nil
+sleep 17	
+---
+cv 1 0 0 70	
+sleep 24	
+sleep 100	
+cc 3 0	
+sleep 2	
+timer 1 1	
+ct 8 0 12	
+cv 7 1 1 94	
+cd 9 3 122	
+val 7 2	nil
+trecv 1	none
+show 0	err=nil cause=nil done=0 dl=-1
+timer 3 1	
+sleep 18	
+cancelcause 8 11	
+ccc 3 7	
+mk 2 0	
+timer 4 1	
+show 0	err=nil cause=nil done=0 dl=-1
+trecv 1	val@127
+sleep 2	
+sleep 17	
+tstop 1	false
+sleep 0	
+sleep 27	
+mk 0 1	
+cdc 11 0 244 13	
+sleep 5	
+---
+ccc 4 0	
+cv 6 0 2 81	
+timer 1 100	
+ct 8 4 49	
+sleep 19	
+sleep 3	
+show 4	err=nil cause=nil done=0 dl=-1
+sleep 2	
+timer 3 100	
+show 8	err=nil cause=nil done=0 dl=49
+sleep 5	
+treset 1 1	true
+cwc 6 6	
+val 4 0	nil
+mk 0 2	
+sleep 17	
+cd 8 6 52	
+ticker 1 25	
+mk 0 0	
+mk 2 0	
+sleep 17	
+trecv 1	val@30
+sleep 1	
+snb 0 41	full
+cc 5 0	
+show 6	err=nil cause=nil done=0 dl=-1
+sleep 0	
+show 5	err=nil cause=nil done=0 dl=-1
+show 5	err=nil cause=nil done=0 dl=-1
+ticker 1 10	
+---
+ticker 1 3	
+ticker 3 25	
+timer 4 25	
+ccc 3 0	
+tstop 4	true
+cwc 2 3	
+sleep 1	
+sleep 5	
+timer 2 5	
+cd 3 2 43	
+show 3	err=nil cause=nil done=0 dl=43
+sleep 40	
+cancel 3	
+sleep 9	
+sleep 2	
+tstop 4	false
+sleep 100	
+ct 11 3 4	
+cwc 11 3	
+kstop 3	
+show 2	err=nil cause=nil done=0 dl=-1
+ticker 0 10	
+ct 3 0 10	
+mk 0 1	
+show 11	err=nil cause=nil done=0 dl=-1
+ccc 8 3	
+timer 1 0	
+kstop 1	
+tstop 1	true
+cc 3 3	
+kstop 0	
+kreset 1 1	
+---
+sleep 1	
+sleep 5	
+sleep 2	
+timer 2 25	
+cv 7 0 1 77	
+sleep 19	
+ct 7 0 -4	
+sleep 0	
+sleep 10	
+sleep 17	
+sleep 3000	
+tstop 2	true
+cc 2 7	
+sleep 1	
+ticker 0 25	
+kstop 0	
+mk 0 0	
+ticker 2 1	
+close 0	ok
+len 0	0/0
+ticker 3 25	
+sleep 0	
+ticker 1 25	
+cwc 3 2	
+sleep 100	
+kstop 1	
+sleep 10	
+sleep 17	
+sleep 100	
+sleep 40	
+sleep 0	
+sleep 2	
+---
+mk 0 1	
+cwc 4 0	
+show 4	err=nil cause=nil done=0 dl=-1
+snb 0 76	sent
+mk 4 3	
+sleep 1	
+rnb 0	v76
+cwc 4 0	
+sleep 27	
+cv 11 4 0 37	
+mk 0 0	
+timer 2 5	
+ticker 2 25	
+rnb 0	empty
+ticker 2 1	
+close 0	ok
+len 0	0/0
+snb 0 29	closed
+krecv 2	none
+sleep 1	
+timer 0 1	
+sleep 2	
+sleep 18	
+timer 2 1	
+timer 3 1	
+sleep 17	
+sleep 9	
+snb 0 10	closed
+rnb 4	empty
+---
+ticker 3 3	
+sleep 10	
+sleep 15	
+ct 11 0 32	
+sleep 2	
+timer 0 25	
+sleep 3000	
+cdc 5 11 3061 14	
+show 5	err=deadline cause=deadline done=1 dl=57
+sleep 10	
+tstop 0	true
+tstop 0	false
+sleep 0	
+krecv 3	val@3
+sleep 27	
+timer 5 1	
+sleep 10	
+ticker 1 3	
+kstop 3	
+sleep 17	
+ticker 0 10	
+sleep 3000	
+cancel 11	
+sleep 40	
+---
+ct 8 0 32	
+val 8 1	nil
+sleep 15	
+sleep 3000	
+ticker 2 1	
+cwc 11 8	
+sleep 17	
+ticker 1 25	
+mk 0 0	
+ticker 0 25	
+sleep 3000	
+kstop 0	
+cwc 7 0	
+sleep 15	
+mk 2 3	
+ticker 0 10	
+sleep 28	
+rnb 0	empty
+cv 4 11 2 23	
+sleep 1	
+show 7	err=nil cause=nil done=0 dl=-1
+krecv 2	val@3016
+krecv 0	val@6057
+mk 3 0	
+ticker 2 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+sleep 17	
+sleep 2	
+---
+timer 3 5	
+cc 2 0	
+mk 4 3	
+ccc 7 0	
+cc 11 7	
+show 7	err=nil cause=nil done=0 dl=-1
+sleep 2	
+show 2	err=nil cause=nil done=0 dl=-1
+cwc 11 2	
+ccc 11 0	
+timer 1 100	
+ticker 3 10	
+trecv 3	none
+ticker 3 3	
+close 4	ok
+len 4	0/3
+sleep 3000	
+tstop 3	true
+sleep 27	
+rnb 4	closed
+sleep 3	
+cd 3 7 3054	
+ccc 10 3	
+cancelcause 3 14	
+timer 0 0	
+cancelcause 7 14	
+krecv 3	val@5
+mk 4 0	
+tstop 3	false
+krecv 3	none
+---
+sleep 5	
+mk 4 2	
+mk 4 0	
+cv 7 0 1 18	
+ticker 3 10	
+sleep 17	
+rnb 4	empty
+mk 2 2	
+sleep 5	
+ccc 10 7	
+cv 5 0 1 36	
+cc 4 0	
+cc 3 4	
+sleep 2	
+sleep 5	
+cancel 4	
+cwc 1 5	
+show 4	err=canceled cause=canceled done=1 dl=-1
+sleep 1	
+sleep 17	
+mk 4 0	
+val 7 1	18
+cd 11 4 51	
+sleep 10	
+cdc 10 11 70 10	
+mk 0 0	
+sleep 100	
+close 0	ok
+len 0	0/0
+---
+mk 1 2	
+sleep 7	
+sleep 40	
+snb 1 44	sent
+ticker 2 10	
+mk 1 0	
+sleep 28	
+ccc 8 0	
+krecv 2	val@57
+sleep 22	
+rnb 1	empty
+sleep 10	
+ticker 2 3	
+sleep 5	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 2	val@110
+sleep 40	
+sleep 3000	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 0 25	
+timer 3 0	
+sleep 10	
+---
+ticker 0 10	
+mk 2 0	
+mk 0 3	
+sleep 1	
+sleep 100	
+sleep 17	
+cc 6 0	
+sleep 10	
+ct 9 6 19	
+sleep 6	
+ccc 5 0	
+mk 2 1	
+sleep 21	
+sleep 2	
+krecv 0	val@10
+sleep 15	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 5	
+rnb 0	empty
+val 9 1	nil
+timer 2 10	
+ticker 1 1	
+sleep 3000	
+---
+sleep 17	
+cv 10 0 1 85	
+sleep 100	
+sleep 16	
+sleep 40	
+cdc 5 10 213 13	
+cancelcause 5 10	
+sleep 2	
+sleep 5	
+ticker 1 25	
+cwc 3 5	
+val 5 2	nil
+sleep 10	
+sleep 2	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 29	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 12	
+---
+sleep 10	
+sleep 10	
+ticker 3 3	
+ticker 0 3	
+kreset 0 25	
+mk 0 3	
+krecv 3	none
+sleep 3000	
+sleep 5	
+sleep 20	
+sleep 3000	
+cv 9 0 2 23	
+kreset 0 1	
+sleep 40	
+kreset 0 3	
+krecv 0	none
+close 0	ok
+len 0	0/3
+ct 9 0 12	
+---
+sleep 5	
+sleep 3000	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+cd 3 0 3014	
+show 3	err=deadline cause=deadline done=1 dl=3014
+ticker 0 10	
+sleep 12	
+mk 2 1	
+sleep 3000	
+sleep 10	
+sleep 10	
+ct 5 3 0	
+sleep 3000	
+mk 0 3	
+sleep 1	
+ccc 5 0	
+ct 7 3 30	
+sleep 2	
+sleep 21	
+sleep 14	
+ticker 0 3	
+cancelcause 7 12	
+close 2	ok
+len 2	0/1
+val 7 2	nil
+---
+ticker 3 10	
+ticker 2 1	
+krecv 2	none
+timer 2 0	
+sleep 7	
+kreset 2 1	
+tstop 2	true
+krecv 2	none
+timer 2 0	
+trecv 2	val@7
+sleep 10	
+trecv 2	none
+timer 4 10	
+kreset 2 10	
+mk 3 0	
+sleep 13	
+cdc 7 0 28 12	
+rnb 3	empty
+cv 8 7 2 31	
+sleep 0	
+mk 1 3	
+sleep 2	
+snb 1 63	sent
+kreset 2 1	
+cdc 10 7 93 13	
+---
+sleep 24	
+sleep 10	
+sleep 3000	
+ticker 2 25	
+timer 0 5	
+mk 2 2	
+treset 0 25	true
+sleep 8	
+krecv 2	none
+mk 2 0	
+trecv 0	none
+treset 0 25	true
+sleep 9	
+tstop 0	true
+timer 3 5	
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+cwc 6 0	
+sleep 100	
+sleep 2	
+mk 3 3	
+tstop 3	true
+mk 0 0	
+ct 3 6 34	
+sleep 100	
+rnb 0	empty
+sleep 5	
+trecv 3	none
+snb 0 87	full
+snb 0 99	full
+sleep 16	
+show 6	err=nil cause=nil done=0 dl=-1
+---
+ticker 3 1	
+krecv 3	none
+mk 1 0	
+sleep 40	
+sleep 100	
+krecv 3	val@1
+sleep 40	
+sleep 2	
+cwc 11 0	
+mk 0 3	
+sleep 10	
+sleep 10	
+sleep 15	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 2 10	
+sleep 20	
+ticker 2 3	
+snb 1 59	full
+sleep 8	
+mk 2 2	
+ticker 3 3	
+ticker 2 1	
+snb 0 2	sent
+sleep 27	
+close 1	ok
+len 1	0/0
+ct 9 11 17	
+snb 2 35	sent
+krecv 2	val@246
+sleep 0	
+---
+sleep 0	
+val 0 0	nil
+ticker 3 3	
+cdc 4 0 36 14	
+cc 11 0	
+sleep 5	
+ct 5 4 24	
+cdc 7 5 13 12	
+sleep 2	
+sleep 10	
+show 4	err=nil cause=nil done=0 dl=36
+cwc 2 4	
+timer 3 10	
+mk 0 0	
+sleep 26	
+kstop 3	
+trecv 3	val@27
+sleep 40	
+sleep 100	
+sleep 3000	
+snb 0 12	full
+cv 6 11 1 12	
+timer 5 100	
+treset 5 25	true
+ticker 2 25	
+snb 0 26	full
+kstop 2	
+sleep 15	
+cwc 1 0	
+ticker 1 3	
+timer 4 10	
+cd 7 2 3240	
+sleep 3	
+cancelcause 5 13	
+---
+cc 9 0	
+sleep 17	
+sleep 40	
+cancel 9	
+ticker 1 10	
+cv 4 0 1 26	
+ccc 4 4	
+ticker 2 25	
+sleep 100	
+ticker 1 1	
+krecv 1	none
+sleep 40	
+timer 3 10	
+sleep 29	
+sleep 1	
+sleep 10	
+trecv 3	val@207
+ticker 3 10	
+cancel 9	
+ticker 3 10	
+sleep 2	
+sleep 17	
+mk 4 0	
+trecv 3	none
+tstop 3	false
+sleep 5	
+close 4	ok
+len 4	0/0
+sleep 2	
+timer 5 25	
+ticker 2 25	
+---
+ticker 2 1	
+sleep 6	
+ct 11 0 25	
+sleep 15	
+sleep 10	
+show 11	err=deadline cause=deadline done=1 dl=31
+ticker 0 25	
+ticker 1 10	
+sleep 5	
+sleep 5	
+kreset 0 25	
+ticker 3 10	
+kreset 0 3	
+ct 10 11 42	
+krecv 2	val@1
+sleep 0	
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+show 10	err=deadline cause=deadline done=1 dl=31
+cc 9 11	
+cwc 9 0	
+sleep 4	
+show 11	err=deadline cause=deadline done=1 dl=31
+mk 2 0	
+sleep 100	
+mk 2 2	
+timer 3 25	
+cdc 2 11 314 13	
+cv 10 10 1 57	
+sleep 28	
+kstop 1	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+mk 4 1	
+sleep 1	
+cc 9 0	
+sleep 5	
+sleep 2	
+snb 4 94	sent
+sleep 5	
+ccc 11 9	
+ticker 1 1	
+sleep 2	
+kstop 1	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+sleep 17	
+mk 4 3	
+ticker 0 3	
+sleep 100	
+mk 1 3	
+mk 0 0	
+snb 1 1	sent
+mk 4 0	
+sleep 3000	
+kstop 1	
+timer 5 5	
+sleep 5	
+mk 3 0	
+---
+cdc 8 0 4 12	
+cc 5 0	
+ticker 2 3	
+mk 4 2	
+sleep 3000	
+ticker 0 3	
+sleep 17	
+krecv 2	val@3
+sleep 8	
+mk 2 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 15	
+sleep 16	
+close 2	ok
+len 2	0/0
+cancel 5	
+cv 6 8 2 0	
+snb 4 72	sent
+show 8	err=deadline cause=e12 done=1 dl=4
+sleep 10	
+sleep 100	
+sleep 10	
+mk 2 1	
+ct 6 6 8	
+timer 4 10	
+tstop 4	true
+---
+ct 10 0 9	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 23	
+timer 4 10	
+ccc 5 10	
+treset 4 5	true
+sleep 3000	
+ticker 0 10	
+sleep 29	
+show 10	err=deadline cause=deadline done=1 dl=9
+tstop 4	true
+val 5 1	nil
+tstop 4	false
+ct 8 10 54	
+sleep 22	
+sleep 2	
+kstop 0	
+sleep 100	
+sleep 3000	
+ticker 1 1	
+cwc 7 10	
+mk 2 3	
+---
+sleep 14	
+sleep 17	
+sleep 14	
+ct 9 0 13	
+cv 9 0 2 60	
+ticker 2 1	
+sleep 21	
+sleep 14	
+ticker 2 3	
+timer 1 1	
+sleep 23	
+val 0 1	nil
+sleep 0	
+trecv 1	val@81
+---
+sleep 100	
+mk 2 0	
+close 2	ok
+len 2	0/0
+sleep 4	
+cdc 6 0 167 13	
+show 6	err=nil cause=nil done=0 dl=167
+sleep 28	
+cc 10 6	
+sleep 22	
+sleep 11	
+mk 4 0	
+snb 4 21	full
+timer 4 25	
+show 10	err=nil cause=nil done=0 dl=167
+cd 2 10 199	
+trecv 4	none
+ticker 3 10	
+sleep 3000	
+sleep 7	
+sleep 40	
+timer 1 5	
+show 0	err=nil cause=nil done=0 dl=-1
+rnb 2	closed
+trecv 4	val@190
+ticker 2 10	
+---
+ct 6 0 30	
+sleep 5	
+cdc 4 0 35 13	
+sleep 17	
+cancelcause 6 13	
+sleep 3000	
+ccc 7 0	
+sleep 3000	
+mk 4 0	
+sleep 100	
+show 6	err=canceled cause=canceled done=1 dl=30
+show 6	err=canceled cause=canceled done=1 dl=30
+sleep 14	
+sleep 17	
+sleep 20	
+sleep 100	
+mk 3 0	
+sleep 4	
+sleep 0	
+sleep 100	
+sleep 3000	
+rnb 4	empty
+sleep 17	
+rnb 4	empty
+mk 2 0	
+sleep 0	
+sleep 26	
+ticker 1 1	
+cv 8 4 1 76	
+sleep 14	
+---
+cd 6 0 37	
+mk 0 3	
+show 6	err=nil cause=nil done=0 dl=37
+val 6 0	nil
+sleep 40	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 1 0	
+ticker 1 1	
+sleep 10	
+kstop 1	
+sleep 12	
+cancel 6	
+krecv 1	none
+sleep 100	
+cc 4 6	
+sleep 3000	
+mk 2 1	
+timer 3 25	
+---
+sleep 18	
+sleep 26	
+timer 1 0	
+ticker 2 10	
+mk 3 0	
+sleep 3	
+cc 5 0	
+cwc 3 5	
+sleep 12	
+cv 9 5 2 34	
+sleep 29	
+snb 3 65	full
+timer 1 5	
+ccc 4 0	
+sleep 1	
+timer 3 0	
+ticker 3 1	
+trecv 1	none
+sleep 26	
+tstop 3	true
+krecv 2	val@54
+ct 1 0 40	
+sleep 100	
+---
+mk 1 3	
+ticker 1 25	
+sleep 100	
+sleep 11	
+timer 2 100	
+mk 3 2	
+cdc 7 0 140 14	
+kreset 1 3	
+mk 3 0	
+snb 3 42	full
+snb 3 47	full
+cd 6 7 132	
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 8	
+ccc 8 0	
+val 0 0	nil
+snb 3 43	full
+cwc 7 8	
+sleep 8	
+krecv 1	val@114
+timer 5 5	
+trecv 5	none
+trecv 2	none
+sleep 3000	
+sleep 40	
+snb 3 2	full
+sleep 2	
+krecv 1	val@147
+mk 1 0	
+---
+mk 1 0	
+timer 0 1	
+ticker 3 25	
+trecv 0	none
+sleep 11	
+mk 2 0	
+sleep 2	
+cdc 7 0 36 12	
+sleep 24	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 27	
+snb 2 93	full
+cwc 6 0	
+sleep 6	
+kstop 3	
+sleep 0	
+kstop 3	
+rnb 2	empty
+timer 4 25	
+sleep 17	
+val 6 1	nil
+tstop 0	true
+snb 2 65	full
+sleep 7	
+sleep 4	
+---
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+ct 8 0 16	
+sleep 40	
+ticker 2 25	
+sleep 2	
+mk 0 2	
+ct 3 8 13	
+cc 11 3	
+timer 3 100	
+sleep 28	
+sleep 3000	
+sleep 17	
+show 11	err=deadline cause=deadline done=1 dl=116
+ticker 1 1	
+timer 1 1	
+sleep 0	
+mk 0 1	
+rnb 0	empty
+sleep 19	
+kreset 2 3	
+---
+sleep 40	
+cc 11 0	
+sleep 0	
+timer 3 10	
+sleep 20	
+cwc 1 11	
+sleep 17	
+mk 0 2	
+ccc 4 0	
+sleep 17	
+show 11	err=nil cause=nil done=0 dl=-1
+sleep 27	
+mk 4 3	
+cc 5 0	
+close 4	ok
+len 4	0/3
+show 5	err=nil cause=nil done=0 dl=-1
+mk 2 3	
+cd 8 11 140	
+sleep 8	
+show 0	err=nil cause=nil done=0 dl=-1
+show 8	err=nil cause=nil done=0 dl=140
+mk 3 3	
+ticker 3 3	
+mk 0 0	
+sleep 3000	
+show 11	err=nil cause=nil done=0 dl=-1
+snb 4 11	closed
+krecv 3	val@132
+treset 3 25	true
+trecv 3	none
+show 11	err=nil cause=nil done=0 dl=-1
+close 3	ok
+len 3	0/3
+ticker 0 25	
+---
+ticker 0 25	
+sleep 1	
+sleep 3000	
+sleep 40	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 2 1	
+timer 0 1	
+sleep 0	
+tstop 0	true
+cwc 4 0	
+sleep 0	
+cv 7 4 1 53	
+show 4	err=nil cause=nil done=0 dl=-1
+mk 2 0	
+cwc 2 0	
+sleep 23	
+sleep 2	
+sleep 2	
+ticker 2 3	
+sleep 2	
+timer 3 100	
+ticker 2 3	
+sleep 2	
+mk 0 3	
+kreset 0 1	
+krecv 2	none
+ct 3 0 46	
+kstop 2	
+snb 0 15	sent
+---
+sleep 27	
+cc 1 0	
+timer 0 1	
+mk 3 1	
+show 1	err=nil cause=nil done=0 dl=-1
+sleep 1	
+sleep 0	
+sleep 2	
+ccc 4 0	
+mk 4 1	
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 11 1	
+sleep 3000	
+tstop 0	true
+snb 4 65	sent
+cc 4 11	
+ticker 2 3	
+sleep 14	
+timer 5 0	
+show 4	err=nil cause=nil done=0 dl=-1
+ticker 0 3	
+sleep 3000	
+show 4	err=nil cause=nil done=0 dl=-1
+krecv 0	val@3047
+mk 1 0	
+rnb 4	v65
+---
+timer 4 10	
+mk 0 1	
+show 0	err=nil cause=nil done=0 dl=-1
+trecv 4	none
+sleep 1	
+sleep 10	
+timer 3 10	
+sleep 40	
+timer 5 5	
+mk 3 3	
+sleep 2	
+snb 3 79	sent
+sleep 0	
+tstop 3	true
+ticker 0 10	
+cc 3 0	
+sleep 14	
+sleep 5	
+timer 2 25	
+timer 1 25	
+sleep 0	
+ticker 2 25	
+krecv 2	none
+cwc 4 0	
+sleep 17	
+cancelcause 3 14	
+sleep 1	
+cwc 2 3	
+trecv 3	none
+---
+mk 1 0	
+timer 5 10	
+cdc 7 0 4 13	
+cdc 4 0 60 14	
+ticker 1 25	
+show 7	err=nil cause=nil done=0 dl=4
+timer 1 0	
+tstop 5	true
+sleep 28	
+show 0	err=nil cause=nil done=0 dl=-1
+close 1	ok
+len 1	0/0
+ticker 1 25	
+sleep 100	
+mk 1 3	
+tstop 5	false
+trecv 5	none
+trecv 5	none
+timer 5 5	
+sleep 5	
+sleep 17	
+kreset 1 1	
+mk 1 2	
+ct 9 4 1	
+---
+sleep 7	
+mk 0 1	
+sleep 17	
+sleep 5	
+mk 1 3	
+cc 9 0	
+ct 10 0 49	
+show 10	err=nil cause=nil done=0 dl=78
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+sleep 100	
+sleep 1	
+ccc 8 9	
+sleep 5	
+ticker 2 3	
+show 8	err=nil cause=nil done=0 dl=-1
+kreset 2 1	
+cwc 6 10	
+cc 2 6	
+val 8 2	nil
+krecv 2	none
+ticker 0 25	
+sleep 100	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 2 100	
+ticker 1 10	
+timer 3 10	
+show 10	err=deadline cause=deadline done=1 dl=78
+sleep 0	
+---
+sleep 17	
+cd 3 0 76	
+cd 3 3 30	
+ticker 0 1	
+show 3	err=nil cause=nil done=0 dl=30
+sleep 100	
+kreset 0 1	
+sleep 9	
+cwc 10 3	
+val 3 0	nil
+sleep 6	
+krecv 0	val@118
+val 10 2	nil
+ticker 2 25	
+sleep 26	
+show 10	err=nil cause=nil done=0 dl=-1
+krecv 0	val@133
+sleep 0	
+ct 4 0 -1	
+krecv 2	val@157
+show 3	err=deadline cause=deadline done=1 dl=30
+sleep 5	
+timer 0 1	
+mk 4 2	
+show 10	err=nil cause=nil done=0 dl=-1
+ct 1 4 21	
+sleep 3	
+krecv 2	none
+cancelcause 1 14	
+trecv 0	val@164
+sleep 27	
+timer 5 100	
+---
+timer 1 1	
+tstop 1	true
+cd 11 0 39	
+sleep 8	
+sleep 7	
+sleep 5	
+sleep 1	
+cdc 2 0 80 14	
+ticker 2 25	
+cwc 2 11	
+cancel 11	
+sleep 3000	
+cc 8 0	
+timer 1 1	
+sleep 17	
+sleep 19	
+sleep 15	
+tstop 1	true
+cwc 6 2	
+show 6	err=nil cause=nil done=0 dl=-1
+mk 1 0	
+cc 4 2	
+sleep 40	
+sleep 5	
+sleep 40	
+ticker 2 10	
+trecv 1	none
+sleep 2	
+kreset 2 1	
+---
+ticker 3 3	
+sleep 40	
+timer 2 100	
+ccc 6 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+sleep 26	
+mk 2 0	
+sleep 16	
+mk 1 0	
+close 1	ok
+len 1	0/0
+cwc 11 0	
+sleep 3000	
+mk 0 1	
+ticker 0 10	
+cc 1 0	
+trecv 2	val@140
+timer 2 10	
+---
+sleep 0	
+sleep 27	
+ticker 3 3	
+cc 1 0	
+cancel 1	
+mk 2 0	
+snb 2 21	full
+sleep 0	
+kreset 3 1	
+mk 0 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 8	
+timer 5 1	
+kstop 3	
+krecv 3	none
+cd 10 0 82	
+treset 5 100	true
+tstop 5	true
+snb 2 94	full
+sleep 5	
+sleep 10	
+ticker 2 3	
+sleep 20	
+sleep 1	
+---
+sleep 3000	
+sleep 15	
+ccc 9 0	
+show 9	err=nil cause=nil done=0 dl=-1
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 23	
+ct 6 9 13	
+ticker 0 1	
+sleep 20	
+sleep 17	
+krecv 0	val@3039
+sleep 1	
+sleep 0	
+kstop 0	
+krecv 0	none
+val 9 0	nil
+ct 2 6 22	
+sleep 17	
+cdc 11 6 3148 12	
+sleep 14	
+timer 2 0	
+sleep 100	
+krecv 0	none
+sleep 1	
+sleep 28	
+show 2	err=deadline cause=deadline done=1 dl=3051
+sleep 1	
+---
+timer 3 25	
+sleep 0	
+cdc 9 0 45 14	
+sleep 19	
+mk 0 0	
+timer 4 0	
+sleep 1	
+mk 3 0	
+cc 8 0	
+ct 10 8 30	
+sleep 3	
+timer 0 10	
+sleep 10	
+show 9	err=nil cause=nil done=0 dl=45
+show 9	err=nil cause=nil done=0 dl=45
+show 8	err=nil cause=nil done=0 dl=-1
+timer 3 1	
+sleep 17	
+sleep 1	
+sleep 5	
+ticker 3 3	
+sleep 27	
+trecv 0	val@33
+show 8	err=nil cause=nil done=0 dl=-1
+sleep 2	
+treset 4 5	true
+cancelcause 9 10	
+sleep 21	
+snb 0 92	full
+sleep 3000	
+cc 2 0	
+timer 4 1	
+cancel 10	
+timer 2 0	
+---
+sleep 40	
+sleep 17	
+mk 2 3	
+timer 4 100	
+mk 4 1	
+snb 4 43	sent
+ticker 3 1	
+sleep 26	
+mk 3 1	
+sleep 40	
+sleep 5	
+ticker 1 1	
+timer 2 10	
+trecv 2	none
+timer 2 10	
+kreset 1 3	
+mk 1 0	
+timer 3 10	
+krecv 3	val@58
+trecv 2	none
+ticker 0 10	
+krecv 0	none
+rnb 4	v43
+timer 0 5	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 1 0	
+---
+sleep 3000	
+sleep 5	
+sleep 3000	
+cd 11 0 6035	
+sleep 1	
+cdc 3 11 6021 13	
+timer 0 0	
+sleep 2	
+ct 7 3 22	
+cancel 3	
+show 7	err=canceled cause=canceled done=1 dl=6021
+sleep 1	
+sleep 17	
+treset 0 0	true
+sleep 40	
+show 3	err=canceled cause=canceled done=1 dl=6021
+mk 2 0	
+mk 0 1	
+show 11	err=deadline cause=deadline done=1 dl=6035
+show 0	err=nil cause=nil done=0 dl=-1
+show 11	err=deadline cause=deadline done=1 dl=6035
+snb 2 70	full
+ct 3 11 10	
+sleep 10	
+sleep 1	
+val 3 1	nil
+sleep 1	
+---
+mk 0 0	
+sleep 2	
+cd 3 0 61	
+rnb 0	empty
+ccc 11 3	
+sleep 1	
+sleep 29	
+sleep 3000	
+ticker 0 25	
+sleep 17	
+cdc 11 11 3102 13	
+timer 4 5	
+sleep 17	
+timer 2 5	
+ccc 3 11	
+cv 11 11 0 84	
+timer 1 5	
+cdc 8 11 3127 10	
+sleep 100	
+ticker 0 1	
+ticker 0 3	
+trecv 2	val@3071
+kstop 0	
+tstop 4	true
+tstop 1	true
+treset 1 25	false
+cd 8 3 3215	
+trecv 4	none
+val 3 2	nil
+cwc 6 11	
+---
+ticker 2 1	
+mk 1 2	
+kstop 2	
+sleep 1	
+sleep 5	
+sleep 21	
+snb 1 81	sent
+sleep 10	
+sleep 2	
+sleep 6	
+sleep 3	
+mk 2 2	
+snb 2 98	sent
+kreset 2 10	
+val 0 2	nil
+timer 2 1	
+sleep 10	
+snb 1 96	sent
+sleep 3000	
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+sleep 9	
+cv 4 0 0 34	
+timer 4 100	
+timer 0 25	
+ccc 11 0	
+sleep 5	
+sleep 5	
+trecv 4	none
+sleep 3000	
+ct 1 4 50	
+mk 4 0	
+rnb 4	empty
+ticker 0 3	
+cwc 10 0	
+sleep 40	
+mk 2 1	
+trecv 4	val@109
+krecv 0	val@3022
+show 10	err=nil cause=nil done=0 dl=-1
+close 4	ok
+len 4	0/0
+mk 1 2	
+rnb 2	empty
+sleep 25	
+close 1	ok
+len 1	0/2
+show 1	err=deadline cause=deadline done=1 dl=3069
+snb 1 75	closed
+cd 1 0 3112	
+sleep 5	
+treset 0 1	true
+show 10	err=nil cause=nil done=0 dl=-1
+sleep 10	
+ccc 10 10	
+sleep 10	
+---
+timer 5 100	
+sleep 40	
+sleep 1	
+mk 4 1	
+cc 3 0	
+sleep 2	
+mk 4 0	
+ct 3 3 41	
+sleep 0	
+tstop 5	true
+tstop 5	false
+sleep 3000	
+sleep 1	
+sleep 5	
+snb 4 94	full
+ticker 0 25	
+timer 2 10	
+close 4	ok
+len 4	0/0
+krecv 0	none
+mk 4 0	
+timer 4 25	
+ccc 6 3	
+tstop 4	true
+mk 2 0	
+tstop 5	false
+sleep 100	
+mk 3 0	
+sleep 40	
+sleep 2	
+show 3	err=deadline cause=deadline done=1 dl=84
+cancelcause 3 11	
+sleep 100	
+sleep 2	
+tstop 5	false
+---
+sleep 7	
+cd 1 0 63	
+sleep 0	
+mk 4 3	
+ct 7 0 7	
+sleep 3000	
+sleep 10	
+ticker 3 10	
+ccc 11 7	
+kreset 3 10	
+sleep 17	
+timer 4 1	
+rnb 4	empty
+sleep 100	
+ticker 3 1	
+sleep 25	
+trecv 4	val@3035
+krecv 3	val@3135
+cancel 7	
+sleep 40	
+sleep 3000	
+kstop 3	
+---
+cdc 9 0 9 12	
+mk 1 2	
+ct 2 9 -2	
+ccc 7 0	
+sleep 11	
+mk 0 3	
+sleep 100	
+sleep 10	
+close 1	ok
+len 1	0/2
+ccc 7 9	
+mk 3 0	
+sleep 14	
+cv 8 9 2 63	
+show 8	err=deadline cause=e12 done=1 dl=9
+mk 4 3	
+cdc 10 0 165 10	
+sleep 1	
+ct 8 8 9	
+show 8	err=deadline cause=e12 done=1 dl=9
+ticker 3 25	
+cv 1 7 2 36	
+mk 0 1	
+mk 0 0	
+snb 1 27	closed
+sleep 3000	
+sleep 5	
+sleep 5	
+close 4	ok
+len 4	0/3
+show 10	err=deadline cause=e10 done=1 dl=165
+sleep 40	
+close 3	ok
+len 3	0/0
+sleep 27	
+---
+sleep 0	
+sleep 100	
+sleep 5	
+sleep 5	
+ccc 1 0	
+sleep 18	
+ticker 1 3	
+ticker 2 1	
+sleep 1	
+sleep 40	
+cd 11 0 172	
+mk 0 2	
+krecv 2	val@129
+kstop 1	
+show 1	err=nil cause=nil done=0 dl=-1
+ticker 3 1	
+mk 1 1	
+cc 3 1	
+cdc 7 3 224 12	
+timer 3 100	
+sleep 100	
+timer 2 5	
+ccc 7 1	
+---
+timer 3 0	
+sleep 16	
+timer 3 5	
+sleep 6	
+cdc 10 0 36 14	
+cc 3 10	
+sleep 5	
+cd 7 0 23	
+tstop 3	true
+tstop 3	false
+sleep 4	
+show 3	err=nil cause=nil done=0 dl=36
+sleep 100	
+cancel 10	
+ticker 2 3	
+sleep 1	
+cc 2 7	
+ticker 0 25	
+sleep 5	
+show 2	err=deadline cause=deadline done=1 dl=23
+ccc 7 10	
+sleep 1	
+mk 1 1	
+cdc 7 0 141 13	
+krecv 2	val@134
+show 3	err=deadline cause=e14 done=1 dl=36
+show 2	err=deadline cause=deadline done=1 dl=23
+krecv 0	none
+---
+timer 2 25	
+sleep 12	
+ccc 8 0	
+sleep 100	
+cancelcause 8 14	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 25	
+cc 1 0	
+ticker 2 25	
+sleep 5	
+timer 5 5	
+treset 5 25	true
+sleep 100	
+sleep 10	
+sleep 40	
+timer 3 25	
+timer 5 25	
+sleep 1	
+tstop 2	true
+tstop 5	true
+sleep 0	
+show 8	err=canceled cause=e14 done=1 dl=-1
+tstop 2	false
+---
+sleep 100	
+timer 5 100	
+ticker 3 1	
+timer 3 1	
+cdc 7 0 163 13	
+cdc 6 7 135 14	
+sleep 2	
+sleep 17	
+show 7	err=nil cause=nil done=0 dl=163
+ticker 0 10	
+timer 0 10	
+sleep 3000	
+cancel 6	
+kreset 3 25	
+timer 1 5	
+ticker 3 1	
+sleep 40	
+cancel 6	
+trecv 1	val@3124
+kreset 3 3	
+trecv 0	val@129
+tstop 0	false
+tstop 1	false
+trecv 0	none
+krecv 0	val@129
+show 6	err=deadline cause=e14 done=1 dl=135
+cd 11 7 3178	
+ticker 3 1	
+---
+mk 0 0	
+ccc 10 0	
+cc 1 0	
+mk 0 1	
+sleep 40	
+ticker 2 1	
+ticker 0 3	
+timer 1 1	
+ticker 0 3	
+ticker 3 25	
+sleep 10	
+cancelcause 1 11	
+sleep 13	
+sleep 0	
+ticker 3 10	
+rnb 0	empty
+kreset 0 3	
+krecv 3	none
+cd 10 1 59	
+sleep 3000	
+ticker 0 25	
+sleep 40	
+cdc 9 1 3107 13	
+kreset 3 3	
+ticker 1 3	
+val 0 0	nil
+krecv 2	val@41
+sleep 17	
+krecv 0	val@3088
+mk 3 3	
+sleep 5	
+---
+sleep 0	
+timer 0 1	
+sleep 17	
+sleep 10	
+sleep 1	
+ct 8 0 18	
+cv 4 8 1 24	
+show 8	err=nil cause=nil done=0 dl=46
+show 8	err=nil cause=nil done=0 dl=46
+sleep 4	
+timer 1 0	
+sleep 5	
+cdc 1 8 78 10	
+sleep 100	
+val 0 1	nil
+show 4	err=deadline cause=deadline done=1 dl=46
+mk 0 0	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 5 10	
+show 1	err=deadline cause=deadline done=1 dl=46
+sleep 1	
+show 1	err=deadline cause=deadline done=1 dl=46
+rnb 0	empty
+---
+ct 1 0 24	
+sleep 1	
+cdc 3 1 35 11	
+cancel 3	
+show 3	err=canceled cause=canceled done=1 dl=24
+sleep 2	
+ticker 1 10	
+krecv 1	none
+kreset 1 25	
+timer 3 100	
+krecv 1	none
+krecv 1	none
+val 1 0	nil
+ticker 3 10	
+val 3 0	nil
+mk 0 3	
+val 1 1	nil
+mk 3 0	
+krecv 3	none
+cancel 3	
+cc 8 1	
+cancelcause 3 11	
+rnb 3	empty
+mk 4 3	
+mk 2 1	
+timer 0 5	
+---
+sleep 100	
+mk 0 0	
+sleep 3000	
+timer 2 10	
+sleep 0	
+snb 0 43	full
+sleep 0	
+sleep 2	
+ccc 2 0	
+cc 7 2	
+sleep 20	
+show 7	err=nil cause=nil done=0 dl=-1
+sleep 100	
+cancel 7	
+show 7	err=canceled cause=canceled done=1 dl=-1
+timer 2 10	
+sleep 1	
+sleep 1	
+sleep 100	
+sleep 0	
+snb 0 15	full
+cc 3 7	
+sleep 3000	
+---
+val 0 2	nil
+ticker 2 25	
+sleep 3000	
+krecv 2	val@25
+sleep 4	
+ticker 3 10	
+val 0 1	nil
+cdc 10 0 3014 14	
+kreset 2 25	
+sleep 40	
+sleep 40	
+mk 1 3	
+show 10	err=deadline cause=e14 done=1 dl=3014
+kstop 3	
+mk 0 0	
+sleep 1	
+ct 7 0 -4	
+mk 0 0	
+sleep 5	
+sleep 6	
+show 10	err=deadline cause=e14 done=1 dl=3014
+sleep 0	
+cc 10 7	
+val 7 1	nil
+sleep 0	
+---
+sleep 19	
+sleep 15	
+ticker 1 25	
+sleep 1	
+sleep 24	
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+timer 5 1	
+krecv 1	val@59
+sleep 40	
+sleep 6	
+cdc 3 0 137 13	
+sleep 3000	
+timer 4 100	
+mk 4 0	
+krecv 1	val@84
+sleep 1	
+rnb 4	empty
+rnb 4	empty
+cv 9 3 2 34	
+timer 2 25	
+show 9	err=deadline cause=e13 done=1 dl=137
+sleep 40	
+sleep 17	
+krecv 1	val@3109
+sleep 27	
+---
+sleep 40	
+cwc 4 0	
+sleep 0	
+ct 2 0 51	
+timer 4 10	
+mk 1 2	
+trecv 4	none
+timer 2 25	
+val 0 1	nil
+tstop 4	true
+sleep 0	
+ct 4 0 21	
+sleep 1	
+ccc 11 4	
+ticker 0 3	
+timer 2 25	
+sleep 17	
+show 4	err=nil cause=nil done=0 dl=61
+mk 0 0	
+sleep 5	
+sleep 1	
+ccc 4 0	
+cd 2 11 94	
+---
+mk 4 0	
+ticker 3 25	
+sleep 0	
+kreset 3 10	
+sleep 24	
+sleep 3000	
+kreset 3 10	
+mk 1 3	
+timer 4 25	
+sleep 17	
+snb 4 1	full
+tstop 4	true
+snb 4 41	full
+cc 11 0	
+sleep 15	
+ticker 2 1	
+sleep 29	
+timer 5 100	
+ccc 3 11	
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 3 3	
+snb 1 32	sent
+sleep 3000	
+krecv 2	val@3057
+sleep 15	
+ct 1 3 48	
+sleep 17	
+show 3	err=nil cause=nil done=0 dl=-1
+cancel 3	
+---
+cv 3 0 0 58	
+sleep 22	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 7	
+sleep 2	
+cc 6 3	
+timer 4 1	
+sleep 1	
+show 3	err=nil cause=nil done=0 dl=-1
+sleep 5	
+cwc 10 3	
+sleep 19	
+sleep 40	
+sleep 17	
+sleep 18	
+sleep 0	
+sleep 20	
+sleep 0	
+---
+sleep 40	
+cwc 9 0	
+timer 0 5	
+sleep 0	
+mk 4 3	
+sleep 3000	
+mk 2 0	
+tstop 0	true
+mk 0 1	
+tstop 0	false
+snb 2 18	full
+close 4	ok
+len 4	0/3
+close 2	ok
+len 2	0/0
+sleep 100	
+ct 3 9 -3	
+sleep 1	
+rnb 4	closed
+show 9	err=nil cause=nil done=0 dl=-1
+cd 10 9 3161	
+ticker 3 1	
+timer 0 10	
+mk 4 1	
+mk 2 3	
+sleep 17	
+krecv 3	val@3142
+krecv 3	none
+sleep 17	
+mk 3 0	
+---
+sleep 2	
+sleep 17	
+cv 6 0 2 18	
+timer 3 10	
+sleep 18	
+ticker 2 10	
+sleep 3000	
+kreset 2 3	
+krecv 2	none
+cc 2 6	
+mk 4 3	
+cdc 1 2 3045 10	
+mk 1 0	
+sleep 10	
+cd 3 6 3072	
+sleep 3000	
+trecv 3	val@29
+cv 3 3 2 6	
+sleep 21	
+kstop 2	
+sleep 1	
+sleep 40	
+snb 4 63	sent
+cwc 6 3	
+cwc 2 0	
+show 2	err=nil cause=nil done=0 dl=-1
+snb 1 35	full
+krecv 2	none
+mk 1 1	
+cdc 7 1 6112 13	
+sleep 4	
+---
+cwc 5 0	
+sleep 1	
+sleep 0	
+timer 5 25	
+cv 8 0 0 62	
+sleep 13	
+trecv 5	none
+ticker 1 3	
+mk 4 2	
+mk 4 0	
+treset 5 10	true
+krecv 1	none
+kstop 1	
+trecv 5	none
+show 0	err=nil cause=nil done=0 dl=-1
+show 5	err=nil cause=nil done=0 dl=-1
+ticker 3 3	
+show 8	err=nil cause=nil done=0 dl=-1
+sleep 100	
+val 0 0	nil
+sleep 2	
+sleep 3000	
+timer 1 100	
+trecv 1	none
+tstop 5	true
+ccc 6 0	
+show 5	err=nil cause=nil done=0 dl=-1
+sleep 40	
+treset 5 10	false
+mk 2 0	
+rnb 4	empty
+timer 5 1	
+sleep 0	
+krecv 3	val@17
+sleep 2	
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 22	
+sleep 5	
+cdc 4 0 37 12	
+ticker 2 25	
+cwc 5 0	
+sleep 23	
+sleep 100	
+cd 2 0 199	
+mk 0 0	
+mk 2 3	
+cd 2 2 175	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+show 2	err=nil cause=nil done=0 dl=175
+snb 0 96	full
+sleep 16	
+snb 2 73	sent
+mk 2 0	
+sleep 3	
+rnb 2	empty
+ticker 3 3	
+close 0	ok
+len 0	0/0
+krecv 3	none
+sleep 2	
+sleep 3000	
+sleep 0	
+close 2	ok
+len 2	0/0
+mk 4 0	
+sleep 10	
+timer 3 10	
+---
+sleep 11	
+sleep 17	
+timer 1 100	
+sleep 1	
+mk 4 0	
+sleep 27	
+mk 4 0	
+sleep 1	
+sleep 9	
+sleep 2	
+close 4	ok
+len 4	0/0
+sleep 14	
+sleep 5	
+close 4	panic
+len 4	0/0
+mk 4 0	
+sleep 5	
+ccc 1 0	
+trecv 1	none
+close 4	ok
+len 4	0/0
+rnb 4	closed
+---
+mk 4 1	
+sleep 2	
+sleep 18	
+sleep 3000	
+mk 3 2	
+sleep 0	
+sleep 17	
+mk 0 2	
+show 0	err=nil cause=nil done=0 dl=-1
+ct 9 0 12	
+sleep 29	
+sleep 1	
+rnb 4	empty
+sleep 1	
+sleep 3000	
+snb 4 43	sent
+cv 6 9 1 44	
+snb 0 30	sent
+mk 3 2	
+show 6	err=deadline cause=deadline done=1 dl=3049
+mk 2 1	
+timer 2 100	
+sleep 1	
+rnb 2	empty
+sleep 5	
+sleep 11	
+sleep 3000	
+mk 4 0	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+sleep 40	
+sleep 10	
+cd 8 0 68	
+cdc 7 8 76 14	
+sleep 17	
+sleep 2	
+timer 3 10	
+cancelcause 8 11	
+sleep 20	
+sleep 20	
+ccc 9 7	
+sleep 2	
+ticker 0 25	
+ticker 1 1	
+timer 3 0	
+sleep 0	
+krecv 1	none
+ticker 1 10	
+sleep 0	
+sleep 13	
+sleep 10	
+cc 4 8	
+sleep 12	
+sleep 1	
+---
+mk 4 0	
+sleep 3000	
+sleep 23	
+sleep 13	
+sleep 0	
+sleep 100	
+sleep 27	
+cc 2 0	
+sleep 2	
+sleep 100	
+timer 0 10	
+tstop 0	true
+sleep 19	
+sleep 1	
+sleep 40	
+sleep 1	
+sleep 0	
+cv 3 2 0 14	
+cwc 1 0	
+sleep 1	
+---
+sleep 2	
+sleep 100	
+sleep 5	
+sleep 40	
+sleep 17	
+ticker 3 10	
+ccc 6 0	
+timer 5 1	
+sleep 17	
+mk 4 0	
+sleep 10	
+sleep 25	
+kstop 3	
+trecv 5	val@165
+mk 4 1	
+show 0	err=nil cause=nil done=0 dl=-1
+kreset 3 3	
+ticker 1 1	
+sleep 2	
+sleep 28	
+tstop 5	false
+sleep 3000	
+mk 4 1	
+timer 2 5	
+sleep 5	
+cwc 1 0	
+sleep 1	
+ticker 3 10	
+---
+sleep 22	
+sleep 21	
+sleep 12	
+sleep 22	
+sleep 2	
+cdc 10 0 139 10	
+show 0	err=nil cause=nil done=0 dl=-1
+cdc 8 0 108 14	
+sleep 11	
+sleep 13	
+timer 0 100	
+show 8	err=nil cause=nil done=0 dl=108
+mk 0 0	
+ticker 1 1	
+sleep 1	
+sleep 26	
+show 8	err=deadline cause=e14 done=1 dl=108
+cwc 3 10	
+ticker 3 25	
+sleep 26	
+krecv 3	val@155
+sleep 17	
+show 3	err=nil cause=nil done=0 dl=-1
+show 3	err=nil cause=nil done=0 dl=-1
+kstop 3	
+cd 3 3 193	
+sleep 10	
+close 0	ok
+len 0	0/0
+cd 7 3 246	
+sleep 40	
+mk 2 1	
+---
+sleep 40	
+sleep 0	
+cdc 5 0 36 13	
+cd 3 0 53	
+sleep 2	
+sleep 4	
+cd 5 0 96	
+sleep 5	
+timer 4 100	
+timer 4 1	
+cc 3 0	
+tstop 4	true
+mk 1 2	
+cv 11 0 1 28	
+tstop 4	false
+sleep 40	
+sleep 2	
+mk 3 2	
+ccc 4 0	
+---
+ticker 1 1	
+sleep 5	
+mk 0 3	
+cd 8 0 23	
+kstop 1	
+mk 2 0	
+ticker 3 25	
+show 8	err=nil cause=nil done=0 dl=23
+ticker 3 1	
+sleep 16	
+cv 2 0 2 43	
+sleep 1	
+sleep 100	
+show 8	err=deadline cause=deadline done=1 dl=23
+ticker 0 10	
+sleep 0	
+show 2	err=nil cause=nil done=0 dl=-1
+close 2	ok
+len 2	0/0
+krecv 3	val@6
+kreset 3 10	
+ticker 0 10	
+timer 0 10	
+ticker 1 3	
+sleep 21	
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 100	
+timer 0 100	
+snb 2 29	closed
+---
+sleep 2	
+val 0 0	nil
+mk 3 0	
+timer 3 5	
+ticker 2 3	
+ticker 1 25	
+ct 7 0 21	
+sleep 100	
+kreset 1 10	
+sleep 22	
+timer 4 10	
+mk 2 2	
+ccc 5 7	
+cdc 9 5 170 13	
+timer 5 1	
+mk 2 1	
+timer 1 5	
+val 9 1	nil
+sleep 15	
+sleep 1	
+trecv 5	val@125
+cc 2 0	
+timer 1 1	
+cdc 6 9 172 12	
+mk 4 0	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 1	val@112
+rnb 2	empty
+kstop 1	
+trecv 5	none
+snb 2 12	sent
+kreset 2 10	
+---
+mk 1 0	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 0 3	
+timer 4 5	
+sleep 13	
+sleep 10	
+mk 2 2	
+sleep 0	
+trecv 4	val@5
+ccc 10 0	
+treset 4 0	false
+tstop 4	true
+sleep 17	
+timer 0 10	
+mk 0 3	
+cdc 7 10 42 13	
+snb 0 91	sent
+ticker 2 1	
+krecv 2	none
+timer 0 5	
+tstop 0	true
+val 7 1	nil
+sleep 5	
+krecv 2	val@41
+close 0	ok
+len 0	1/3
+sleep 1	
+sleep 10	
+sleep 5	
+cancel 7	
+close 0	panic
+len 0	1/3
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+treset 0 10	false
+---
+cwc 2 0	
+sleep 100	
+timer 1 1	
+sleep 40	
+val 0 1	nil
+tstop 1	true
+show 2	err=nil cause=nil done=0 dl=-1
+mk 0 1	
+sleep 24	
+sleep 100	
+sleep 10	
+cwc 8 0	
+sleep 10	
+sleep 40	
+sleep 5	
+timer 0 25	
+sleep 22	
+ticker 3 3	
+sleep 10	
+kreset 3 25	
+sleep 40	
+timer 2 25	
+krecv 3	val@386
+cc 6 0	
+timer 4 1	
+cv 7 6 2 52	
+snb 0 82	sent
+sleep 3000	
+sleep 2	
+trecv 1	none
+sleep 3000	
+sleep 7	
+val 8 1	nil
+---
+sleep 5	
+cdc 5 0 43 14	
+sleep 6	
+timer 2 1	
+sleep 19	
+sleep 28	
+tstop 2	true
+ticker 0 1	
+sleep 10	
+tstop 2	false
+sleep 40	
+cancel 5	
+cancelcause 5 13	
+cancelcause 5 10	
+mk 2 1	
+cancelcause 5 11	
+show 5	err=deadline cause=e14 done=1 dl=43
+cancelcause 5 11	
+trecv 2	none
+sleep 17	
+tstop 2	false
+sleep 0	
+ticker 1 3	
+rnb 2	empty
+cd 3 5 145	
+sleep 5	
+rnb 2	empty
+tstop 2	false
+ticker 0 1	
+---
+cdc 1 0 57 14	
+sleep 2	
+timer 2 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+ticker 3 10	
+trecv 2	val@2
+sleep 5	
+sleep 18	
+cwc 9 1	
+sleep 8	
+sleep 2	
+sleep 0	
+tstop 2	false
+sleep 10	
+kreset 3 1	
+cwc 8 9	
+cc 6 1	
+timer 5 25	
+sleep 5	
+sleep 10	
+mk 1 3	
+trecv 5	none
+timer 3 100	
+mk 0 2	
+sleep 2	
+krecv 3	val@56
+tstop 5	true
+---
+mk 0 0	
+sleep 5	
+sleep 4	
+ct 11 0 0	
+ticker 1 1	
+kstop 1	
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 2 11	
+sleep 10	
+sleep 15	
+cdc 4 2 54 14	
+cd 3 0 74	
+show 11	err=deadline cause=deadline done=1 dl=9
+sleep 2	
+krecv 1	none
+krecv 1	none
+kstop 1	
+show 3	err=nil cause=nil done=0 dl=74
+sleep 40	
+sleep 3000	
+ct 11 2 28	
+show 0	err=nil cause=nil done=0 dl=-1
+cancelcause 3 13	
+sleep 10	
+sleep 2	
+ticker 3 10	
+timer 4 100	
+krecv 3	none
+cwc 10 11	
+sleep 12	
+cd 2 4 3101	
+kstop 1	
+sleep 26	
+sleep 17	
+mk 0 0	
+sleep 0	
+---
+sleep 0	
+cdc 5 0 24 12	
+sleep 1	
+sleep 6	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 40	
+cancel 5	
+sleep 5	
+val 5 0	nil
+sleep 1	
+sleep 40	
+cwc 7 5	
+sleep 26	
+sleep 0	
+timer 5 100	
+cv 7 5 0 26	
+show 7	err=deadline cause=e12 done=1 dl=24
+ticker 3 25	
+sleep 100	
+sleep 2	
+sleep 10	
+ticker 0 1	
+kstop 3	
+cd 1 0 277	
+---
+sleep 3000	
+sleep 2	
+sleep 5	
+ccc 11 0	
+timer 4 10	
+mk 3 1	
+cd 5 11 3038	
+cdc 2 11 3033 10	
+timer 5 25	
+sleep 2	
+sleep 5	
+timer 0 100	
+timer 1 5	
+cd 10 11 3023	
+ccc 4 0	
+ccc 8 5	
+cv 5 5 0 13	
+sleep 0	
+sleep 6	
+snb 3 32	sent
+show 10	err=nil cause=nil done=0 dl=3023
+sleep 13	
+show 2	err=deadline cause=e10 done=1 dl=3033
+trecv 0	none
+trecv 0	none
+ct 11 8 29	
+---
+timer 5 0	
+sleep 16	
+tstop 5	true
+sleep 10	
+mk 4 0	
+ct 4 0 36	
+tstop 5	false
+timer 1 0	
+cv 4 0 0 62	
+sleep 1	
+sleep 11	
+mk 3 0	
+cwc 2 4	
+sleep 18	
+cc 5 2	
+ccc 8 0	
+sleep 40	
+show 5	err=nil cause=nil done=0 dl=-1
+sleep 21	
+tstop 1	true
+sleep 100	
+val 0 0	nil
+tstop 5	false
+rnb 3	empty
+cancelcause 8 10	
+sleep 100	
+sleep 21	
+---
+sleep 3000	
+sleep 5	
+cdc 4 0 3065 14	
+val 4 0	nil
+timer 1 1	
+sleep 10	
+sleep 10	
+sleep 10	
+tstop 1	true
+sleep 0	
+sleep 3000	
+treset 1 25	false
+mk 4 0	
+ticker 0 1	
+mk 2 3	
+close 2	ok
+len 2	0/3
+cancel 4	
+cd 5 0 6092	
+sleep 28	
+mk 3 0	
+cc 7 4	
+sleep 14	
+sleep 3	
+val 7 2	nil
+val 0 2	nil
+snb 3 14	full
+ticker 0 10	
+trecv 1	val@6060
+ticker 0 1	
+snb 4 55	full
+ct 10 0 3	
+---
+sleep 40	
+ct 9 0 12	
+sleep 17	
+sleep 23	
+sleep 2	
+sleep 28	
+sleep 40	
+ticker 2 1	
+sleep 4	
+sleep 3000	
+sleep 5	
+sleep 3000	
+ccc 5 0	
+kreset 2 25	
+sleep 100	
+cancelcause 9 14	
+sleep 3000	
+kstop 2	
+cv 9 5 2 32	
+sleep 4	
+timer 0 5	
+sleep 0	
+tstop 0	true
+mk 2 3	
+sleep 40	
+sleep 17	
+cdc 1 5 9359 12	
+sleep 0	
+sleep 27	
+cv 3 5 2 11	
+cwc 11 1	
+sleep 10	
+show 1	err=nil cause=nil done=0 dl=9359
+---
+ccc 6 0	
+sleep 9	
+timer 1 5	
+cdc 11 0 59 14	
+sleep 19	
+sleep 17	
+ccc 5 11	
+sleep 2	
+timer 2 100	
+cwc 4 5	
+ct 4 11 -2	
+sleep 9	
+sleep 0	
+sleep 16	
+val 4 0	nil
+val 5 1	nil
+sleep 5	
+sleep 1	
+ccc 2 5	
+mk 3 0	
+timer 0 0	
+sleep 1	
+cd 8 4 121	
+ticker 2 3	
+trecv 0	val@78
+kreset 2 3	
+krecv 2	none
+sleep 5	
+trecv 0	none
+tstop 2	true
+kreset 2 1	
+timer 3 5	
+show 5	err=deadline cause=e14 done=1 dl=59
+sleep 0	
+---
+timer 5 5	
+sleep 19	
+cd 1 0 71	
+timer 5 5	
+sleep 5	
+ccc 11 1	
+cancelcause 11 10	
+timer 4 25	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 9	
+sleep 29	
+sleep 29	
+sleep 2	
+cc 7 0	
+mk 3 3	
+sleep 5	
+ccc 11 11	
+sleep 100	
+treset 4 0	true
+show 11	err=canceled cause=e10 done=1 dl=71
+show 1	err=deadline cause=deadline done=1 dl=71
+sleep 10	
+timer 5 5	
+val 7 0	nil
+trecv 4	val@198
+sleep 40	
+show 11	err=canceled cause=e10 done=1 dl=71
+trecv 5	val@213
+---
+mk 0 0	
+sleep 10	
+cd 11 0 43	
+ccc 6 0	
+sleep 100	
+cancelcause 6 13	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+ticker 0 25	
+timer 2 5	
+show 11	err=deadline cause=deadline done=1 dl=43
+sleep 100	
+cwc 7 11	
+timer 0 1	
+sleep 24	
+sleep 19	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+mk 4 3	
+timer 5 100	
+tstop 0	true
+sleep 1	
+val 6 2	nil
+cwc 4 11	
+timer 4 100	
+sleep 100	
+---
+ct 9 0 24	
+sleep 1	
+sleep 2	
+sleep 11	
+sleep 17	
+ticker 1 10	
+sleep 0	
+sleep 40	
+ticker 3 25	
+sleep 100	
+sleep 2	
+timer 3 5	
+krecv 3	val@96
+show 9	err=deadline cause=deadline done=1 dl=24
+ticker 2 1	
+mk 3 2	
+krecv 2	none
+cwc 3 0	
+sleep 5	
+sleep 17	
+ticker 2 3	
+kstop 2	
+sleep 40	
+sleep 23	
+cv 11 0 1 74	
+timer 4 5	
+show 0	err=nil cause=nil done=0 dl=-1
+val 9 0	nil
+---
+ticker 3 1	
+sleep 13	
+sleep 23	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 5	
+sleep 40	
+timer 3 5	
+sleep 18	
+cd 7 0 155	
+cv 7 0 1 85	
+sleep 10	
+mk 3 3	
+cd 5 0 172	
+close 3	ok
+len 3	0/3
+timer 1 1	
+mk 0 2	
+snb 0 87	sent
+mk 3 1	
+krecv 3	val@1
+mk 1 3	
+sleep 1	
+cc 9 7	
+sleep 0	
+show 0	err=nil cause=nil done=0 dl=-1
+cv 11 9 2 78	
+mk 1 2	
+ticker 2 25	
+sleep 100	
+timer 5 100	
+sleep 40	
+sleep 17	
+sleep 9	
+timer 4 25	
+ticker 2 25	
+trecv 1	val@110
+---
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 0	
+cwc 10 0	
+timer 2 1	
+ticker 1 3	
+ticker 3 10	
+mk 0 0	
+rnb 0	empty
+sleep 22	
+ct 6 0 32	
+krecv 3	val@10
+timer 4 25	
+ticker 1 1	
+tstop 4	true
+treset 4 0	false
+show 0	err=nil cause=nil done=0 dl=-1
+timer 3 5	
+trecv 3	none
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 22	
+tstop 2	true
+sleep 2	
+ticker 3 25	
+---
+ct 11 0 -2	
+mk 2 1	
+show 11	err=deadline cause=deadline done=1 dl=-2
+timer 4 10	
+snb 2 66	sent
+mk 4 1	
+ticker 0 1	
+cdc 6 11 61 12	
+show 6	err=deadline cause=deadline done=1 dl=-2
+sleep 4	
+show 6	err=deadline cause=deadline done=1 dl=-2
+cdc 8 11 22 11	
+sleep 100	
+ccc 3 6	
+mk 4 2	
+timer 5 10	
+sleep 10	
+sleep 1	
+rnb 2	v66
+krecv 0	val@1
+krecv 0	none
+timer 0 5	
+ticker 3 3	
+cancel 6	
+show 8	err=deadline cause=deadline done=1 dl=-2
+show 6	err=deadline cause=deadline done=1 dl=-2
+timer 3 10	
+sleep 29	
+sleep 0	
+sleep 10	
+sleep 10	
+cancel 11	
+sleep 3	
+sleep 3000	
+mk 1 0	
+show 0	err=nil cause=nil done=0 dl=-1
+cd 11 8 3184	
+snb 1 13	full
+val 8 0	nil
+ticker 0 10	
+trecv 3	val@125
+---
+mk 0 0	
+sleep 7	
+mk 2 0	
+sleep 17	
+ccc 9 0	
+sleep 2	
+sleep 10	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 29	
+cdc 5 0 68 10	
+sleep 17	
+sleep 24	
+snb 2 56	full
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+sleep 7	
+sleep 3000	
+ticker 2 3	
+ticker 1 1	
+mk 0 0	
+kreset 2 1	
+cdc 1 5 6170 14	
+mk 0 0	
+---
+sleep 5	
+sleep 5	
+cc 1 0	
+cd 5 0 12	
+ccc 5 5	
+cancelcause 1 14	
+sleep 10	
+sleep 17	
+sleep 1	
+ticker 3 1	
+sleep 11	
+krecv 3	val@39
+kstop 3	
+sleep 17	
+timer 1 1	
+krecv 3	none
+timer 3 10	
+ticker 0 25	
+val 5 0	nil
+sleep 5	
+show 5	err=deadline cause=deadline done=1 dl=12
+trecv 1	val@67
+sleep 1	
+sleep 5	
+---
+sleep 3000	
+sleep 29	
+sleep 100	
+sleep 40	
+sleep 2	
+sleep 24	
+cd 4 0 3197	
+show 4	err=nil cause=nil done=0 dl=3197
+sleep 0	
+sleep 5	
+timer 4 0	
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 5 0	
+sleep 10	
+show 4	err=deadline cause=deadline done=1 dl=3197
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 5	
+sleep 15	
+sleep 100	
+sleep 100	
+trecv 4	val@3200
+---
+mk 1 1	
+close 1	ok
+len 1	0/1
+timer 1 100	
+ticker 2 10	
+sleep 17	
+sleep 2	
+sleep 5	
+cd 7 0 32	
+ticker 0 10	
+cwc 1 7	
+snb 1 11	closed
+sleep 100	
+sleep 5	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 17	
+val 0 1	nil
+show 1	err=nil cause=nil done=0 dl=-1
+close 1	panic
+len 1	0/1
+timer 3 1	
+sleep 0	
+cd 7 7 193	
+sleep 100	
+sleep 2	
+sleep 4	
+sleep 23	
+sleep 2	
+trecv 3	val@147
+sleep 10	
+---
+mk 0 0	
+mk 2 3	
+snb 0 94	full
+sleep 3000	
+sleep 3000	
+snb 0 89	full
+sleep 7	
+mk 1 1	
+cc 8 0	
+cv 8 8 0 59	
+sleep 12	
+cdc 3 0 6038 14	
+timer 0 100	
+show 8	err=nil cause=nil done=0 dl=-1
+sleep 10	
+sleep 100	
+ticker 2 3	
+sleep 7	
+snb 1 82	sent
+sleep 12	
+snb 2 50	sent
+sleep 26	
+val 8 2	nil
+snb 0 0	full
+mk 4 0	
+cc 10 3	
+kreset 2 3	
+---
+sleep 0	
+sleep 100	
+sleep 3000	
+sleep 29	
+timer 3 1	
+sleep 14	
+cv 4 0 1 66	
+show 4	err=nil cause=nil done=0 dl=-1
+timer 2 10	
+timer 0 1	
+ticker 1 1	
+kstop 1	
+timer 5 100	
+trecv 0	none
+krecv 1	none
+tstop 0	true
+sleep 9	
+ccc 10 0	
+sleep 17	
+tstop 5	true
+sleep 22	
+---
+sleep 0	
+mk 4 0	
+sleep 100	
+sleep 40	
+cd 1 0 136	
+show 1	err=deadline cause=deadline done=1 dl=136
+sleep 5	
+sleep 17	
+sleep 18	
+sleep 16	
+sleep 100	
+rnb 4	empty
+sleep 5	
+cd 6 1 325	
+cwc 1 1	
+cdc 6 0 365 11	
+sleep 17	
+sleep 5	
+sleep 4	
+cancel 6	
+mk 2 2	
+ticker 3 3	
+sleep 10	
+ticker 3 10	
+show 0	err=nil cause=nil done=0 dl=-1
+cwc 3 6	
+mk 2 1	
+show 1	err=nil cause=nil done=0 dl=-1
+close 2	ok
+len 2	0/1
+timer 2 25	
+---
+sleep 40	
+sleep 10	
+sleep 100	
+sleep 21	
+timer 5 1	
+sleep 40	
+sleep 10	
+sleep 3000	
+tstop 5	true
+cv 8 0 0 7	
+cc 2 8	
+sleep 25	
+cdc 8 0 3295 10	
+cdc 10 0 3263 12	
+sleep 10	
+sleep 28	
+sleep 5	
+sleep 0	
+ticker 0 10	
+val 10 2	nil
+timer 1 10	
+cwc 4 8	
+sleep 5	
+---
+cd 2 0 51	
+sleep 3000	
+timer 2 25	
+sleep 21	
+timer 5 100	
+ccc 6 0	
+sleep 18	
+sleep 1	
+cancel 6	
+cwc 11 0	
+trecv 5	none
+timer 5 25	
+treset 2 0	true
+trecv 5	none
+cc 11 6	
+cv 9 11 2 1	
+cdc 2 9 3048 14	
+tstop 2	true
+sleep 3000	
+timer 0 5	
+cancel 11	
+trecv 2	none
+sleep 21	
+sleep 40	
+tstop 5	true
+sleep 22	
+treset 2 10	false
+ticker 1 10	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+ticker 1 1	
+cv 9 0 2 4	
+krecv 1	none
+sleep 2	
+cv 11 0 0 89	
+timer 2 100	
+show 9	err=nil cause=nil done=0 dl=-1
+cc 4 11	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+trecv 2	none
+mk 0 0	
+sleep 29	
+show 9	err=nil cause=nil done=0 dl=-1
+sleep 100	
+show 9	err=nil cause=nil done=0 dl=-1
+ct 9 0 22	
+sleep 3000	
+timer 4 0	
+cancelcause 4 13	
+krecv 1	val@1
+tstop 2	true
+cwc 1 4	
+---
+cwc 11 0	
+sleep 2	
+cv 6 0 0 34	
+ticker 3 10	
+ticker 1 10	
+sleep 28	
+sleep 3000	
+sleep 3000	
+cv 9 11 2 74	
+sleep 100	
+kstop 1	
+sleep 9	
+mk 1 0	
+sleep 11	
+kstop 3	
+krecv 1	none
+sleep 5	
+sleep 100	
+krecv 1	none
+sleep 2	
+ticker 1 10	
+mk 2 1	
+sleep 3000	
+ticker 2 10	
+---
+sleep 25	
+sleep 2	
+ticker 1 10	
+sleep 2	
+cwc 5 0	
+sleep 1	
+sleep 5	
+sleep 0	
+ticker 0 10	
+ticker 0 25	
+cdc 7 5 71 12	
+show 0	err=nil cause=nil done=0 dl=-1
+krecv 0	none
+ct 8 5 49	
+cc 8 0	
+sleep 10	
+cc 3 5	
+sleep 2	
+sleep 0	
+ccc 10 0	
+timer 2 10	
+sleep 3000	
+---
+sleep 1	
+sleep 1	
+mk 4 2	
+cd 8 0 9	
+ct 7 8 51	
+snb 4 0	sent
+cd 9 8 39	
+sleep 23	
+show 9	err=deadline cause=deadline done=1 dl=9
+sleep 5	
+show 9	err=deadline cause=deadline done=1 dl=9
+timer 4 0	
+cc 6 7	
+val 9 1	nil
+sleep 16	
+trecv 4	val@30
+ticker 1 1	
+krecv 1	none
+sleep 100	
+tstop 4	false
+ct 10 7 12	
+cancel 6	
+show 7	err=deadline cause=deadline done=1 dl=9
+sleep 15	
+rnb 4	v0
+sleep 5	
+cancelcause 6 13	
+krecv 1	val@47
+show 8	err=deadline cause=deadline done=1 dl=9
+timer 0 100	
+timer 2 10	
+cancelcause 7 13	
+---
+sleep 17	
+mk 2 0	
+cdc 10 0 59 11	
+rnb 2	empty
+ticker 0 3	
+sleep 10	
+sleep 40	
+sleep 5	
+sleep 28	
+show 10	err=deadline cause=e11 done=1 dl=59
+kreset 0 10	
+mk 1 0	
+snb 2 93	full
+mk 0 1	
+sleep 10	
+ct 3 0 31	
+sleep 5	
+close 0	ok
+len 0	0/1
+timer 5 5	
+sleep 2	
+sleep 9	
+---
+sleep 3000	
+timer 0 1	
+sleep 0	
+tstop 0	true
+cv 7 0 2 8	
+trecv 0	none
+sleep 1	
+sleep 3000	
+sleep 17	
+cc 7 0	
+sleep 100	
+trecv 0	none
+sleep 0	
+sleep 1	
+cwc 5 0	
+sleep 23	
+mk 3 0	
+cwc 3 5	
+show 3	err=nil cause=nil done=0 dl=-1
+sleep 5	
+ticker 1 3	
+tstop 0	false
+tstop 0	false
+---
+sleep 40	
+cd 2 0 44	
+sleep 100	
+val 2 0	nil
+ct 3 2 30	
+timer 4 0	
+tstop 4	true
+timer 5 100	
+mk 4 3	
+tstop 5	true
+cdc 8 3 163 11	
+trecv 4	none
+sleep 100	
+cv 10 8 0 10	
+sleep 0	
+mk 2 0	
+snb 2 96	full
+sleep 3000	
+show 8	err=deadline cause=deadline done=1 dl=44
+sleep 21	
+snb 2 36	full
+rnb 2	empty
+sleep 5	
+trecv 5	none
+sleep 16	
+tstop 5	false
+show 3	err=deadline cause=deadline done=1 dl=44
+---
+ticker 0 10	
+sleep 17	
+krecv 0	val@10
+cc 6 0	
+timer 1 100	
+treset 1 1	true
+sleep 1	
+sleep 3000	
+kreset 0 3	
+mk 2 1	
+sleep 13	
+mk 4 3	
+sleep 5	
+timer 4 100	
+sleep 5	
+snb 2 25	sent
+sleep 12	
+timer 4 25	
+timer 5 1	
+rnb 4	empty
+timer 4 5	
+sleep 29	
+mk 2 1	
+timer 1 10	
+sleep 10	
+sleep 5	
+cd 9 0 3111	
+---
+sleep 2	
+sleep 3000	
+cc 3 0	
+mk 3 0	
+sleep 40	
+sleep 100	
+sleep 40	
+timer 0 5	
+sleep 16	
+mk 4 0	
+snb 3 61	full
+sleep 10	
+show 3	err=nil cause=nil done=0 dl=-1
+sleep 2	
+sleep 5	
+ticker 2 3	
+sleep 7	
+ticker 3 10	
+sleep 21	
+val 0 1	nil
+tstop 0	true
+krecv 2	val@3218
+show 3	err=nil cause=nil done=0 dl=-1
+sleep 10	
+sleep 17	
+mk 0 0	
+sleep 24	
+sleep 5	
+---
+ct 6 0 46	
+sleep 10	
+cc 7 6	
+sleep 100	
+sleep 1	
+sleep 0	
+sleep 1	
+cc 8 7	
+ccc 8 0	
+show 0	err=nil cause=nil done=0 dl=-1
+mk 4 0	
+ct 8 0 39	
+ct 7 6 13	
+ticker 0 1	
+show 8	err=nil cause=nil done=0 dl=151
+ticker 3 25	
+sleep 0	
+cdc 7 6 175 10	
+show 8	err=nil cause=nil done=0 dl=151
+sleep 18	
+cancel 8	
+show 7	err=deadline cause=deadline done=1 dl=46
+timer 0 25	
+cancel 7	
+timer 5 0	
+mk 1 2	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 5 0	
+sleep 17	
+---
+sleep 2	
+sleep 100	
+cc 11 0	
+sleep 40	
+sleep 4	
+sleep 22	
+cdc 5 0 190 10	
+val 11 1	nil
+ticker 2 10	
+timer 0 100	
+cc 2 0	
+val 0 2	nil
+treset 0 100	true
+sleep 2	
+sleep 40	
+mk 2 3	
+sleep 2	
+cwc 8 2	
+sleep 5	
+val 5 2	nil
+timer 2 10	
+tstop 0	true
+ticker 0 25	
+sleep 2	
+trecv 0	none
+sleep 0	
+krecv 2	val@178
+show 8	err=nil cause=nil done=0 dl=-1
+---
+sleep 2	
+cwc 8 0	
+sleep 14	
+sleep 0	
+sleep 17	
+sleep 0	
+ticker 3 25	
+timer 4 100	
+trecv 4	none
+kreset 3 1	
+sleep 4	
+sleep 1	
+show 0	err=nil cause=nil done=0 dl=-1
+cdc 11 8 59 14	
+ct 1 0 23	
+krecv 3	val@34
+sleep 40	
+sleep 0	
+mk 3 0	
+cancel 11	
+close 3	ok
+len 3	0/0
+sleep 1	
+cancel 11	
+sleep 0	
+sleep 3000	
+close 3	panic
+len 3	0/0
+---
+ct 6 0 27	
+timer 0 5	
+sleep 19	
+sleep 16	
+timer 3 100	
+ticker 0 25	
+trecv 3	none
+sleep 11	
+ticker 2 25	
+cv 3 0 1 57	
+ccc 9 0	
+sleep 17	
+timer 0 5	
+ticker 2 3	
+sleep 3000	
+sleep 100	
+timer 3 0	
+krecv 0	val@60
+mk 1 1	
+sleep 40	
+show 9	err=nil cause=nil done=0 dl=-1
+kstop 0	
+sleep 17	
+sleep 17	
+ct 4 6 54	
+timer 2 1	
+krecv 2	val@66
+ticker 0 3	
+---
+sleep 1	
+cc 2 0	
+mk 1 0	
+ticker 0 3	
+snb 1 49	full
+ccc 11 2	
+cdc 3 0 2 12	
+mk 0 0	
+cv 9 11 2 40	
+sleep 0	
+timer 2 100	
+timer 5 25	
+snb 1 26	full
+sleep 17	
+show 9	err=nil cause=nil done=0 dl=-1
+snb 1 33	full
+sleep 0	
+timer 5 0	
+cancel 11	
+ticker 3 25	
+sleep 20	
+sleep 2	
+close 1	ok
+len 1	0/0
+cancelcause 11 13	
+rnb 1	closed
+cancelcause 2 14	
+ticker 3 3	
+---
+mk 1 3	
+ticker 2 25	
+ticker 0 10	
+sleep 0	
+cwc 6 0	
+sleep 2	
+krecv 2	none
+sleep 0	
+kstop 0	
+sleep 0	
+cc 4 6	
+timer 2 10	
+cv 10 6 0 98	
+sleep 10	
+mk 0 2	
+close 1	ok
+len 1	0/3
+sleep 5	
+timer 2 100	
+cd 11 0 58	
+rnb 1	closed
+mk 4 1	
+sleep 6	
+mk 1 0	
+show 10	err=nil cause=nil done=0 dl=-1
+close 1	ok
+len 1	0/0
+krecv 2	none
+show 10	err=nil cause=nil done=0 dl=-1
+show 6	err=nil cause=nil done=0 dl=-1
+sleep 0	
+---
+ticker 1 3	
+mk 1 1	
+ticker 2 25	
+sleep 3000	
+sleep 1	
+ct 11 0 18	
+mk 1 2	
+sleep 100	
+kstop 1	
+cancel 11	
+kreset 2 10	
+ticker 2 1	
+kstop 1	
+cv 1 0 1 31	
+sleep 1	
+cv 1 1 1 95	
+sleep 27	
+cwc 5 11	
+kstop 1	
+show 5	err=nil cause=nil done=0 dl=-1
+timer 3 1	
+sleep 5	
+ccc 5 5	
+krecv 2	val@3102
+kreset 1 25	
+cancelcause 5 12	
+show 11	err=deadline cause=deadline done=1 dl=3019
+kreset 2 25	
+---
+sleep 14	
+sleep 13	
+timer 1 25	
+sleep 40	
+sleep 10	
+timer 0 5	
+sleep 13	
+ticker 0 10	
+sleep 9	
+sleep 29	
+sleep 0	
+cv 11 0 1 25	
+krecv 0	val@100
+ccc 2 0	
+cwc 11 0	
+cd 8 2 182	
+mk 1 0	
+sleep 3000	
+ticker 2 10	
+tstop 0	true
+show 11	err=nil cause=nil done=0 dl=-1
+timer 5 100	
+mk 0 3	
+sleep 10	
+sleep 17	
+trecv 5	none
+sleep 40	
+cc 6 11	
+---
+sleep 0	
+mk 1 1	
+ccc 2 0	
+sleep 1	
+ticker 0 10	
+rnb 1	empty
+sleep 5	
+sleep 12	
+sleep 100	
+ticker 0 3	
+sleep 7	
+sleep 11	
+timer 4 10	
+sleep 1	
+timer 5 25	
+sleep 17	
+sleep 100	
+cwc 11 2	
+show 0	err=nil cause=nil done=0 dl=-1
+treset 5 100	true
+show 11	err=nil cause=nil done=0 dl=-1
+cdc 1 0 297 13	
+show 11	err=nil cause=nil done=0 dl=-1
+mk 2 1	
+sleep 3000	
+snb 2 8	sent
+sleep 1	
+show 11	err=nil cause=nil done=0 dl=-1
+tstop 4	true
+krecv 0	val@121
+sleep 3	
+sleep 0	
+---
+cd 6 0 51	
+sleep 18	
+sleep 5	
+ct 7 6 33	
+mk 3 1	
+cc 6 6	
+ticker 0 1	
+sleep 17	
+sleep 1	
+cc 11 6	
+sleep 3000	
+ticker 0 25	
+timer 2 25	
+show 11	err=deadline cause=deadline done=1 dl=51
+treset 2 25	true
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+show 11	err=deadline cause=deadline done=1 dl=51
+mk 0 0	
+cancelcause 6 13	
+rnb 3	empty
+sleep 10	
+sleep 3	
+snb 0 71	full
+snb 3 77	sent
+sleep 13	
+cancel 7	
+close 3	ok
+len 3	1/1
+show 7	err=deadline cause=deadline done=1 dl=51
+sleep 100	
+cc 4 7	
+kreset 0 3	
+sleep 3000	
+mk 3 0	
+---
+ct 6 0 46	
+timer 4 10	
+sleep 0	
+sleep 17	
+cc 6 0	
+timer 0 5	
+cdc 4 0 24 13	
+show 0	err=nil cause=nil done=0 dl=-1
+cc 11 6	
+ct 7 4 7	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 3000	
+cancelcause 7 12	
+show 7	err=deadline cause=e13 done=1 dl=24
+sleep 9	
+mk 2 3	
+cc 11 0	
+tstop 0	true
+mk 1 2	
+ticker 3 10	
+snb 2 48	sent
+sleep 3000	
+---
+cdc 8 0 33 12	
+sleep 9	
+sleep 28	
+sleep 0	
+sleep 5	
+ct 1 8 9	
+sleep 10	
+sleep 100	
+mk 1 0	
+cancel 1	
+ticker 3 10	
+sleep 100	
+sleep 17	
+cc 5 8	
+sleep 16	
+sleep 25	
+krecv 3	val@162
+sleep 3000	
+sleep 40	
+cd 11 5 3414	
+---
+timer 3 10	
+sleep 0	
+sleep 1	
+sleep 40	
+sleep 19	
+treset 3 100	true
+timer 2 25	
+cdc 10 0 112 13	
+cc 6 10	
+sleep 40	
+cv 10 6 1 27	
+cd 7 6 104	
+sleep 0	
+cwc 5 7	
+timer 1 0	
+mk 3 3	
+sleep 17	
+sleep 100	
+mk 1 2	
+show 7	err=deadline cause=deadline done=1 dl=104
+show 7	err=deadline cause=deadline done=1 dl=104
+show 5	err=nil cause=nil done=0 dl=-1
+close 1	ok
+len 1	0/2
+tstop 1	true
+sleep 2	
+close 1	panic
+len 1	0/2
+show 5	err=nil cause=nil done=0 dl=-1
+cdc 5 6 241 14	
+sleep 100	
+---
+sleep 4	
+sleep 1	
+sleep 21	
+sleep 1	
+sleep 2	
+sleep 100	
+sleep 21	
+cc 10 0	
+cdc 5 0 196 12	
+cd 3 0 169	
+cc 11 3	
+cancelcause 3 11	
+sleep 40	
+sleep 40	
+sleep 10	
+show 5	err=deadline cause=e12 done=1 dl=196
+show 11	err=canceled cause=canceled done=1 dl=169
+sleep 24	
+sleep 21	
+sleep 10	
+sleep 1	
+sleep 0	
+sleep 3	
+sleep 100	
+---
+sleep 20	
+sleep 40	
+sleep 26	
+sleep 8	
+sleep 26	
+sleep 3000	
+ticker 0 25	
+cc 5 0	
+sleep 2	
+ticker 3 25	
+sleep 5	
+sleep 17	
+val 0 2	nil
+cwc 10 0	
+sleep 5	
+ct 9 10 35	
+ccc 1 10	
+ccc 3 1	
+sleep 17	
+sleep 5	
+mk 3 2	
+cc 7 1	
+sleep 10	
+sleep 26	
+show 0	err=nil cause=nil done=0 dl=-1
+---
+sleep 10	
+timer 5 100	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 22	
+sleep 0	
+sleep 28	
+sleep 40	
+cwc 11 0	
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+timer 4 100	
+timer 2 25	
+mk 1 2	
+sleep 2	
+cdc 3 0 182 11	
+show 3	err=nil cause=nil done=0 dl=182
+show 11	err=nil cause=nil done=0 dl=-1
+tstop 5	true
+sleep 1	
+val 3 1	nil
+cancelcause 3 10	
+close 1	ok
+len 1	0/2
+cd 1 0 163	
+trecv 4	none
+tstop 4	true
+cwc 6 0	
+---
+sleep 22	
+ct 2 0 22	
+mk 2 3	
+sleep 0	
+ticker 0 3	
+cd 2 2 84	
+cd 11 2 61	
+sleep 13	
+sleep 17	
+sleep 3	
+mk 3 0	
+cdc 3 0 64 14	
+show 2	err=deadline cause=deadline done=1 dl=44
+cwc 11 11	
+cancel 2	
+ct 1 0 43	
+kstop 0	
+ticker 0 1	
+sleep 1	
+timer 5 5	
+snb 2 59	sent
+val 11 1	nil
+sleep 0	
+show 1	err=nil cause=nil done=0 dl=98
+sleep 17	
+sleep 3000	
+---
+sleep 10	
+ticker 0 1	
+sleep 0	
+sleep 0	
+sleep 100	
+kstop 0	
+sleep 0	
+ticker 2 3	
+sleep 24	
+timer 5 1	
+kreset 2 3	
+sleep 24	
+sleep 1	
+krecv 2	val@137
+sleep 21	
+kstop 0	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 2	
+cc 8 0	
+trecv 5	val@135
+sleep 20	
+cv 5 0 0 36	
+sleep 0	
+krecv 0	none
+---
+cd 6 0 -5	
+sleep 0	
+sleep 25	
+sleep 17	
+sleep 40	
+sleep 11	
+cd 4 6 126	
+sleep 0	
+sleep 12	
+cancelcause 4 13	
+ticker 3 25	
+mk 3 3	
+timer 0 25	
+sleep 10	
+sleep 2	
+ticker 1 3	
+show 4	err=deadline cause=deadline done=1 dl=-5
+ccc 5 4	
+sleep 2	
+sleep 40	
+sleep 0	
+krecv 1	val@120
+sleep 5	
+ticker 0 1	
+krecv 3	val@130
+---
+sleep 12	
+cc 5 0	
+ticker 1 1	
+cv 8 5 2 43	
+sleep 17	
+sleep 17	
+ticker 3 25	
+sleep 2	
+cv 2 0 2 30	
+krecv 1	val@13
+sleep 3000	
+sleep 10	
+kstop 3	
+sleep 5	
+sleep 5	
+sleep 17	
+kreset 3 25	
+mk 2 3	
+timer 3 10	
+show 8	err=nil cause=nil done=0 dl=-1
+cc 3 5	
+cv 2 8 2 15	
+ticker 1 10	
+cdc 9 8 3099 14	
+show 8	err=nil cause=nil done=0 dl=-1
+val 3 1	nil
+sleep 17	
+ticker 1 3	
+sleep 26	
+---
+mk 0 1	
+sleep 24	
+cd 6 0 44	
+timer 0 5	
+ccc 10 0	
+val 0 2	nil
+show 10	err=nil cause=nil done=0 dl=-1
+cwc 6 6	
+sleep 100	
+sleep 5	
+mk 3 0	
+tstop 0	true
+snb 3 6	full
+sleep 29	
+sleep 3000	
+sleep 18	
+sleep 10	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 40	
+timer 2 100	
+sleep 0	
+val 10 1	nil
+mk 2 1	
+show 6	err=nil cause=nil done=0 dl=-1
+show 0	err=nil cause=nil done=0 dl=-1
+ccc 6 10	
+cancelcause 10 14	
+---
+cv 2 0 1 67	
+sleep 10	
+show 2	err=nil cause=nil done=0 dl=-1
+timer 5 10	
+sleep 10	
+sleep 100	
+sleep 4	
+tstop 5	true
+show 0	err=nil cause=nil done=0 dl=-1
+mk 0 0	
+timer 0 25	
+timer 5 5	
+ticker 0 10	
+timer 0 10	
+sleep 5	
+val 2 2	nil
+close 0	ok
+len 0	0/0
+sleep 0	
+mk 1 3	
+sleep 7	
+snb 0 48	closed
+krecv 0	val@134
+timer 1 10	
+ticker 0 25	
+trecv 5	val@129
+trecv 1	none
+trecv 1	none
+mk 2 2	
+ct 8 2 25	
+sleep 14	
+---
+sleep 10	
+sleep 2	
+mk 1 0	
+sleep 2	
+sleep 5	
+ticker 2 1	
+cd 2 0 57	
+krecv 2	none
+ticker 2 25	
+cwc 10 0	
+ccc 9 10	
+sleep 0	
+show 9	err=nil cause=nil done=0 dl=-1
+cdc 11 9 53 12	
+sleep 1	
+cv 9 0 2 29	
+sleep 10	
+mk 3 0	
+cd 11 2 44	
+val 0 0	nil
+ticker 3 3	
+ticker 1 25	
+sleep 19	
+snb 1 89	full
+close 1	ok
+len 1	0/0
+snb 3 17	full
+---
+ticker 2 1	
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 13	
+sleep 40	
+sleep 26	
+mk 2 3	
+mk 4 3	
+timer 4 10	
+sleep 2	
+krecv 2	val@1
+timer 0 0	
+tstop 4	true
+tstop 4	false
+ticker 2 1	
+snb 2 95	sent
+sleep 27	
+sleep 8	
+rnb 4	empty
+trecv 4	none
+trecv 4	none
+sleep 24	
+cv 3 0 0 45	
+---
+sleep 0	
+cv 11 0 0 85	
+sleep 0	
+ticker 0 25	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 1	
+sleep 4	
+kreset 0 3	
+sleep 17	
+krecv 0	val@8
+sleep 2	
+cc 10 0	
+ct 5 10 22	
+ticker 1 1	
+krecv 1	none
+cd 11 10 40	
+cancel 11	
+sleep 2	
+sleep 17	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 29	
+mk 0 2	
+show 5	err=deadline cause=deadline done=1 dl=46
+timer 3 0	
+sleep 40	
+ticker 1 1	
+timer 3 25	
+sleep 27	
+ticker 1 25	
+krecv 1	none
+krecv 1	none
+cc 3 0	
+close 0	ok
+len 0	0/2
+---
+cv 1 0 1 59	
+sleep 15	
+sleep 40	
+sleep 3000	
+sleep 0	
+sleep 15	
+sleep 100	
+show 1	err=nil cause=nil done=0 dl=-1
+timer 0 1	
+mk 1 3	
+ticker 1 1	
+sleep 0	
+mk 1 1	
+timer 3 1	
+tstop 3	true
+sleep 20	
+krecv 1	val@3171
+ticker 3 25	
+cdc 4 0 3190 12	
+sleep 100	
+timer 0 25	
+sleep 2	
+timer 5 0	
+val 1 2	nil
+mk 4 1	
+kreset 3 3	
+krecv 1	val@3191
+kreset 3 10	
+sleep 19	
+tstop 0	true
+---
+sleep 40	
+ticker 3 3	
+cc 4 0	
+sleep 20	
+sleep 40	
+ticker 0 10	
+cd 7 4 132	
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 24	
+sleep 2	
+timer 0 1	
+treset 0 25	true
+cancel 7	
+ticker 0 25	
+val 0 1	nil
+kreset 0 1	
+ticker 1 25	
+cdc 6 0 130 12	
+cd 1 6 171	
+show 1	err=nil cause=nil done=0 dl=130
+cwc 11 1	
+ticker 1 10	
+val 7 0	nil
+show 1	err=nil cause=nil done=0 dl=130
+timer 0 1	
+kreset 1 10	
+show 11	err=nil cause=nil done=0 dl=-1
+---
+sleep 2	
+ccc 3 0	
+sleep 5	
+sleep 100	
+sleep 3000	
+sleep 5	
+timer 5 10	
+ticker 0 3	
+tstop 5	true
+show 0	err=nil cause=nil done=0 dl=-1
+sleep 10	
+krecv 0	val@3115
+ccc 2 3	
+sleep 29	
+ticker 3 3	
+mk 0 2	
+krecv 0	val@3124
+ct 5 0 52	
+ccc 8 0	
+kreset 0 3	
+tstop 5	false
+sleep 1	
+ccc 8 2	
+val 0 2	nil
+ticker 2 10	
+sleep 40	
+kstop 3	
+sleep 1	
+show 2	err=nil cause=nil done=0 dl=-1
+cv 11 8 0 78	
+sleep 25	
+sleep 11	
+sleep 13	
+---
+sleep 100	
+sleep 2	
+sleep 25	
+mk 1 2	
+close 1	ok
+len 1	0/2
+mk 4 1	
+sleep 3000	
+cv 11 0 1 54	
+timer 3 25	
+timer 5 0	
+snb 1 68	closed
+tstop 5	true
+tstop 5	false
+trecv 3	none
+sleep 2	
+sleep 2	
+show 11	err=nil cause=nil done=0 dl=-1
+mk 2 3	
+trecv 5	none
+trecv 5	none
+sleep 2	
+snb 1 61	closed
+---
+sleep 1	
+cdc 2 0 38 10	
+sleep 3000	
+cdc 2 2 3057 12	
+mk 4 0	
+sleep 1	
+sleep 21	
+timer 1 5	
+sleep 0	
+tstop 1	true
+sleep 40	
+cdc 1 2 3059 10	
+ct 3 0 3	
+timer 1 100	
+timer 5 10	
+cwc 8 3	
+show 1	err=deadline cause=e10 done=1 dl=38
+ccc 8 2	
+val 2 2	nil
+mk 2 2	
+sleep 5	
+sleep 3000	
+ct 4 1 5	
+sleep 10	
+timer 4 0	
+sleep 25	
+sleep 40	
+---
+sleep 25	
+ct 8 0 28	
+cc 2 0	
+ticker 3 1	
+mk 1 3	
+sleep 13	
+sleep 17	
+sleep 27	
+cdc 3 0 88 13	
+mk 1 3	
+ticker 1 3	
+timer 0 100	
+show 8	err=deadline cause=deadline done=1 dl=53
+treset 0 5	true
+mk 2 1	
+cancel 8	
+cd 10 3 97	
+rnb 2	empty
+ticker 0 25	
+sleep 16	
+snb 2 66	sent
+timer 2 0	
+krecv 1	val@85
+sleep 17	
+show 10	err=deadline cause=e13 done=1 dl=88
+show 8	err=deadline cause=deadline done=1 dl=53
+sleep 1	
+sleep 1	
+sleep 1	
+tstop 0	true
+cc 10 3	
+sleep 3000	
+---

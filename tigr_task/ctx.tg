@@ -17,6 +17,8 @@ ERR_NONE: int = 0
 ERR_CANCELED: int = 1
 ERR_DEADLINE: int = 2
 
+NO_DEADLINE: int = -4611686018427387904   # ctx.Deadline() reported ok = false
+
 CK_BACKGROUND: int = 0
 CK_CANCEL: int = 1
 CK_VALUE: int = 2
@@ -72,7 +74,7 @@ class Contexts:
             self.err[id] = ERR_NONE
             self.ccode[id] = ERR_NONE
             self.ctext[id] = ""
-            self.dl[id] = -1
+            self.dl[id] = NO_DEADLINE
             self.own_dl[id] = False
             self.done_ch[id] = -1
             self.timer[id] = -1
@@ -89,7 +91,7 @@ class Contexts:
         self.err.append(ERR_NONE)
         self.ccode.append(ERR_NONE)
         self.ctext.append("")
-        self.dl.append(-1)
+        self.dl.append(NO_DEADLINE)
         self.own_dl.append(False)
         self.done_ch.append(-1)
         self.timer.append(-1)
@@ -114,7 +116,7 @@ class Contexts:
             self.owner[c] = c
         elif kind == CK_NOCANCEL:
             self.owner[c] = -1
-            self.dl[c] = -1
+            self.dl[c] = NO_DEADLINE
         else:
             self.owner[c] = self.owner[parent]
         if kind != CK_NOCANCEL:
@@ -212,7 +214,7 @@ class Contexts:
         return self.done_ch[o]
 
     def deadline(self, c: int) -> int:
-        """The deadline tick, or -1 when there is none."""
+        """The deadline tick, or NO_DEADLINE when there is none."""
         return self.dl[c]
 
     def find_value(self, c: int, key: int) -> int:

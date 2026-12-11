@@ -1,0 +1,206 @@
+# Replays tests/vectors/ops.txt (random timer, ticker, context and channel scripts recorded from the
+# real Go runtime under a fake clock, see tests/golden/gen_test.go) against tigr_task.
+#   daomai run --path . tests/test_golden.tg      (from the repository root)
+import fs
+from testkit import check, check_str, finish
+from tigr_task import Runtime, OK, WOULD_BLOCK, ERR_NONE, ERR_CANCELED, ERR_DEADLINE, NO_DEADLINE
+
+def errname(code: int) -> str:
+    if code == 0:
+        return "nil"
+    if code == 1:
+        return "canceled"
+    if code == 2:
+        return "deadline"
+    return "e" + str(code)
+
+def dlstr(d: int) -> str:
+    if d == NO_DEADLINE:
+        return "-1"
+    return str(d)
+
+class Sim:
+    rt: Runtime
+    me: int
+    timers: list[int]
+    tickers: list[int]
+    ctxs: list[int]
+    causey: list[bool]
+    chans: list[int]
+
+    def __init__(self) -> None:
+        self.rt = Runtime(0, 7)
+        self.me = self.rt.spawn_joinable(0, 0)
+        self.timers = []
+        self.tickers = []
+        self.ctxs = []
+        self.causey = []
+        self.chans = []
+        i: int = 0
+        while i < 12:
+            self.ctxs.append(0)
+            self.causey.append(False)
+            if i < 6:
+                self.timers.append(-1)
+            if i < 4:
+                self.tickers.append(-1)
+            if i < 5:
+                self.chans.append(-1)
+            i += 1
+
+    def recv_str(self, ch: int) -> str:
+        r: int = self.rt.recv(self.me, ch, False)
+        if r == OK:
+            return "val@" + str(self.rt.val())
+        return "none"
+
+    def b(self, v: bool) -> str:
+        if v:
+            return "true"
+        return "false"
+
+    def run(self, f: list[str]) -> str:
+        rt: Runtime = self.rt
+        op: str = f[0]
+        if op == "sleep":
+            rt.advance(rt.now() + int(f[1]))
+            return ""
+        if op == "timer":
+            n: int = int(f[1])
+            if self.timers[n] >= 0:
+                rt.timer_free(self.timers[n])
+            self.timers[n] = rt.timer_new(int(f[2]))
+            return ""
+        if op == "tstop":
+            return self.b(rt.timer_stop(self.timers[int(f[1])]))
+        if op == "treset":
+            return self.b(rt.timer_reset(self.timers[int(f[1])], int(f[2])))
+        if op == "trecv":
+            return self.recv_str(self.timers[int(f[1])])
+        if op == "ticker":
+            n = int(f[1])
+            if self.tickers[n] >= 0:
+                rt.timer_free(self.tickers[n])
+            self.tickers[n] = rt.ticker_new(int(f[2]))
+            return ""
+        if op == "kstop":
+            rt.ticker_stop(self.tickers[int(f[1])])
+            return ""
+        if op == "kreset":
+            rt.ticker_reset(self.tickers[int(f[1])], int(f[2]))
+            return ""
+        if op == "krecv":
+            return self.recv_str(self.tickers[int(f[1])])
+        if op == "cc":
+            n = int(f[1])
+            self.ctxs[n] = rt.ctx_with_cancel(self.ctxs[int(f[2])])
+            self.causey[n] = False
+            return ""
+        if op == "ccc":
+            n = int(f[1])
+            self.ctxs[n] = rt.ctx_with_cancel_cause(self.ctxs[int(f[2])])
+            self.causey[n] = True
+            return ""
+        if op == "ct":
+            n = int(f[1])
+            self.ctxs[n] = rt.ctx_with_timeout(self.ctxs[int(f[2])], int(f[3]))
+            self.causey[n] = False
+            return ""
+        if op == "cd":
+            n = int(f[1])
+            self.ctxs[n] = rt.ctx_with_deadline(self.ctxs[int(f[2])], int(f[3]))
+            self.causey[n] = False
+            return ""
+        if op == "cdc":
+            n = int(f[1])
+            self.ctxs[n] = rt.ctx_with_deadline_cause(self.ctxs[int(f[2])], int(f[3]), int(f[4]), "")
+            self.causey[n] = False
+            return ""
+        if op == "cv":
+            n = int(f[1])
+            self.ctxs[n] = rt.ctx_with_value(self.ctxs[int(f[2])], int(f[3]), int(f[4]), "")
+            return ""
+        if op == "cwc":
+            n = int(f[1])
+            self.ctxs[n] = rt.ctx_without_cancel(self.ctxs[int(f[2])])
+            return ""
+        if op == "cancel":
+            rt.ctx_cancel(self.ctxs[int(f[1])])
+            return ""
+        if op == "cancelcause":
+            n = int(f[1])
+            if self.causey[n]:
+                rt.ctx_cancel_cause(self.ctxs[n], int(f[2]), "")
+            else:
+                rt.ctx_cancel(self.ctxs[n])
+            return ""
+        if op == "show":
+            c: int = self.ctxs[int(f[1])]
+            done: str = "0"
+            dc: int = rt.ctx_done(c)
+            if dc >= 0:
+                r: int = rt.recv(self.me, dc, False)
+                if r == OK:
+                    done = "1"
+            return "err=" + errname(rt.ctx_err(c)) + " cause=" + errname(rt.ctx_cause(c)) + " done=" + done + " dl=" + dlstr(rt.ctx_deadline(c))
+        if op == "val":
+            c2: int = self.ctxs[int(f[1])]
+            if rt.ctx_has_value(c2, int(f[2])):
+                return str(rt.ctx_value(c2, int(f[2])))
+            return "nil"
+        if op == "mk":
+            self.chans[int(f[1])] = rt.chan_new(int(f[2]))
+            return ""
+        if op == "snb":
+            r2: int = rt.send(self.me, self.chans[int(f[1])], int(f[2]), "", False)
+            if r2 == WOULD_BLOCK:
+                return "full"
+            if rt.ok() == 1:
+                return "sent"
+            return "closed"
+        if op == "rnb":
+            r3: int = rt.recv(self.me, self.chans[int(f[1])], False)
+            if r3 == WOULD_BLOCK:
+                return "empty"
+            if rt.ok() == 1:
+                return "v" + str(rt.val())
+            return "closed"
+        if op == "close":
+            if rt.close(self.chans[int(f[1])]):
+                return "ok"
+            return "panic"
+        if op == "len":
+            ch: int = self.chans[int(f[1])]
+            return str(rt.chan_len(ch)) + "/" + str(rt.chan_cap(ch))
+        return "?unknown op " + op
+
+def main() -> int:
+    text: str = fs.read_text("tests/vectors/ops.txt")
+    lines: list[str] = text.split("\n")
+    sim: Sim = Sim()
+    scen: int = 1
+    n: int = 0
+    bad: int = 0
+    for line in lines:
+        if line == "":
+            continue
+        if line == "---":
+            sim = Sim()
+            scen += 1
+            continue
+        parts: list[str] = line.split("\t")
+        want: str = parts[1]
+        got: str = sim.run(parts[0].split(" "))
+        n += 1
+        if got != want:
+            bad += 1
+            if bad <= 15:
+                print("scenario " + str(scen) + ": " + parts[0] + ": got '" + got + "' want '" + want + "'")
+            check(False, "op " + parts[0])
+        else:
+            check(True, "")
+    print("replayed " + str(n) + " operations in " + str(scen - 1) + " scenarios")
+    finish("test_golden")
+    return 0
+
+main()
