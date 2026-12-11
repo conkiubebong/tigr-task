@@ -13,7 +13,7 @@ $tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr-task-tests-' + [Guid]::NewGui
 New-Item -ItemType Directory -Force $tmp | Out-Null
 Set-Location $root
 $fail = 0
-$pure = @('test_wheel', 'smoke', 'test_golden', 'test_chan', 'test_ctx', 'test_sync', 'test_traces')
+$pure = @('test_wheel', 'smoke', 'test_golden', 'test_chan', 'test_ctx', 'test_sync', 'test_traces', 'example_readme')
 $hasWsl = (-not $NoLinux) -and (Get-Command wsl -ErrorAction SilentlyContinue)
 function ToWsl([string]$p) { $drive = $p.Substring(0, 1).ToLower(); '/mnt/' + $drive + $p.Substring(2).Replace('\', '/') }
 foreach ($t in $pure) {

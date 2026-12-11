@@ -14,6 +14,7 @@ SYNC_PENDING: int = -2
 WK_NONE: int = 0
 WK_WG: int = 1
 WK_NOTIFY: int = 2
+WK_WATCH: int = 3
 
 class Syncs:
     wg_n: list[int]
@@ -24,6 +25,12 @@ class Syncs:
     nf_waiters: list[list[int]]
     nf_used: list[bool]
     nf_free: list[int]
+    wt_ver: list[int]
+    wt_val: list[int]
+    wt_text: list[str]
+    wt_waiters: list[list[int]]
+    wt_used: list[bool]
+    wt_free: list[int]
     wait_kind: list[int]
     wait_id: list[int]
 
@@ -36,6 +43,12 @@ class Syncs:
         self.nf_waiters = []
         self.nf_used = []
         self.nf_free = []
+        self.wt_ver = []
+        self.wt_val = []
+        self.wt_text = []
+        self.wt_waiters = []
+        self.wt_used = []
+        self.wt_free = []
         self.wait_kind = []
         self.wait_id = []
 
@@ -156,6 +169,61 @@ class Syncs:
         ops.st[tid] = OP_WAIT
         return SYNC_PENDING
 
+    # ------------------------------------------------------------------ watch (tokio::sync::watch)
+
+    def wt_new(self, val: int, text: str) -> int:
+        """A single-value broadcast cell: receivers see only the latest value. Version starts at 0."""
+        if len(self.wt_free) > 0:
+            id: int = self.wt_free.pop()
+            self.wt_ver[id] = 0
+            self.wt_val[id] = val
+            self.wt_text[id] = text
+            self.wt_waiters[id] = []
+            self.wt_used[id] = True
+            return id
+        self.wt_ver.append(0)
+        self.wt_val.append(val)
+        self.wt_text.append(text)
+        self.wt_waiters.append([])
+        self.wt_used.append(True)
+        return len(self.wt_ver) - 1
+
+    def wt_free_id(self, id: int) -> None:
+        if id >= 0 and id < len(self.wt_used) and self.wt_used[id]:
+            self.wt_used[id] = False
+            self.wt_free.append(id)
+
+    def wt_send(self, ops: Ops, id: int, val: int, text: str) -> None:
+        """Store a new value, bump the version and wake every task waiting in wt_changed."""
+        self.wt_val[id] = val
+        self.wt_text[id] = text
+        self.wt_ver[id] += 1
+        w: list[int] = self.wt_waiters[id]
+        self.wt_waiters[id] = []
+        i: int = 0
+        while i < len(w):
+            self.wait_kind[w[i]] = WK_NONE
+            ops.finish(w[i], 0, 1, 0, "")
+            i += 1
+
+    def wt_changed(self, ops: Ops, tid: int, id: int, seen: int) -> int:
+        """Receiver::changed: SYNC_OK when the version is newer than `seen` (the version the task
+        saw last; read it with wt_version after each OK), else SYNC_PENDING after parking."""
+        ops.ensure(tid)
+        self._ensure(tid)
+        if ops.st[tid] == OP_DONE:
+            ops.reset(tid)
+            return SYNC_OK
+        if ops.st[tid] == OP_WAIT:
+            return SYNC_PENDING
+        if self.wt_ver[id] > seen:
+            return SYNC_OK
+        self.wt_waiters[id].append(tid)
+        self.wait_kind[tid] = WK_WATCH
+        self.wait_id[tid] = id
+        ops.st[tid] = OP_WAIT
+        return SYNC_PENDING
+
     # ------------------------------------------------------------------ abort
 
     def drop_wait(self, ops: Ops, tid: int) -> None:
@@ -168,6 +236,8 @@ class Syncs:
             self._remove(self.wg_waiters[id], tid)
         elif k == WK_NOTIFY:
             self._remove(self.nf_waiters[id], tid)
+        elif k == WK_WATCH:
+            self._remove(self.wt_waiters[id], tid)
         if k != WK_NONE:
             self.wait_kind[tid] = WK_NONE
             ops.reset(tid)

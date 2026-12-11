@@ -1,0 +1,38 @@
+# The real-time driver: real clock, timers, context deadlines, and an in-process TCP echo server with 300
+# concurrent clients (more than the 255 sockets a single poll call used to take), idle timeouts and
+# a graceful shutdown by cancellation. Needs tigr-net 0.2.0.
+#   Windows:  daomai build tests/test_driver.tg --path . --path <tigr-net> -o t.exe
+#   Linux:    daomai build tests/test_driver.tg --target=linux --path tests/select_linux --path . --path <tigr-net> -o t
+from testkit import check, check_eq, finish
+from tigr_net import now_ms
+from tigr_task import Runtime
+from tigr_task.driver import drive, new_runtime
+from echo_app import App, K_TIMERS, K_TICKER, K_MAIN
+def main() -> int:
+    rt: Runtime = new_runtime(1)
+    app: App = App(300, 6, 5)
+    t0: int = now_ms()
+    # timers first
+    rt.spawn(K_TIMERS, 0)
+    rt.spawn(K_TICKER, 0)
+    check_eq(drive(app, rt, -1, 256), 0, "timers: drive returns")
+    t1: int = now_ms()
+    check(t1 - t0 >= 120 and t1 - t0 < 600, "three 30 ms sleeps + 40 ms deadline took " + str(t1 - t0) + " ms")
+    check(len(app.timer_log) == 3 and app.timer_log[2] - t0 >= 88, "sleeps are not early")
+    check(app.deadline_seen >= 38 and app.deadline_seen < 300, "context deadline cut a 5 s wait after " + str(app.deadline_seen) + " ms")
+    check_eq(app.ticks, 10, "ten ticker ticks")
+    # the echo server
+    main_tid: int = rt.spawn_joinable(K_MAIN, 0)
+    t2: int = now_ms()
+    check_eq(drive(app, rt, main_tid, 256), 0, "echo: drive returns when main finishes")
+    t3: int = now_ms()
+    check_eq(app.accepted, 300 + 6, "all connections accepted")
+    check_eq(app.client_ok, 300, "every client got its " + str(5) + " echoes")
+    check_eq(app.echoed, app.sent, "bytes echoed = bytes sent")
+    check_eq(app.idle_closed, 6, "silent clients closed by the idle timeout")
+    check_eq(rt.alive(), 0, "no task left")
+    print("echo: " + str(300) + " clients, " + str(app.sent) + " bytes in " + str(t3 - t2) + " ms")
+    finish("test_driver")
+    return 0
+
+main()

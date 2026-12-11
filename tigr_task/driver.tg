@@ -1,0 +1,97 @@
+# tigr_task/driver.tg - the thin real-time loop: the real clock and the operating system's poll
+# around a Runtime. Everything else in tigr_task is clock-free; this file is the only one that
+# touches the operating system, through tigr-net's system layer.
+#
+# One iteration:
+#   1. advance the runtime to the real time (fires timers and context deadlines),
+#   2. poll runnable tasks (at most `batch` steps, so I/O and timers are never starved),
+#   3. gather the I/O sources some task is parked on (Runtime.io_interest), wait for readiness
+#      no longer than the next timer (zero when a task is still runnable), and deliver it.
+#
+# The wait is `sys_poll` of tigr_net_sys over plain arrays: one entry per awaited source, built in
+# O(sources) per iteration. (tigr_net.Poller registers by descriptor with a linear lookup, which
+# makes building a poll set of n sockets O(n^2); this loop rebuilds the set every iteration
+# because interest follows the tasks that are parked, so it does not use it.)
+#
+# Choose the tigr-net system layer as that module's README says (a one-line tigr_net_sys.tg next
+# to the program for Linux); this module adds nothing OS specific.
+
+from tigr_net import PacketConn, listen_packet, now_ms
+from tigr_net_sys import sys_poll
+from tigr_task.runtime import Runtime
+from tigr_task.run import run_ready
+
+def new_runtime(seed: int) -> Runtime:
+    """A Runtime whose clock starts at the real monotonic millisecond clock."""
+    return Runtime(now_ms(), seed)
+
+def poll_io(rt: Runtime, timeout_ms: int, sleeper_fd: int) -> int:
+    """Wait up to `timeout_ms` (-1: forever) for the I/O sources somebody waits on and deliver
+    what is ready. `sleeper_fd` is a socket that never becomes readable: with no I/O source the
+    wait is on it alone, which sleeps portably (tigr-net 0.2.0 rejects an empty poll set on
+    Linux). Returns the number of sources delivered, or a negative tigr_net error."""
+    fds: list[int] = []
+    want: list[int] = []
+    chs: list[int] = []
+    n: int = rt.io_interest(fds, want, chs)
+    if n == 0:
+        fds.append(sleeper_fd)
+        want.append(1)
+    if timeout_ms > 2000000000:
+        timeout_ms = 2000000000
+    rev: list[int] = []
+    i: int = 0
+    while i < len(fds):
+        rev.append(0)
+        i += 1
+    r: int = sys_poll(fds, want, rev, len(fds), timeout_ms)
+    if r <= 0 or n == 0:
+        return r
+    delivered: int = 0
+    i = 0
+    while i < n:
+        if rev[i] != 0:
+            rt.io_ready(chs[i], rev[i])
+            delivered += 1
+        i += 1
+    return delivered
+
+def drive(app, rt: Runtime, main_tid: int, batch: int) -> int:
+    """Run the program on the real clock until task `main_tid` finishes (-1: until no task is
+    alive). Returns 0, or -1 when every task is parked, no timer is pending and no I/O source is
+    awaited (a deadlock: nothing can ever happen again), or a negative tigr_net error."""
+    sleeper: PacketConn = listen_packet("127.0.0.1:0")
+    if sleeper.err < 0:
+        return sleeper.err
+    code: int = _drive(app, rt, main_tid, batch, sleeper.fd)
+    sleeper.close()
+    return code
+
+def _drive(app, rt: Runtime, main_tid: int, batch: int, sleeper_fd: int) -> int:
+    while True:
+        rt.advance(now_ms())
+        run_ready(app, rt, batch)
+        if main_tid >= 0:
+            if rt.is_done(main_tid):
+                return 0
+        elif rt.alive() == 0:
+            return 0
+        timeout: int = -1
+        if rt.runnable() > 0:
+            timeout = 0
+        else:
+            d: int = rt.next_deadline()
+            if d >= 0:
+                timeout = d - now_ms()
+                if timeout < 0:
+                    timeout = 0
+        if timeout < 0:
+            # nothing scheduled: only I/O can wake a task
+            probe_f: list[int] = []
+            probe_w: list[int] = []
+            probe_c: list[int] = []
+            if rt.io_interest(probe_f, probe_w, probe_c) == 0:
+                return -1
+        r: int = poll_io(rt, timeout, sleeper_fd)
+        if r < 0:
+            return r

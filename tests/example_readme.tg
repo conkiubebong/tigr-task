@@ -1,0 +1,56 @@
+# README example: a producer with backpressure, a worker that takes 10 ticks per job, and a 35 tick deadline.
+from tigr_task import Runtime, Cases, run_virtual, PENDING, POLL_PENDING, ERR_DEADLINE
+
+PRODUCER: int = 1
+WORKER: int = 2
+
+class App:
+    jobs: int
+    ctx: int
+
+    def __init__(self) -> None:
+        self.jobs = -1
+        self.ctx = 0
+
+    # The one step function of the program: dispatch on the task kind. A blocking call that returns
+    # PENDING parks the task; the task returns POLL_PENDING and repeats the same call when polled again.
+    def poll(self, rt: Runtime, tid: int) -> int:
+        if rt.kind(tid) == PRODUCER:
+            while True:
+                i: int = rt.reg(tid, 0)
+                if i == 5:
+                    rt.close(self.jobs)
+                    return rt.done(tid, 0)
+                if rt.send(tid, self.jobs, i, "", True) == PENDING:   # parks when the channel is full
+                    return POLL_PENDING
+                print(str(rt.now()) + ": queued job " + str(i))
+                rt.set_reg(tid, 0, i + 1)
+        while True:
+            if rt.state(tid) == 0:
+                cs: Cases = Cases()                                    # select { case j := <-jobs: ... case <-ctx.Done(): ... }
+                cs.recv(self.jobs)
+                cs.recv(rt.ctx_done(self.ctx))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                if r == 1 or rt.ok() == 0:
+                    print(str(rt.now()) + ": worker stops, ctx err " + str(rt.ctx_err(self.ctx)))
+                    return rt.done(tid, 0)
+                rt.set_reg(tid, 0, rt.val())
+                rt.set_state(tid, 1)
+            if rt.sleep(tid, 10) == PENDING:                           # time.Sleep(10)
+                return POLL_PENDING
+            print(str(rt.now()) + ": worker finished job " + str(rt.reg(tid, 0)))
+            rt.set_state(tid, 0)
+
+def main() -> int:
+    rt: Runtime = Runtime(0, 1)                # start tick 0, select seed 1
+    app: App = App()
+    app.jobs = rt.chan_new(2)                  # make(chan int, 2)
+    app.ctx = rt.ctx_with_timeout(0, 35)       # context.WithTimeout(context.Background(), 35)
+    rt.spawn(PRODUCER, 0)
+    rt.spawn(WORKER, 0)
+    run_virtual(app, rt, 1 << 40)              # fake clock: jumps from timer to timer
+    return 0
+
+main()

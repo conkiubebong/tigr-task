@@ -1,6 +1,6 @@
 {
   "name": "tigr-task",
-  "description": "Cooperative single-thread scheduler: tasks, timer wheel, channels, wait groups, cancellation contexts, select",
+  "description": "Cooperative single-thread scheduler for Tigr: tasks, timer wheel, Go channels and select, contexts with deadlines, wait groups, errgroup, socket readiness, fake or real clock.",
   "latest": "",
   "versions": {},
   "imports": [

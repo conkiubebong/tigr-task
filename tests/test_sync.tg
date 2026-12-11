@@ -45,6 +45,22 @@ def test_notify() -> None:
     rt.notify_waiters(n)
     check_eq(rt.notified(2, n), PENDING, "notify_waiters stores no permit")
 
+def test_watch() -> None:
+    rt: Runtime = mk()
+    w: int = rt.watch_new(5, "init")
+    check_eq(rt.watch_value(w), 5, "initial value")
+    check_eq(rt.watch_changed(0, w, 0), PENDING, "nothing changed yet")
+    check_eq(rt.watch_changed(1, w, 0), PENDING, "second receiver")
+    rt.watch_send(w, 6, "a")
+    rt.watch_send(w, 7, "b")
+    check_eq(rt.watch_changed(0, w, 0), OK, "receiver woken")
+    check_eq(rt.watch_version(w), 2, "two sends, version 2")
+    check_eq(rt.watch_value(w), 7, "receivers see only the latest")
+    check_str(rt.watch_text(w), "b", "latest text")
+    check_eq(rt.watch_changed(1, w, 0), OK, "other receiver woken too")
+    check_eq(rt.watch_changed(0, w, 2), PENDING, "caught up: waits for the next change")
+    check_eq(rt.watch_changed(2, w, 1), OK, "a receiver behind returns at once")
+
 def test_mutex_sem() -> None:
     rt: Runtime = mk()
     m: int = rt.mutex_new()
@@ -156,6 +172,7 @@ def test_group() -> None:
 def main() -> int:
     test_wg()
     test_notify()
+    test_watch()
     test_mutex_sem()
     test_tasks()
     test_group()

@@ -29,6 +29,9 @@ class Tasks:
     detached: list[bool]
     aborted: list[bool]
     queued: list[bool]
+    prio: list[int]
+    hiq: list[int]
+    hhead: int
     free_ids: list[int]
     runq: list[int]
     qhead: int
@@ -48,6 +51,9 @@ class Tasks:
         self.detached = []
         self.aborted = []
         self.queued = []
+        self.prio = []
+        self.hiq = []
+        self.hhead = 0
         self.free_ids = []
         self.runq = []
         self.qhead = 0
@@ -73,6 +79,7 @@ class Tasks:
             self.group[tid] = group
             self.detached[tid] = detached
             self.aborted[tid] = False
+            self.prio[tid] = 0
         else:
             self.status.append(ST_RUNNABLE)
             self.kind.append(kind)
@@ -89,6 +96,7 @@ class Tasks:
             self.detached.append(detached)
             self.aborted.append(False)
             self.queued.append(False)
+            self.prio.append(0)
             tid = len(self.status) - 1
         self._push(tid)
         self.live += 1
@@ -115,13 +123,28 @@ class Tasks:
     def _push(self, tid: int) -> None:
         if not self.queued[tid]:
             self.queued[tid] = True
-            self.runq.append(tid)
+            if self.prio[tid] > 0:
+                self.hiq.append(tid)
+            else:
+                self.runq.append(tid)
 
     def runnable(self) -> int:
-        return len(self.runq) - self.qhead
+        return len(self.runq) - self.qhead + len(self.hiq) - self.hhead
 
     def pop(self) -> int:
-        """Next runnable task (FIFO), marked running; -1 when none."""
+        """Next runnable task, marked running; -1 when none. High priority tasks first, then FIFO."""
+        while self.hhead < len(self.hiq):
+            h: int = self.hiq[self.hhead]
+            self.hhead += 1
+            if self.hhead >= 64 and self.hhead * 2 >= len(self.hiq):
+                self.hiq = self.hiq[self.hhead:]
+                self.hhead = 0
+            self.queued[h] = False
+            if self.status[h] == ST_RUNNABLE:
+                self.status[h] = ST_RUNNING
+                self.notified[h] = False
+                self.polls += 1
+                return h
         while self.qhead < len(self.runq):
             tid: int = self.runq[self.qhead]
             self.qhead += 1

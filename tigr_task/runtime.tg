@@ -53,6 +53,8 @@ class Runtime:
     tm_period: list[int]
     io_fd: list[int]
     io_ev: list[int]
+    io_list: list[int]
+    io_pos: list[int]
     # per context
     cx_entry: list[int]
     cx_dlcode: list[int]
@@ -87,6 +89,8 @@ class Runtime:
         self.tm_period = []
         self.io_fd = []
         self.io_ev = []
+        self.io_list = []
+        self.io_pos = []
         self.cx_entry = []
         self.cx_dlcode = []
         self.cx_dltext = []
@@ -223,6 +227,19 @@ class Runtime:
             return
         self._finish(tid, ABORTED)
 
+    def set_priority(self, tid: int, level: int) -> None:
+        """Level 1: the task is polled before every ordinary runnable task (use it for an accept loop or a
+        control task that must not queue behind thousands of connection tasks). Level 0: ordinary. A
+        high priority task that never parks starves the others."""
+        self.tasks.prio[tid] = level
+
+    def cancel_op(self, tid: int) -> None:
+        """Abandon the operation 	id is parked on, or a finished one whose result was not collected
+        (a task that is woken and decides not to repeat the call must do this)."""
+        self.chans.cancel_wait(self.ops, tid)
+        self.syncs.drop_wait(self.ops, tid)
+        self.ops.reset(tid)
+
     def wake(self, tid: int) -> None:
         """Make a task that returned POLL_PENDING runnable (the program's own wake-ups)."""
         self.tasks.wake(tid)
@@ -311,6 +328,7 @@ class Runtime:
             self.tm_period.append(0)
             self.io_fd.append(-1)
             self.io_ev.append(0)
+            self.io_pos.append(-1)
 
     def chan_free(self, ch: int) -> None:
         """Close (waking waiters) and recycle a channel id."""
@@ -628,6 +646,29 @@ class Runtime:
         """Notify::notified: OK or PENDING."""
         return self.syncs.nf_wait(self.ops, tid, n)
 
+    def watch_new(self, val: int, text: str) -> int:
+        """tokio::sync::watch: one shared value, many readers that see only the latest."""
+        return self.syncs.wt_new(val, text)
+
+    def watch_send(self, w: int, val: int, text: str) -> None:
+        self.syncs.wt_send(self.ops, w, val, text)
+
+    def watch_changed(self, tid: int, w: int, seen: int) -> int:
+        """OK when the value changed since version `seen`, else PENDING (parked)."""
+        return self.syncs.wt_changed(self.ops, tid, w, seen)
+
+    def watch_version(self, w: int) -> int:
+        return self.syncs.wt_ver[w]
+
+    def watch_value(self, w: int) -> int:
+        return self.syncs.wt_val[w]
+
+    def watch_text(self, w: int) -> str:
+        return self.syncs.wt_text[w]
+
+    def watch_free(self, w: int) -> None:
+        self.syncs.wt_free_id(w)
+
     def semaphore_new(self, permits: int) -> int:
         """A counting semaphore is a channel of capacity `permits`; acquire = send, release =
         recv. Select-able. FIFO among waiting tasks."""
@@ -740,24 +781,34 @@ class Runtime:
         self.io_fd[ch] = fd
         self.io_ev[ch] = interest
         self.tm_entry[ch] = -1
+        self.io_pos[ch] = len(self.io_list)
+        self.io_list.append(ch)
         return ch
 
     def io_unwatch(self, ch: int) -> None:
+        p: int = self.io_pos[ch]
+        if p >= 0:
+            last: int = self.io_list[len(self.io_list) - 1]
+            self.io_list[p] = last
+            self.io_pos[last] = p
+            self.io_list.pop()
+            self.io_pos[ch] = -1
         self.ckind[ch] = CK_PLAIN
         self.chans.release(self.ops, ch)
 
     def io_interest(self, fds: list[int], interest: list[int], chs: list[int]) -> int:
         """Append (fd, interest, channel) of every I/O source a task is waiting on; returns count."""
         n: int = 0
-        ch: int = 0
-        total: int = len(self.ckind)
-        while ch < total:
-            if self.ckind[ch] == CK_IO and self.chans.used[ch] and self.chans.rqn[ch] > 0:
+        i: int = 0
+        total: int = len(self.io_list)
+        while i < total:
+            ch: int = self.io_list[i]
+            if self.chans.rqn[ch] > 0:
                 fds.append(self.io_fd[ch])
                 interest.append(self.io_ev[ch])
                 chs.append(ch)
                 n += 1
-            ch += 1
+            i += 1
         return n
 
     def io_ready(self, ch: int, bits: int) -> None:

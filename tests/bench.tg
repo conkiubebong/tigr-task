@@ -1,0 +1,210 @@
+# Measurements of tigr_task (the numbers in README "Performance"). Native build:
+#   daomai build tests/bench.tg --path . --path <tigr-net> -o bench.exe && bench.exe
+#   Linux:  add --target=linux --path tests/select_linux
+from tigr_net import now_ms
+from tigr_task import Runtime, Cases, run_virtual, run_ready, POLL_PENDING, POLL_YIELD, PENDING, OK
+from tigr_task.wheel import Wheel
+
+K_YIELD: int = 1
+K_PING: int = 2
+K_PONG: int = 3
+K_PROD: int = 4
+K_CONS: int = 5
+K_SEL: int = 6
+
+class App:
+    a: int
+    b: int
+    c: int
+    n: int
+    got: int
+    def __init__(self) -> None:
+        self.a = -1
+        self.b = -1
+        self.c = -1
+        self.n = 0
+        self.got = 0
+
+    def poll(self, rt: Runtime, tid: int) -> int:
+        k: int = rt.kind(tid)
+        if k == K_YIELD:
+            i: int = rt.reg(tid, 0)
+            if i >= self.n:
+                return rt.done(tid, 0)
+            rt.set_reg(tid, 0, i + 1)
+            return POLL_YIELD
+        if k == K_PING:
+            while True:
+                if rt.state(tid) == 0:
+                    if rt.reg(tid, 0) >= self.n:
+                        return rt.done(tid, 0)
+                    rt.set_state(tid, 1)
+                if rt.state(tid) == 1:
+                    if rt.send(tid, self.a, 1, "", True) == PENDING:
+                        return POLL_PENDING
+                    rt.set_state(tid, 2)
+                if rt.recv(tid, self.b, True) == PENDING:
+                    return POLL_PENDING
+                rt.set_reg(tid, 0, rt.reg(tid, 0) + 1)
+                rt.set_state(tid, 0)
+        if k == K_PONG:
+            while True:
+                if rt.state(tid) == 0:
+                    if rt.recv(tid, self.a, True) == PENDING:
+                        return POLL_PENDING
+                    rt.set_state(tid, 1)
+                if rt.send(tid, self.b, 1, "", True) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 0)
+                self.got += 1
+                if self.got >= self.n:
+                    return rt.done(tid, 0)
+        if k == K_PROD:
+            while True:
+                i2: int = rt.reg(tid, 0)
+                if i2 >= self.n:
+                    rt.close(self.a)
+                    return rt.done(tid, 0)
+                if rt.send(tid, self.a, i2, "", True) == PENDING:
+                    return POLL_PENDING
+                rt.set_reg(tid, 0, i2 + 1)
+        if k == K_CONS:
+            while True:
+                if rt.recv(tid, self.a, True) == PENDING:
+                    return POLL_PENDING
+                if rt.ok() == 0:
+                    return rt.done(tid, 0)
+                self.got += 1
+        if k == K_SEL:
+            while True:
+                cs: Cases = Cases()
+                cs.recv(self.a)
+                cs.recv(self.b)
+                cs.recv(self.c)
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                self.got += 1
+                if self.got >= self.n:
+                    return rt.done(tid, 0)
+        return rt.done(tid, 0)
+
+def rate(ops: int, ms: int) -> str:
+    if ms <= 0:
+        ms = 1
+    return str(ops * 1000 // ms)
+
+def bench_yield(tasks: int, rounds: int) -> None:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    app.n = rounds
+    i: int = 0
+    while i < tasks:
+        rt.spawn(K_YIELD, 0)
+        i += 1
+    t0: int = now_ms()
+    run_ready(app, rt, 1 << 40)
+    t1: int = now_ms()
+    print("task polls (" + str(tasks) + " tasks yielding): " + str(rt.tasks.polls) + " polls in " + str(t1 - t0) + " ms = " + rate(rt.tasks.polls, t1 - t0) + " polls/s")
+
+def bench_pingpong(n: int) -> None:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    app.n = n
+    app.a = rt.chan_new(0)
+    app.b = rt.chan_new(0)
+    rt.spawn(K_PING, 0)
+    rt.spawn(K_PONG, 0)
+    t0: int = now_ms()
+    run_ready(app, rt, 1 << 40)
+    t1: int = now_ms()
+    print("unbuffered ping-pong: " + str(2 * n) + " rendezvous in " + str(t1 - t0) + " ms = " + rate(2 * n, t1 - t0) + " messages/s, " + str(rt.tasks.polls) + " polls")
+
+def bench_buffered(n: int, cap: int) -> None:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    app.n = n
+    app.a = rt.chan_new(cap)
+    rt.spawn(K_PROD, 0)
+    rt.spawn(K_CONS, 0)
+    t0: int = now_ms()
+    run_ready(app, rt, 1 << 40)
+    t1: int = now_ms()
+    print("buffered channel cap " + str(cap) + ": " + str(n) + " messages in " + str(t1 - t0) + " ms = " + rate(n, t1 - t0) + " messages/s, " + str(rt.tasks.polls) + " polls")
+
+def bench_select(n: int) -> None:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    app.n = n
+    app.a = rt.chan_new(1)
+    app.b = rt.chan_new(1)
+    app.c = rt.chan_new(1)
+    t0: int = now_ms()
+    rt.spawn(K_SEL, 0)
+    helper: int = rt.spawn_joinable(0, 0)
+    i: int = 0
+    while app.got < n:
+        # feed one channel, let the selecting task run
+        rt.send(helper, app.a, i, "", False)
+        rt.send(helper, app.b, i, "", False)
+        run_ready(app, rt, 1000)
+        i += 1
+    t1: int = now_ms()
+    print("select over 3 channels: " + str(n) + " selects in " + str(t1 - t0) + " ms = " + rate(n, t1 - t0) + " selects/s")
+
+def bench_wheel(n: int) -> None:
+    w: Wheel = Wheel(0)
+    ids: list[int] = []
+    i: int = 0
+    seed: int = 12345
+    t0: int = now_ms()
+    while i < n:
+        seed = (seed * 1103515245 + 12345) & 2147483647
+        e: int = w.new_entry(i)
+        ids.append(e)
+        w.add(e, 1 + (seed >> 8) % 600000)
+        i += 1
+    t1: int = now_ms()
+    fired: int = 0
+    now: int = 0
+    while now < 600000:
+        now += 1000
+        fired += w.advance(now)
+        w.take()
+    t2: int = now_ms()
+    print("timer wheel: " + str(n) + " adds in " + str(t1 - t0) + " ms = " + rate(n, t1 - t0) + "/s; firing them all in 600 advance calls: " + str(t2 - t1) + " ms = " + rate(fired, t2 - t1) + " timers/s (fired " + str(fired) + ")")
+    i = 0
+    t3: int = now_ms()
+    while i < n:
+        w.add(ids[i], 700000 + i)
+        i += 1
+    j: int = 0
+    while j < n:
+        w.cancel(ids[j])
+        j += 1
+    t4: int = now_ms()
+    print("timer wheel: " + str(n) + " add + cancel pairs in " + str(t4 - t3) + " ms = " + rate(n, t4 - t3) + "/s")
+
+def bench_ctx(n: int) -> None:
+    rt: Runtime = Runtime(0, 1)
+    t0: int = now_ms()
+    root: int = rt.ctx_with_cancel(0)
+    i: int = 0
+    while i < n:
+        c: int = rt.ctx_with_timeout(root, 1000 + i)
+        i += 1
+    rt.ctx_cancel(root)
+    t1: int = now_ms()
+    print("context: " + str(n) + " WithTimeout children created and cancelled through the parent in " + str(t1 - t0) + " ms = " + rate(n, t1 - t0) + "/s")
+
+def main() -> int:
+    bench_yield(1, 1000000)
+    bench_yield(1000, 1000)
+    bench_pingpong(200000)
+    bench_buffered(1000000, 64)
+    bench_select(300000)
+    bench_wheel(200000)
+    bench_ctx(100000)
+    return 0
+
+main()

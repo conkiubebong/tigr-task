@@ -1,0 +1,291 @@
+# echo_app.tg - the program shared by test_driver.tg and bench_net.tg: timers, a ticker, a context deadline,
+# and an in-process TCP echo server with many concurrent clients, idle timeouts and a shutdown by
+# cancellation, all on one thread over the real driver.
+from testkit import check_eq
+from tigr_net import Conn, Listener, listen, dial, now_ms, READABLE, WRITABLE, NET_E_WOULDBLOCK
+from tigr_task import Runtime, Cases, PENDING, OK, POLL_PENDING, ERR_DEADLINE
+
+K_TIMERS: int = 1
+K_ACCEPT: int = 2
+K_HANDLER: int = 3
+K_CLIENT: int = 4
+K_MAIN: int = 5
+K_LAZY: int = 6
+K_TICKER: int = 7
+
+
+class App:
+    ln: Listener
+    conns: list[Conn]
+    buf: list[u8]
+    port: int
+    server_ctx: int
+    wg_clients: int
+    wg_handlers: int
+    accepted: int
+    echoed: int
+    sent: int
+    idle_closed: int
+    shutdown_closed: int
+    client_ok: int
+    timer_log: list[int]
+    ticks: int
+    ticker_ch: int
+    deadline_seen: int
+    n_clients: int
+    n_lazy: int
+    n_msgs: int
+
+    def __init__(self, n_clients: int, n_lazy: int, n_msgs: int) -> None:
+        self.n_clients = n_clients
+        self.n_lazy = n_lazy
+        self.n_msgs = n_msgs
+        self.ln = Listener(-1, 0)
+        self.conns = []
+        self.buf = []
+        i: int = 0
+        while i < 4096:
+            self.buf.append(u8(0))
+            i += 1
+        self.port = 0
+        self.server_ctx = 0
+        self.wg_clients = -1
+        self.wg_handlers = -1
+        self.accepted = 0
+        self.echoed = 0
+        self.sent = 0
+        self.idle_closed = 0
+        self.shutdown_closed = 0
+        self.client_ok = 0
+        self.timer_log = []
+        self.ticks = 0
+        self.ticker_ch = -1
+        self.deadline_seen = 0
+
+    def poll(self, rt: Runtime, tid: int) -> int:
+        k: int = rt.kind(tid)
+        if k == K_TIMERS:
+            return self.timers(rt, tid)
+        if k == K_ACCEPT:
+            return self.accept_loop(rt, tid)
+        if k == K_HANDLER:
+            return self.handler(rt, tid)
+        if k == K_CLIENT:
+            return self.client(rt, tid)
+        if k == K_LAZY:
+            return self.lazy(rt, tid)
+        if k == K_MAIN:
+            return self.main_task(rt, tid)
+        if k == K_TICKER:
+            return self.ticker(rt, tid)
+        return rt.done(tid, 0)
+
+    # sleeps 30 ms three times, then a 5 s sleep cut short by a 40 ms context deadline
+    def timers(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st < 3:
+                if rt.sleep(tid, 30) == PENDING:
+                    return POLL_PENDING
+                self.timer_log.append(now_ms())
+                rt.set_state(tid, st + 1)
+            elif st == 3:
+                rt.set_reg(tid, 0, rt.ctx_with_timeout(0, 40))
+                rt.set_reg(tid, 1, rt.timer_new(5000))
+                rt.set_reg(tid, 2, now_ms())
+                rt.set_state(tid, 4)
+            else:
+                cs: Cases = Cases()
+                cs.recv(rt.reg(tid, 1))
+                cs.recv(rt.ctx_done(rt.reg(tid, 0)))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                self.deadline_seen = now_ms() - rt.reg(tid, 2)
+                if r != 1 or rt.ctx_err(rt.reg(tid, 0)) != ERR_DEADLINE:
+                    self.deadline_seen = -1
+                rt.timer_free(rt.reg(tid, 1))
+                return rt.done(tid, 0)
+
+    def ticker(self, rt: Runtime, tid: int) -> int:
+        while True:
+            if rt.state(tid) == 0:
+                self.ticker_ch = rt.ticker_new(10)
+                rt.set_state(tid, 1)
+            if self.ticks >= 10:
+                rt.timer_free(self.ticker_ch)
+                return rt.done(tid, 0)
+            if rt.recv(tid, self.ticker_ch, True) == PENDING:
+                return POLL_PENDING
+            self.ticks += 1
+
+    def accept_loop(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                rt.set_reg(tid, 0, rt.io_watch(self.ln.fd, READABLE))
+                rt.set_state(tid, 1)
+            elif st == 1:
+                c: Conn = self.ln.try_accept()
+                if c.err == 0:
+                    self.conns.append(c)
+                    self.accepted += 1
+                    rt.wg_add(self.wg_handlers, 1)
+                    rt.spawn(K_HANDLER, len(self.conns) - 1)
+                elif c.err == -NET_E_WOULDBLOCK:
+                    rt.set_state(tid, 2)
+                else:
+                    return rt.done(tid, 1)
+            else:
+                # parked on the listener's readiness or on shutdown; repeat this call when polled
+                cs: Cases = Cases()
+                cs.recv(rt.reg(tid, 0))
+                cs.recv(rt.ctx_done(self.server_ctx))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                if r == 1:
+                    rt.io_unwatch(rt.reg(tid, 0))
+                    return rt.done(tid, 0)
+                rt.set_state(tid, 1)
+    def handler(self, rt: Runtime, tid: int) -> int:
+        slot: int = rt.arg(tid)
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                rt.set_reg(tid, 0, rt.io_watch(self.conns[slot].fd, READABLE))
+                rt.set_state(tid, 1)
+            elif st == 1:
+                n: int = self.conns[slot].try_read(self.buf, 0, 4096)
+                if n > 0:
+                    self.conns[slot].write(self.buf, 0, n)
+                    self.echoed += n
+                elif n == -NET_E_WOULDBLOCK:
+                    rt.set_reg(tid, 1, rt.timer_new(400))
+                    rt.set_state(tid, 2)
+                else:
+                    return self.handler_exit(rt, tid, slot)
+            else:
+                cs: Cases = Cases()
+                cs.recv(rt.reg(tid, 0))
+                cs.recv(rt.reg(tid, 1))
+                cs.recv(rt.ctx_done(self.server_ctx))
+                r: int = rt.select(tid, cs, True)
+                if r == PENDING:
+                    return POLL_PENDING
+                rt.timer_free(rt.reg(tid, 1))
+                if r == 1:
+                    self.idle_closed += 1
+                    return self.handler_exit(rt, tid, slot)
+                if r == 2:
+                    self.shutdown_closed += 1
+                    return self.handler_exit(rt, tid, slot)
+                rt.set_state(tid, 1)
+
+    def handler_exit(self, rt: Runtime, tid: int, slot: int) -> int:
+        rt.io_unwatch(rt.reg(tid, 0))
+        self.conns[slot].close()
+        rt.wg_done(self.wg_handlers)
+        return rt.done(tid, 0)
+
+    def client(self, rt: Runtime, tid: int) -> int:
+        i: int = rt.arg(tid)
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                if rt.sleep(tid, i // 4) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 1)
+            elif st == 1:
+                c: Conn = dial("127.0.0.1:" + str(self.port), 3000)
+                if c.err < 0:
+                    print("client " + str(i) + ": dial failed " + str(c.err))
+                    rt.wg_done(self.wg_clients)
+                    return rt.done(tid, 1)
+                self.conns.append(c)
+                rt.set_reg(tid, 0, len(self.conns) - 1)
+                rt.set_reg(tid, 1, rt.io_watch(c.fd, READABLE))
+                rt.set_state(tid, 2)
+            elif st == 2:
+                # send message number reg2
+                slot: int = rt.reg(tid, 0)
+                msg: str = "hello " + str(i) + ":" + str(rt.reg(tid, 2)) + "\n"
+                self.conns[slot].write_text(msg)
+                self.sent += len(msg)
+                rt.set_reg(tid, 3, len(msg))
+                rt.set_state(tid, 3)
+            elif st == 4:
+                # parked on readiness: repeat the same call when polled
+                if rt.recv(tid, rt.reg(tid, 1), True) == PENDING:
+                    return POLL_PENDING
+                rt.set_state(tid, 3)
+            else:
+                # read the echo (it may arrive in pieces)
+                slot2: int = rt.reg(tid, 0)
+                n: int = self.conns[slot2].try_read(self.buf, 0, 4096)
+                if n == -NET_E_WOULDBLOCK:
+                    rt.set_state(tid, 4)
+                elif n <= 0:
+                    rt.wg_done(self.wg_clients)
+                    return rt.done(tid, 2)
+                else:
+                    left: int = rt.reg(tid, 3) - n
+                    rt.set_reg(tid, 3, left)
+                    if left == 0:
+                        m: int = rt.reg(tid, 2) + 1
+                        rt.set_reg(tid, 2, m)
+                        if m == self.n_msgs:
+                            self.client_ok += 1
+                            self.conns[slot2].close()
+                            rt.io_unwatch(rt.reg(tid, 1))
+                            rt.wg_done(self.wg_clients)
+                            return rt.done(tid, 0)
+                        rt.set_state(tid, 2)
+
+    # connects and says nothing: the server must close it by idle timeout
+    def lazy(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                c: Conn = dial("127.0.0.1:" + str(self.port), 3000)
+                self.conns.append(c)
+                rt.set_reg(tid, 0, len(self.conns) - 1)
+                rt.set_state(tid, 1)
+            elif st == 1:
+                if rt.sleep(tid, 700) == PENDING:
+                    return POLL_PENDING
+                self.conns[rt.reg(tid, 0)].close()
+                rt.wg_done(self.wg_clients)
+                return rt.done(tid, 0)
+
+    def main_task(self, rt: Runtime, tid: int) -> int:
+        while True:
+            st: int = rt.state(tid)
+            if st == 0:
+                self.ln = listen("127.0.0.1:0", 1024)
+                check_eq(self.ln.err, 0, "listen")
+                self.port = self.ln.addr().port
+                self.server_ctx = rt.ctx_with_cancel(0)
+                self.wg_clients = rt.wg_new()
+                self.wg_handlers = rt.wg_new()
+                rt.wg_add(self.wg_clients, self.n_clients + self.n_lazy)
+                rt.set_priority(rt.spawn(K_ACCEPT, 0), 1)
+                i: int = 0
+                while i < self.n_clients:
+                    rt.spawn(K_CLIENT, i)
+                    i += 1
+                while i < self.n_clients + self.n_lazy:
+                    rt.spawn(K_LAZY, i)
+                    i += 1
+                rt.set_state(tid, 1)
+            elif st == 1:
+                if rt.wg_wait(tid, self.wg_clients) == PENDING:
+                    return POLL_PENDING
+                rt.ctx_cancel(self.server_ctx)
+                rt.set_state(tid, 2)
+            else:
+                if rt.wg_wait(tid, self.wg_handlers) == PENDING:
+                    return POLL_PENDING
+                self.ln.close()
+                return rt.done(tid, 0)
+

@@ -1,0 +1,29 @@
+# Many connections on one thread: an in-process TCP echo server over the real driver with N concurrent
+# clients, M echoed messages each. Prints connections, messages per second and the time spent.
+#   daomai build tests/bench_net.tg --path . --path <tigr-net> -o b.exe && b.exe [clients] [messages]
+#   Linux: add --target=linux --path tests/select_linux
+from tigr_net import now_ms
+from tigr_task import Runtime
+from tigr_task.driver import drive, new_runtime
+from echo_app import App, K_MAIN
+
+def run(clients: int, msgs: int) -> None:
+    rt: Runtime = new_runtime(1)
+    app: App = App(clients, 0, msgs)
+    main_tid: int = rt.spawn_joinable(K_MAIN, 0)
+    t0: int = now_ms()
+    code: int = drive(app, rt, main_tid, 64)
+    t1: int = now_ms()
+    total: int = clients * msgs
+    ms: int = t1 - t0
+    if ms < 1:
+        ms = 1
+    print(str(clients) + " clients x " + str(msgs) + " echoes: ok=" + str(app.client_ok) + " code=" + str(code) + " in " + str(ms) + " ms = " + str(total * 1000 // ms) + " round trips/s, " + str(rt.tasks.polls) + " task polls")
+
+def main() -> int:
+    run(100, 50)
+    run(1000, 20)
+    run(2000, 10)
+    return 0
+
+main()
