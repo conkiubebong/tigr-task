@@ -1,0 +1,10 @@
+{
+  "name": "tigr-task",
+  "description": "Cooperative single-thread scheduler: tasks, timer wheel, channels, wait groups, cancellation contexts, select",
+  "latest": "",
+  "versions": {},
+  "imports": [
+    "tigr_task"
+  ],
+  "verified_targets": []
+}
