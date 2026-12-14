@@ -1,5 +1,5 @@
 tigr-task does not contain source code of the projects below. It reimplements their documented semantics and the published design
-of their algorithms (named in README.md, section Origin); the tests compare behaviour against the real Go runtime and
+of their algorithms (named in docs/architecture.md, section Origin); the tests compare behaviour against the real Go runtime and
 the golang.org/x/sync errgroup package. Their licenses are kept here as the origin notice.
 
 ==================== tokio (https://github.com/tokio-rs/tokio, 1.x; timer wheel design, mpsc/Notify/Semaphore/watch semantics) ====================

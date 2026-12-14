@@ -1,4 +1,4 @@
-# Measurements of tigr_task (the numbers in README "Performance"). Native build:
+# Measurements of tigr_task (the numbers in task/docs/performance.md). Native build:
 #   daomai build tests/bench.tg --path . --path <tigr-net> -o bench.exe && bench.exe
 #   Linux:  add --target=linux --path tests/select_linux
 from tigr_net import now_ms

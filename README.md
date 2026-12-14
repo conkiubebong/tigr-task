@@ -1,69 +1,55 @@
 # tigr-task
 
-Cooperative single-thread task scheduler for Tigr: tasks, timer wheel, Go-style channels and select, contexts with deadlines, wait groups, and socket readiness. Runs on Windows x64 and Linux x64.
+Cooperative single-thread task scheduler for Tigr: tasks, a timer wheel, Go-style channels and `select`, contexts with deadlines, wait groups, errgroup and socket readiness. The core never reads a clock, so a program runs under a fake clock in tests and under a real-time driver in production. Verified on windows-x64 and linux-x64.
 
 ## Install
 
-```
+```sh
 daomai install tigr-task
 ```
 
-## Quick start
+## Example
 
 ```tigr
-import tigr_task
+from task import Runtime, run_virtual, PENDING, POLL_PENDING
 
-# Build a runtime with a starting clock tick of 0 and select seed 1
-rt = tigr_task.Runtime(0, 1)
+class App:
+    def poll(self, rt: Runtime, tid: int) -> int:
+        if rt.sleep(tid, 10 * rt.arg(tid)) == PENDING:
+            return POLL_PENDING
+        print(str(rt.now()) + ": task " + str(rt.arg(tid)) + " woke")
+        return rt.done(tid, 0)
 
-# Spawn tasks (a task is a row: kind, arg, state, registers)
-t1 = rt.spawn(KIND_FETCH, 0)
-t2 = rt.spawn(KIND_TIMER, 0)
+def main() -> int:
+    rt: Runtime = Runtime(0, 1)        # start tick 0, select seed 1
+    app: App = App()
+    rt.spawn(1, 2)                     # kind 1, argument 2
+    rt.spawn(1, 1)
+    run_virtual(app, rt, 1 << 40)      # fake clock: jumps from timer to timer
+    return 0
 
-# Drive until all tasks finish (fake-clock simulation)
-tigr_task.run_virtual(app, rt, 1 << 40)
+main()
 ```
 
-## API
+Output:
 
-### `Runtime`
-Central scheduler. Holds the task table, timer wheel, channels, contexts, and wait groups. The caller supplies the clock tick; the runtime never reads an OS clock.
+```
+10: task 1 woke
+20: task 2 woke
+```
 
-Key methods:
-- `spawn(kind: int, arg: int) -> int` — create a runnable task; returns its task id
-- `next() -> int` — dequeue the next runnable task id (-1 when none)
-- `after_poll(tid: int, r: int) -> None` — record `POLL_DONE`, `POLL_PENDING`, or `POLL_YIELD`
-- `alive() -> int` — number of live tasks
-- `advance(tick: int) -> None` — move the clock to `tick`, firing expired timers
-- `next_deadline() -> int` — the earliest pending timer tick (-1 if none)
-- `kind(tid: int) -> int` — the task's kind tag
-- `arg(tid: int) -> int` — the task's constructor argument
+`from task import ...` needs a release newer than v0.1.0; in v0.1.0 use `from tigr_task import ...`, which keeps working.
 
-### `run_ready(app, rt: Runtime, max_polls: int) -> int`
-Poll runnable tasks (FIFO) up to `max_polls` steps. Returns the number of steps taken.
+## Imports
 
-### `run_virtual(app, rt: Runtime, until: int) -> int`
-Deterministic simulation: run until all tasks park, then advance the clock to the next timer, repeating until no task is alive or `until` is reached. Returns total steps.
+| Import | What it is | Documentation |
+| --- | --- | --- |
+| `task` | Main import: the clock-free core | [Getting started](task/docs/getting-started.md) |
+| `tigr_task` | The same core under its original name | [Programming model](task/docs/programming-model.md) |
+| `tigr_task.driver` | Real clock and sockets; needs `tigr-net` | [Real clock and sockets](task/docs/driver.md) |
 
-### `Wheel`
-Hierarchical timer wheel (8 levels × 32 slots). `add`, `cancel`, `reset` are O(1). Used internally by `Runtime`.
-
-### `Chans` / `Cases`
-Go-style buffered channels and select. Use via `Runtime.chan_make`, `Runtime.chan_send`, `Runtime.chan_recv`, `Runtime.select`.
-
-### Constants
-`POLL_DONE`, `POLL_PENDING`, `POLL_YIELD` — step-function return values.
-`PENDING`, `WOULD_BLOCK`, `OK`, `ABORTED` — runtime call results.
-`ERR_NONE`, `ERR_CANCELED`, `ERR_DEADLINE`, `NO_DEADLINE` — context error codes.
-`SEL_PENDING`, `SEL_DEFAULT`, `CASE_RECV`, `CASE_SEND` — select constants.
-
-## Platform support
-
-| Platform | Status |
-|----------|--------|
-| Windows x64 | ✅ |
-| Linux x64 | ✅ |
-| Android ARM64 | ❌ |
+All pages: [task/docs](task/docs/README.md).
 
 ## License
-MIT or Apache-2.0 — see LICENSE files.
+
+MIT or Apache-2.0, see [LICENSE-MIT](task/LICENSE-MIT) and [LICENSE-APACHE](task/LICENSE-APACHE). Notices for the projects whose semantics are reimplemented: [LICENSE-UPSTREAM](task/LICENSE-UPSTREAM).

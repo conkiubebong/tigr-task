@@ -1,19 +1,19 @@
 # tigr-task module map
 
-Import names: `tigr_task` (the clock-free core), `tigr_task.driver` (the real-time loop).
-Dependencies: none for `tigr_task`; `tigr_task.driver` needs `tigr-net` v0.2.0 (`tigr_net` and the `tigr_net_sys` system layer).
+Import names: `task` (main import, `task/__init__.tg`: re-exports the clock-free core), `tigr_task` (the same core), `tigr_task.driver` (the real-time loop).
+Dependencies: none for `task` and `tigr_task`; `tigr_task.driver` needs `tigr-net` v0.2.0 (`tigr_net` and the `tigr_net_sys` system layer).
 Verified targets: windows-x64 and linux-x64 (native builds; the Linux builds ran in WSL2 Debian). macOS and Android: not tested.
 
 | Capability | Public API | Source |
 | --- | --- | --- |
 | Runtime facade: clock, tasks, channels, timers, contexts, sync, groups, I/O sources | `Runtime` | `tigr_task/runtime.tg` |
-| Tasks as rows with a kind, state and registers; run queue (FIFO plus one priority level); `POLL_*` | `Runtime.spawn`, `spawn_joinable`, `next`, `after_poll`, `done`, `abort`, `join`, `sleep`, `set_priority`, `kind`, `state`, `reg` | `tigr_task/tasks.tg`, `runtime.tg` |
+| Tasks as rows with a kind, state and registers; run queue (FIFO plus one priority level); `POLL_*` | `Runtime.spawn`, `spawn_joinable`, `next`, `after_poll`, `done`, `abort`, `join`, `sleep`, `set_priority`, `kind`, `state`, `reg` | `tigr_task/tasks.tg`, `tigr_task/runtime.tg` |
 | Hierarchical timer wheel over integer ticks, injected time | `Wheel` | `tigr_task/wheel.tg` |
 | Go channels (unbuffered and buffered), close, select with uniform choice among ready cases, nil channels | `Chans`, `Cases`, `Runtime.chan_new`, `send`, `recv`, `select`, `close` | `tigr_task/chan.tg` |
 | Timers and tickers with Go 1.23 Stop/Reset results | `Runtime.timer_new`, `timer_stop`, `timer_reset`, `ticker_new`, `ticker_stop`, `ticker_reset`, `timer_free` | `tigr_task/runtime.tg` |
-| Go `context`: cancel, deadline, timeout, causes, values, WithoutCancel | `Runtime.ctx_with_*`, `ctx_cancel`, `ctx_cancel_cause`, `ctx_done`, `ctx_err`, `ctx_cause`, `ctx_deadline`, `ctx_value`, `ctx_release`; `ERR_*`, `NO_DEADLINE` | `tigr_task/ctx.tg`, `runtime.tg` |
-| WaitGroup, Notify, watch, mutex, semaphore (channels) | `Runtime.wg_*`, `notify_*`, `notified`, `watch_*`, `mutex_new`, `semaphore_new`, `acquire`, `try_acquire`, `release` | `tigr_task/sync.tg`, `runtime.tg` |
-| errgroup with a limit and a cancelling context | `Runtime.group_new`, `group_go`, `group_try_go`, `group_wait`, `group_err`, `group_ctx` | `tigr_task/runtime.tg` |
+| Go `context`: cancel, deadline, timeout, causes, values, WithoutCancel | `Runtime.ctx_with_*`, `ctx_cancel`, `ctx_cancel_cause`, `ctx_done`, `ctx_err`, `ctx_cause`, `ctx_deadline`, `ctx_value`, `ctx_release`; `ERR_*`, `NO_DEADLINE` | `tigr_task/ctx.tg`, `tigr_task/runtime.tg` |
+| WaitGroup, Notify, watch, mutex, semaphore (channels) | `Runtime.wg_*`, `notify_*`, `notified`, `watch_*`, `mutex_new`, `semaphore_new`, `acquire`, `try_acquire`, `release` | `tigr_task/sync.tg`, `tigr_task/runtime.tg` |
+| errgroup with a limit and a cancelling context | `Runtime.group_new`, `group_go`, `group_try_go`, `group_wait`, `group_err`, `group_ctx`, `group_free` | `tigr_task/runtime.tg` |
 | Socket readiness as channels (select-able) | `Runtime.io_watch`, `io_unwatch`, `io_interest`, `io_ready` | `tigr_task/runtime.tg` |
 | Deterministic run loops: poll until idle, jump a fake clock | `run_ready`, `run_virtual` | `tigr_task/run.tg` |
 | Real-time loop (monotonic ms clock, poll(2)/WSAPoll) | `new_runtime`, `drive`, `poll_io` | `tigr_task/driver.tg` |

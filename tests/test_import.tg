@@ -1,0 +1,34 @@
+# The main import `task` gives the same objects as `tigr_task`.
+from testkit import check_eq, finish
+from task import Runtime, Cases, Chans, Wheel, Ops, run_virtual, run_ready, PENDING, WOULD_BLOCK, OK, ABORTED, POLL_DONE, POLL_PENDING, POLL_YIELD, SEL_PENDING, SEL_DEFAULT, CASE_RECV, CASE_SEND, ERR_NONE, ERR_CANCELED, ERR_DEADLINE, NO_DEADLINE
+
+class App:
+    woke: int
+
+    def __init__(self) -> None:
+        self.woke = -1
+
+    def poll(self, rt: Runtime, tid: int) -> int:
+        if rt.sleep(tid, 7) == PENDING:
+            return POLL_PENDING
+        self.woke = rt.now()
+        return rt.done(tid, 0)
+
+def main() -> int:
+    rt: Runtime = Runtime(0, 1)
+    app: App = App()
+    rt.spawn(1, 0)
+    run_virtual(app, rt, 1 << 40)
+    check_eq(app.woke, 7, "virtual sleep through the task import")
+    check_eq(rt.alive(), 0, "task finished")
+    check_eq(run_ready(app, rt, 10), 0, "nothing left to run")
+    w: Wheel = Wheel(0)
+    e: int = w.new_entry(3)
+    w.add(e, 5)
+    check_eq(w.advance(5), 1, "wheel through the task import")
+    cs: Cases = Cases()
+    check_eq(cs.recv(rt.chan_new(1)), 0, "first case index")
+    finish("test_import")
+    return 0
+
+main()

@@ -1,0 +1,10 @@
+"""task: the main import of tigr-task, a cooperative single-thread scheduler.
+
+Re-exports the portable core of `tigr_task`; both names give the same objects. The real-time
+driver is not part of it: import `tigr_task.driver` (needs tigr-net). See docs/README.md."""
+
+from tigr_task import Runtime, PENDING, WOULD_BLOCK, OK, ABORTED
+from tigr_task import POLL_DONE, POLL_PENDING, POLL_YIELD
+from tigr_task import Chans, Cases, SEL_PENDING, SEL_DEFAULT, CASE_RECV, CASE_SEND
+from tigr_task import ERR_NONE, ERR_CANCELED, ERR_DEADLINE, NO_DEADLINE
+from tigr_task import Wheel, Ops, run_ready, run_virtual
