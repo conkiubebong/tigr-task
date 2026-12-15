@@ -4,8 +4,19 @@
   "summary": "Cooperative single-thread scheduler: tasks, timer wheel, Go-style channels and select, contexts with deadlines, wait groups, errgroup, socket readiness.",
   "domain": "concurrency-utils",
   "use_when": "Use it for async-style concurrency without OS threads; use tigr_queue for just a bounded queue.",
-  "keywords": ["task", "scheduler", "goroutine", "channel", "select", "context", "waitgroup", "errgroup", "async", "timer"],
-  "latest": "v0.2.0",
+  "keywords": [
+    "task",
+    "scheduler",
+    "goroutine",
+    "channel",
+    "select",
+    "context",
+    "waitgroup",
+    "errgroup",
+    "async",
+    "timer"
+  ],
+  "latest": "v0.2.1",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-task/releases/download/v0.1.0/tigr-task-v0.1.0.zip",
@@ -21,6 +32,14 @@
       "date": "2026-12-15",
       "dependencies": {
         "tigr_net": "v0.3.0"
+      }
+    },
+    "v0.2.1": {
+      "url": "https://github.com/conkiubebong/tigr_task/releases/download/v0.2.1/tigr_task-v0.2.1.zip",
+      "sha256": "713c08d303bca3d297f5bcdd30d40d79b6de6d8d095076fae2299303c23d1a1b",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_net": "v0.3.1"
       }
     }
   },
