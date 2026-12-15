@@ -1,14 +1,14 @@
-# Runs every test of tigr-task from a clean checkout.
+# Runs every test of tigr_task from a clean checkout.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai PATH] [-NoLinux] [-NetPath DIR]
 # Every pure test (no sockets) runs three ways: `daomai run` is skipped for the slow ones, a native Windows
-# build, and a Linux x64 build executed in WSL. tests/test_driver.tg needs tigr-net (-NetPath, default
-# ..\tigr-net) and picks its operating system layer with tests\select_windows or tests\select_linux.
+# build, and a Linux x64 build executed in WSL. tests/test_driver.tg needs tigr_net (-NetPath, default
+# ..\tigr_net) and picks its operating system layer with tests\select_windows or tests\select_linux.
 # The Go golden vectors (tests/vectors/ops.txt, traces.txt) are checked in; regenerate them with
 # tests\golden\regen.ps1 (needs Go 1.25+).
 param([string]$Daomai = $(if ($env:DAOMAI) { $env:DAOMAI } else { 'daomai' }), [switch]$NoLinux, [string]$NetPath = '')
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
-if ($NetPath -eq '') { $NetPath = Join-Path (Split-Path -Parent $root) 'tigr-net' }
+if ($NetPath -eq '') { $NetPath = Join-Path (Split-Path -Parent $root) 'tigr_net' }
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr-task-tests-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 Set-Location $root

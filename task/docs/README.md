@@ -1,4 +1,4 @@
-# tigr-task documentation
+# tigr_task documentation
 
 Tasks written in the style of Go or Rust servers (connections, tickers, timeouts, cancellation, worker pipelines) run on one thread. Each task is an explicit state machine.
 

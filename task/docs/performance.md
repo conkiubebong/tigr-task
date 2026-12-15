@@ -24,7 +24,7 @@ A blocking 100 ms call in one task stretched the gap between 10 ms ticks of anot
 To reproduce, from the repository root (add `--target=linux --path tests/select_linux` for Linux):
 
 ```sh
-daomai build tests/bench.tg --path . --path <tigr-net> -o bench.exe
-daomai build tests/bench_net.tg --path . --path <tigr-net> -o bench_net.exe
-daomai build tests/bench_block.tg --path . --path <tigr-net> -o bench_block.exe
+daomai build tests/bench.tg --path . --path <tigr_net> -o bench.exe
+daomai build tests/bench_net.tg --path . --path <tigr_net> -o bench_net.exe
+daomai build tests/bench_block.tg --path . --path <tigr_net> -o bench_block.exe
 ```

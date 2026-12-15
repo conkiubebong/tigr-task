@@ -1,7 +1,7 @@
-# tigr-task module map
+# tigr_task module map
 
 Import names: `task` (main import, `task/__init__.tg`: re-exports the clock-free core), `tigr_task` (the same core), `tigr_task.driver` (the real-time loop).
-Dependencies: none for `task` and `tigr_task`; `tigr_task.driver` needs `tigr-net` v0.2.0 (`tigr_net` and the `tigr_net_sys` system layer).
+Dependencies: none for `task` and `tigr_task`; `tigr_task.driver` needs `tigr_net` v0.2.0 (`tigr_net` and the `tigr_net_sys` system layer).
 Verified targets: windows-x64 and linux-x64 (native builds; the Linux builds ran in WSL2 Debian). macOS and Android: not tested.
 
 | Capability | Public API | Source |

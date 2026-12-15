@@ -1,11 +1,11 @@
-# tigr-task
+# tigr_task
 
 Cooperative single-thread task scheduler for Tigr: tasks, a timer wheel, Go-style channels and `select`, contexts with deadlines, wait groups, errgroup and socket readiness. The core never reads a clock, so a program runs under a fake clock in tests and under a real-time driver in production. Verified on windows-x64 and linux-x64.
 
 ## Install
 
 ```sh
-daomai install tigr-task
+daomai install tigr_task
 ```
 
 ## Example
@@ -46,7 +46,7 @@ Output:
 | --- | --- | --- |
 | `task` | Main import: the clock-free core | [Getting started](task/docs/getting-started.md) |
 | `tigr_task` | The same core under its original name | [Programming model](task/docs/programming-model.md) |
-| `tigr_task.driver` | Real clock and sockets; needs `tigr-net` | [Real clock and sockets](task/docs/driver.md) |
+| `tigr_task.driver` | Real clock and sockets; needs `tigr_net` | [Real clock and sockets](task/docs/driver.md) |
 
 All pages: [task/docs](task/docs/README.md).
 

@@ -3,10 +3,10 @@
 From a clone of the repository (tests are not part of the installed package):
 
 ```sh
-powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Daomai path\to\daomai.exe [-NoLinux] [-NetPath path\to\tigr-net]
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Daomai path\to\daomai.exe [-NoLinux] [-NetPath path\to\tigr_net]
 ```
 
-Each test is built natively for Windows and, unless `-NoLinux` is given, for Linux and run in WSL. `test_driver` needs a tigr-net checkout.
+Each test is built natively for Windows and, unless `-NoLinux` is given, for Linux and run in WSL. `test_driver` needs a tigr_net checkout.
 
 | Test | What it checks |
 | --- | --- |

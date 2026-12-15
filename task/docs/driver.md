@@ -1,9 +1,9 @@
 # Real clock and sockets
 
-`tigr_task.driver` is the only part that touches the operating system. It needs [tigr-net](https://github.com/conkiubebong/tigr-net) 0.2.0:
+`tigr_task.driver` is the only part that touches the operating system. It needs [tigr_net](https://github.com/conkiubebong/tigr_net) 0.2.0:
 
 ```sh
-daomai install tigr-net
+daomai install tigr_net
 ```
 
 | Call | Effect |
@@ -111,7 +111,7 @@ main()
 
 ## Linux
 
-Windows needs nothing extra. For Linux, put a file `tigr_net_sys.tg` next to your program with one line, as tigr-net describes:
+Windows needs nothing extra. For Linux, put a file `tigr_net_sys.tg` next to your program with one line, as tigr_net describes:
 
 ```
 from tigr_net.linux.sys import *

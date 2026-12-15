@@ -1,7 +1,7 @@
 # Getting started
 
 ```sh
-daomai install tigr-task
+daomai install tigr_task
 ```
 
 `task` and `tigr_task` are the same core and have no dependencies. `from task import ...` needs a release newer than v0.1.0; in v0.1.0 use `tigr_task`. The real clock and sockets are in [`tigr_task.driver`](driver.md).
