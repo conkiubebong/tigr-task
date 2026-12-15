@@ -1,7 +1,7 @@
 {
   "name": "tigr_task",
   "description": "Cooperative single-thread scheduler for Tigr: tasks, timer wheel, Go channels and select, contexts with deadlines, wait groups, errgroup, socket readiness, fake or real clock.",
-  "latest": "v0.1.0",
+  "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-task/releases/download/v0.1.0/tigr-task-v0.1.0.zip",
@@ -10,6 +10,14 @@
       "dependencies": {
         "tigr-net": "v0.2.0"
       }
+    },
+    "v0.2.0": {
+      "url": "https://github.com/conkiubebong/tigr_task/releases/download/v0.2.0/tigr_task-v0.2.0.zip",
+      "sha256": "505857545623f9b51fef16060a65ca947465b658cafbcdb350710820034e698d",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_net": "v0.3.0"
+      }
     }
   },
   "imports": [
@@ -17,7 +25,6 @@
     "tigr_task"
   ],
   "verified_targets": [
-    "windows-x64",
-    "linux-x64"
+    "windows-x64"
   ]
 }
