@@ -9,7 +9,7 @@ param([string]$Daomai = $(if ($env:DAOMAI) { $env:DAOMAI } else { 'daomai' }), [
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
 if ($NetPath -eq '') { $NetPath = Join-Path (Split-Path -Parent $root) 'tigr_net' }
-$tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr-task-tests-' + [Guid]::NewGuid().ToString('N'))
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr_task-tests-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 Set-Location $root
 $fail = 0

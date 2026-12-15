@@ -1,6 +1,10 @@
 {
   "name": "tigr_task",
   "description": "Cooperative single-thread scheduler for Tigr: tasks, timer wheel, Go channels and select, contexts with deadlines, wait groups, errgroup, socket readiness, fake or real clock.",
+  "summary": "Cooperative single-thread scheduler: tasks, timer wheel, Go-style channels and select, contexts with deadlines, wait groups, errgroup, socket readiness.",
+  "domain": "concurrency-utils",
+  "use_when": "Use it for async-style concurrency without OS threads; use tigr_queue for just a bounded queue.",
+  "keywords": ["task", "scheduler", "goroutine", "channel", "select", "context", "waitgroup", "errgroup", "async", "timer"],
   "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {

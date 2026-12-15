@@ -1,6 +1,6 @@
 # tigr_task/driver.tg - the thin real-time loop: the real clock and the operating system's poll
 # around a Runtime. Everything else in tigr_task is clock-free; this file is the only one that
-# touches the operating system, through tigr-net's system layer.
+# touches the operating system, through tigr_net's system layer.
 #
 # One iteration:
 #   1. advance the runtime to the real time (fires timers and context deadlines),
@@ -13,7 +13,7 @@
 # makes building a poll set of n sockets O(n^2); this loop rebuilds the set every iteration
 # because interest follows the tasks that are parked, so it does not use it.)
 #
-# Choose the tigr-net system layer as that module's README says (a one-line tigr_net_sys.tg next
+# Choose the tigr_net system layer as that module's README says (a one-line tigr_net_sys.tg next
 # to the program for Linux); this module adds nothing OS specific.
 
 from tigr_net import PacketConn, listen_packet, now_ms
@@ -28,7 +28,7 @@ def new_runtime(seed: int) -> Runtime:
 def poll_io(rt: Runtime, timeout_ms: int, sleeper_fd: int) -> int:
     """Wait up to `timeout_ms` (-1: forever) for the I/O sources somebody waits on and deliver
     what is ready. `sleeper_fd` is a socket that never becomes readable: with no I/O source the
-    wait is on it alone, which sleeps portably (tigr-net 0.2.0 rejects an empty poll set on
+    wait is on it alone, which sleeps portably (tigr_net 0.2.0 rejects an empty poll set on
     Linux). Returns the number of sources delivered, or a negative tigr_net error."""
     fds: list[int] = []
     want: list[int] = []

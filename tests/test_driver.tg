@@ -1,8 +1,8 @@
 # The real-time driver: real clock, timers, context deadlines, and an in-process TCP echo server with 300
 # concurrent clients (more than the 255 sockets a single poll call used to take), idle timeouts and
-# a graceful shutdown by cancellation. Needs tigr-net 0.2.0.
-#   Windows:  daomai build tests/test_driver.tg --path . --path <tigr-net> -o t.exe
-#   Linux:    daomai build tests/test_driver.tg --target=linux --path tests/select_linux --path . --path <tigr-net> -o t
+# a graceful shutdown by cancellation. Needs tigr_net 0.2.0.
+#   Windows:  daomai build tests/test_driver.tg --path . --path <tigr_net> -o t.exe
+#   Linux:    daomai build tests/test_driver.tg --target=linux --path tests/select_linux --path . --path <tigr_net> -o t
 from testkit import check, check_eq, finish
 from tigr_net import now_ms
 from tigr_task import Runtime

@@ -1,6 +1,6 @@
 # What a blocking call costs on one thread: a 10 ms ticker task measures the gaps between its ticks while
 # another task makes one blocking call of 100 ms. Prints the longest gap. Native build, real driver.
-#   daomai build tests/bench_block.tg --path . --path <tigr-net> -o b.exe && b.exe
+#   daomai build tests/bench_block.tg --path . --path <tigr_net> -o b.exe && b.exe
 from tigr_net import now_ms
 from tigr_net_sys import sys_sleep
 from tigr_task import Runtime, PENDING, POLL_PENDING

@@ -1,6 +1,6 @@
 # Many connections on one thread: an in-process TCP echo server over the real driver with N concurrent
 # clients, M echoed messages each. Prints connections, messages per second and the time spent.
-#   daomai build tests/bench_net.tg --path . --path <tigr-net> -o b.exe && b.exe [clients] [messages]
+#   daomai build tests/bench_net.tg --path . --path <tigr_net> -o b.exe && b.exe [clients] [messages]
 #   Linux: add --target=linux --path tests/select_linux
 from tigr_net import now_ms
 from tigr_task import Runtime

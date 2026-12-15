@@ -1,5 +1,5 @@
 # Measurements of tigr_task (the numbers in task/docs/performance.md). Native build:
-#   daomai build tests/bench.tg --path . --path <tigr-net> -o bench.exe && bench.exe
+#   daomai build tests/bench.tg --path . --path <tigr_net> -o bench.exe && bench.exe
 #   Linux:  add --target=linux --path tests/select_linux
 from tigr_net import now_ms
 from tigr_task import Runtime, Cases, run_virtual, run_ready, POLL_PENDING, POLL_YIELD, PENDING, OK

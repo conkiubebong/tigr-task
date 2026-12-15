@@ -1,2 +1,2 @@
-# Selects the Linux system layer of tigr-net for the test build.
+# Selects the Linux system layer of tigr_net for the test build.
 from tigr_net.linux.sys import *
